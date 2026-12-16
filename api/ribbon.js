@@ -74,7 +74,7 @@ const TABS = [
   ]],
 ];
 
-this.createRibbon = function (win, { openOptions, t, getSettings, request }) {
+this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request }) {
   const doc = win.document;
   const body = doc.getElementById("tabmail-container");
   const tabmail = doc.getElementById("tabmail");
@@ -184,7 +184,8 @@ this.createRibbon = function (win, { openOptions, t, getSettings, request }) {
   };
 
   const file = button("om-file", t("tabFile"));
-  file.addEventListener("click", () => doc.getElementById("button-appmenu")?.click());
+  file.id = "om-file";
+  file.addEventListener("click", () => openAppMenu(win));
   tabs.append(file);
 
   TABS.forEach(([title, groups], index) => {

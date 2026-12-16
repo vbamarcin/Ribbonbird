@@ -1,6 +1,6 @@
 ## What's new
 
-- Less space between the light/dark and color buttons on the ribbon.
+- The **File** tab now opens the application menu right under itself, not on the other side of the window.
 
 ## Install
 

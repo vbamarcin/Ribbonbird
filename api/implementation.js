@@ -260,6 +260,11 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     const ribbon = this.ribbonScript.createRibbon(win, {
       t: key => this.extension.localeData.localizeMessage(key),
       getSettings: () => this.settings,
+      openAppMenu: w =>
+        Services.scriptloader.loadSubScript(
+          `resource://ribbonbird/api/appmenu.js?v=${this.extension.version}`,
+          w
+        ),
       request: patch => this.listeners.forEach(fire => fire.async(patch)),
       openOptions: w =>
         w.document.getElementById("tabmail").openTab("contentTab", {
