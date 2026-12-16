@@ -15,11 +15,38 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
           },
         }).api(),
         apply: async settings => this.apply(settings),
+        checkUpdate: async () => this.checkUpdate(),
+        installUpdate: async () => {
+          this.pendingInstall?.install();
+        },
         diagnostics: async () => this.performance().diagnostics(this.extension.id),
         compactFolders: async () => this.performance().compactAll(),
         setPerformanceOption: async (name, value) => this.performance().setOption(name, value),
       },
     };
+  }
+
+  // To samo sprawdzenie, które Thunderbird robi sam raz dziennie, na żądanie.
+  async checkUpdate() {
+    const { AddonManager } = ChromeUtils.importESModule(
+      "resource://gre/modules/AddonManager.sys.mjs"
+    );
+    const addon = await AddonManager.getAddonByID(this.extension.id);
+    this.pendingInstall = null;
+    return new Promise(resolve => {
+      addon.findUpdates(
+        {
+          onUpdateAvailable: (_, install) => (this.pendingInstall = install),
+          onUpdateFinished: (_, error) =>
+            resolve({
+              current: addon.version,
+              available: this.pendingInstall?.version ?? null,
+              failed: error !== AddonManager.UPDATE_STATUS_NO_ERROR,
+            }),
+        },
+        AddonManager.UPDATE_WHEN_USER_REQUESTED
+      );
+    });
   }
 
   performance() {

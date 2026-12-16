@@ -49,6 +49,30 @@ function buildPerformance() {
   diagnose();
 }
 
+function buildUpdates() {
+  const status = document.getElementById("updateStatus");
+  const install = document.getElementById("installUpdate");
+  const version = browser.runtime.getManifest().version;
+  status.textContent = browser.i18n.getMessage("installedVersion", version);
+  document.getElementById("checkUpdate").addEventListener("click", async () => {
+    install.hidden = true;
+    status.textContent = msg("checking");
+    const result = await browser.ribbonbird.checkUpdate();
+    if (result.available) {
+      status.textContent = browser.i18n.getMessage("updateAvailable", result.available);
+      install.hidden = false;
+    } else {
+      status.textContent = result.failed
+        ? msg("updateFailed")
+        : browser.i18n.getMessage("upToDate", result.current);
+    }
+  });
+  install.addEventListener("click", () => {
+    status.textContent = msg("installing");
+    browser.ribbonbird.installUpdate();
+  });
+}
+
 function translatePage() {
   document.documentElement.lang = browser.i18n.getUILanguage();
   for (const el of document.querySelectorAll("[data-i18n]")) {
@@ -174,4 +198,5 @@ browser.storage.local.get().then(stored => {
   build();
   render();
   buildPerformance();
+  buildUpdates();
 });

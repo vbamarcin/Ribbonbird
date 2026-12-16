@@ -40,6 +40,8 @@ Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout
 3. Click the gear icon, choose **Install Add-on From File…** and pick the `.xpi`.
 4. Restart Thunderbird.
 
+From version 1.6.0 on, updates arrive by themselves: Thunderbird checks the latest GitHub release about once a day. You can also use **Check for updates** in the settings, or turn automatic updates off in the add-on's details.
+
 Settings are in **Add-ons and Themes → Ribbonbird → Options**, or **View → Settings** on the ribbon.
 
 ## Compatibility
@@ -55,7 +57,7 @@ Developed and tested on **Thunderbird 162 on Windows 11**. The manifest allows 1
 
 ## Privacy
 
-Ribbonbird sends nothing anywhere: no analytics, no external services, no downloaded avatars. Message previews are read only from mail already stored on your computer.
+Ribbonbird sends no data about you or your mail: no analytics, no downloaded avatars. The only network request is Thunderbird asking GitHub whether a newer version exists (and downloading it). Message previews are read only from mail already stored on your computer.
 
 ## Build
 

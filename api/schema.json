@@ -9,6 +9,8 @@
       }
     ],
     "functions": [
+      { "name": "checkUpdate", "type": "function", "async": true, "parameters": [] },
+      { "name": "installUpdate", "type": "function", "async": true, "parameters": [] },
       { "name": "diagnostics", "type": "function", "async": true, "parameters": [] },
       { "name": "compactFolders", "type": "function", "async": true, "parameters": [] },
       {

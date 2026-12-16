@@ -1,6 +1,7 @@
 ## What's new
 
-- **Ribbon in the compose window** with Message, Insert and Options tabs, and icons in its right-click menu.
+- **Automatic updates** from GitHub releases, plus **Check for updates** in the settings. Install this version by hand once; later ones arrive by themselves.
+- **Ribbon in the compose window** with icons in its right-click menu.
 - **All unread** row above the accounts and an **Unread** button on the ribbon.
 
 ## Install

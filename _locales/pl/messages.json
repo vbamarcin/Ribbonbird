@@ -514,5 +514,50 @@
   },
   "btnFindReplace": {
     "message": "Znajdź i zamień"
+  },
+  "secUpdates": {
+    "message": "Aktualizacje"
+  },
+  "checkUpdate": {
+    "message": "Sprawdź aktualizacje"
+  },
+  "installUpdate": {
+    "message": "Zainstaluj aktualizację"
+  },
+  "updateHint": {
+    "message": "Thunderbird sam zagląda na GitHub mniej więcej raz dziennie i instaluje nowe wersje."
+  },
+  "installedVersion": {
+    "message": "Zainstalowana wersja: $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Sprawdzam…"
+  },
+  "updateAvailable": {
+    "message": "Dostępna jest wersja $VERSION$.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "upToDate": {
+    "message": "Masz najnowszą wersję ($VERSION$).",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateFailed": {
+    "message": "Nie udało się sprawdzić. Spróbuj później."
+  },
+  "installing": {
+    "message": "Instaluję…"
   }
 }

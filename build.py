@@ -1,4 +1,5 @@
 """Packs the add-on into dist/ribbonbird-<version>.xpi (python build.py)."""
+import hashlib
 import json
 import zipfile
 from pathlib import Path
@@ -23,4 +24,15 @@ with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
             z.writestr(name, text)
         else:
             z.write(root / name, name)
-print(target.name, len(files), "files")
+# Thunderbird reads this file (update_url in the manifest) to find new versions.
+# The hash makes it refuse a package that differs from the one released.
+gecko = json.loads((root / "manifest.json").read_text(encoding="utf-8"))["browser_specific_settings"]["gecko"]
+release = "https://github.com/vbamarcin/Ribbonbird/releases/download"
+updates = {"addons": {gecko["id"]: {"updates": [{
+    "version": version,
+    "update_link": f"{release}/v{version}/{target.name}",
+    "update_hash": "sha256:" + hashlib.sha256(target.read_bytes()).hexdigest(),
+    "applications": {"gecko": {"strict_min_version": gecko["strict_min_version"]}},
+}]}}}
+(root / "dist" / "updates.json").write_text(json.dumps(updates, indent=2) + "\n", encoding="utf-8")
+print(target.name, len(files), "files, updates.json")

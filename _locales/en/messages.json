@@ -514,5 +514,50 @@
   },
   "btnFindReplace": {
     "message": "Find and replace"
+  },
+  "secUpdates": {
+    "message": "Updates"
+  },
+  "checkUpdate": {
+    "message": "Check for updates"
+  },
+  "installUpdate": {
+    "message": "Install update"
+  },
+  "updateHint": {
+    "message": "Thunderbird also checks GitHub by itself about once a day and installs new versions."
+  },
+  "installedVersion": {
+    "message": "Installed version: $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "checking": {
+    "message": "Checking…"
+  },
+  "updateAvailable": {
+    "message": "Version $VERSION$ is available.",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "upToDate": {
+    "message": "You have the latest version ($VERSION$).",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "updateFailed": {
+    "message": "Could not check. Try again later."
+  },
+  "installing": {
+    "message": "Installing…"
   }
 }

@@ -19,6 +19,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${GITHUB_REF_NAME#v}"
-          gh release create "$GITHUB_REF_NAME" "dist/ribbonbird-${version}.xpi" \
+          gh release create "$GITHUB_REF_NAME" "dist/ribbonbird-${version}.xpi" dist/updates.json \
             --title "Ribbonbird ${version}" \
             --notes-file .github/release-notes.md
