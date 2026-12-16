@@ -559,5 +559,20 @@
   },
   "installing": {
     "message": "Instaluję…"
+  },
+  "grpView": {
+    "message": "Widok"
+  },
+  "btnLightBody": {
+    "message": "Jasna treść"
+  },
+  "secBody": {
+    "message": "Treść wiadomości"
+  },
+  "bodyLight": {
+    "message": "Jasne tło w ciemnym motywie"
+  },
+  "bodyLightHint": {
+    "message": "Przy czytaniu i pisaniu. Pomaga przy podpisach i mailach projektowanych na białe tło."
   }
 }

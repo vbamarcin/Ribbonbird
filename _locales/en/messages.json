@@ -559,5 +559,20 @@
   },
   "installing": {
     "message": "Installing…"
+  },
+  "grpView": {
+    "message": "View"
+  },
+  "btnLightBody": {
+    "message": "Light page"
+  },
+  "secBody": {
+    "message": "Message content"
+  },
+  "bodyLight": {
+    "message": "Light background in the dark theme"
+  },
+  "bodyLightHint": {
+    "message": "For reading and writing. Helps with signatures and mails made for white paper."
   }
 }

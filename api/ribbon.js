@@ -72,7 +72,10 @@ const TABS = [
       ["collapse", "btnCollapseAll", "cmd_collapseAllThreads"],
     ]],
     ["grpFilter", [["filter", "btnQuickFilter", "cmd_toggleQuickFilterBar"]]],
-    ["grpLook", [["theme", "btnSettings", { options: true }, "purple"]]],
+    ["grpLook", [
+      ["sun", "btnLightBody", { toggle: "bodyLight" }, "orange"],
+      ["theme", "btnSettings", { options: true }, "purple"],
+    ]],
   ]],
 ];
 
@@ -145,6 +148,8 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       });
     } else if (action.click) {
       doc.getElementById(action.click)?.click();
+    } else if (action.toggle) {
+      request({ [action.toggle]: !getSettings()[action.toggle] });
     } else if (action.options) {
       openOptions(win);
     }
@@ -161,6 +166,9 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       return;
     }
     for (const [el, action] of items) {
+      if (action.toggle) {
+        el.setAttribute("aria-pressed", !!getSettings()[action.toggle]);
+      }
       if (el.offsetParent) {
         el.disabled = !isEnabled(action);
       }
@@ -211,7 +219,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
         el.dataset.action =
           typeof action === "string"
             ? action
-            : action.popup || action.click || action.call || action.value || "options";
+            : action.popup || action.click || action.call || action.value || action.toggle || "options";
         if (color) {
           el.dataset.color = color;
         }

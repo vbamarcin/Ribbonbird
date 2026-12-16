@@ -25,6 +25,7 @@ const TABS = [
       ["image", "btnImage", "cmd_image", "green"],
       ["link", "btnLink", "cmd_link"],
     ]],
+    ["grpView", [["sun", "btnLightBody", { toggle: "bodyLight" }, "orange"]]],
     ["grpOptions", [
       ["spell", "btnSpelling", "cmd_spelling", "green"],
       ["save", "btnSaveDraft", "cmd_saveAsDraft", "purple"],
@@ -45,6 +46,7 @@ const TABS = [
     ]],
   ]],
   ["tabOptions", [
+    ["grpView", [["sun", "btnLightBody", { toggle: "bodyLight" }, "orange"]]],
     ["grpSend", [
       ["send", "btnSend", "cmd_sendButton", "blue"],
       ["later", "btnSendLater", "cmd_sendLater"],
@@ -69,7 +71,7 @@ const DUPLICATES = [
   "button-print", "button-returnReceipt",
 ];
 
-this.createComposeRibbon = function (win, { t }) {
+this.createComposeRibbon = function (win, { t, getSettings, request }) {
   const doc = win.document;
   const toolbox = doc.getElementById("compose-toolbox");
   if (!toolbox) {
@@ -118,6 +120,8 @@ this.createComposeRibbon = function (win, { t }) {
       }
     } else if (action.call) {
       win[action.call](...(action.args || []));
+    } else if (action.toggle) {
+      request({ [action.toggle]: !getSettings()[action.toggle] });
     }
     schedule();
   };
@@ -158,6 +162,9 @@ this.createComposeRibbon = function (win, { t }) {
     pending = 0;
     fit();
     for (const [el, action] of items) {
+      if (action.toggle) {
+        el.setAttribute("aria-pressed", !!getSettings()[action.toggle]);
+      }
       if (el.offsetParent) {
         el.disabled = !isEnabled(action);
       }
@@ -184,7 +191,7 @@ this.createComposeRibbon = function (win, { t }) {
       for (const [icon, label, action, color] of buttons) {
         const el = button("om-button");
         el.title = t(label);
-        el.dataset.action = typeof action === "string" ? action : action.call;
+        el.dataset.action = typeof action === "string" ? action : action.call || action.toggle;
         if (color) {
           el.dataset.color = color;
         }
@@ -208,15 +215,6 @@ this.createComposeRibbon = function (win, { t }) {
   const hidden = DUPLICATES.map(id => doc.getElementById(id)).filter(el => el && !el.hidden);
   for (const el of hidden) {
     el.hidden = true;
-  }
-  // Pasek bez żadnego widocznego przycisku tylko zajmuje miejsce.
-  const toolbar = doc.getElementById("composeToolbar2");
-  const hasButtons = [...(toolbar?.children || [])].some(
-    el => !el.hidden && /^toolbar(button|item)$/.test(el.localName)
-  );
-  if (toolbar && !hasButtons) {
-    hidden.push(toolbar);
-    toolbar.hidden = true;
   }
   // The classic menu bar is shown with Alt, as in Outlook.
   const menubar = doc.getElementById("compose-toolbar-menubar2");

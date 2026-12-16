@@ -13,6 +13,7 @@ const DEFAULTS = {
   commandBar: true,
   contextMenu: true,
   lite: false,
+  bodyLight: false,
   ribbon: true,
   compact: true,
   threadSingle: true,

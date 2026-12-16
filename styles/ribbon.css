@@ -262,6 +262,20 @@
   }
 }
 
+/* Pusty pasek okna pisania znika. CSS ocenia to na bieżąco, więc przyciski
+   dodawane przez inne dodatki już po otwarciu okna go przywracają. */
+@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+  #composeToolbar2:not(:has(> :is(toolbarbutton, toolbaritem):not([hidden]))) {
+    display: none !important;
+  }
+}
+
+@-moz-document url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+  #om-ribbon .om-button[aria-pressed="true"] {
+    background: color-mix(in srgb, var(--om-accent) 28%, transparent) !important;
+  }
+}
+
 /* "Nowa wiadomość" jest już na wstążce. */
 @-moz-document url("about:3pane") {
   #folderPaneWriteMessage {

@@ -247,6 +247,10 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.override("savedDensity", settings?.compact, {
       "mail.threadpane.cardsview.rowcount": 2,
     });
+    // Przy jasnej treści wyłączamy przyciemnianie maili przez Thunderbirda.
+    this.override("savedBody", settings?.bodyLight && settings.mode !== "light", {
+      "mail.dark-reader.enabled": false,
+    });
     // Kliknięcie zwiniętego wątku zaznacza jedną wiadomość, nie cały wątek.
     this.override("savedThreads", settings?.threadSingle, {
       "mail.operate_on_msgs_in_collapsed_threads": false,
@@ -314,6 +318,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
 
   // Wstążka okna pisania; wspólny przełącznik z wstążką główną.
   syncCompose(win) {
+    this.paintBody(win.document.getElementById("messageEditor"), this.settings);
     const existing = this.composeRibbons.get(win);
     if (!this.settings?.ribbon) {
       existing?.remove();
@@ -326,6 +331,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
     const ribbon = this.composeScript.createComposeRibbon(win, {
       t: key => this.extension.localeData.localizeMessage(key),
+      getSettings: () => this.settings,
+      request: patch => this.listeners.forEach(fire => fire.async(patch)),
     });
     if (ribbon) {
       this.composeRibbons.set(win, ribbon);
@@ -480,6 +487,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.documents.set(doc, () => {
       win.removeEventListener("unload", unload);
       this.syncContextMenu(doc, false);
+      this.paintBody(doc.getElementById("messagepane"), null);
       this.unreadRows.get(doc)?.remove();
       this.unreadRows.delete(doc);
       root.removeEventListener("click", expandThread);
@@ -533,8 +541,24 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
   }
 
+  // Jasne lub ciemne tło samej treści (edytor, podgląd maila), niezależnie
+  // od reszty okna. settings === null przywraca domyślne.
+  paintBody(browser, settings) {
+    const context = browser?.browsingContext;
+    if (!context) {
+      return;
+    }
+    const scheme = settings?.bodyLight && settings.mode !== "light" ? "light" : "none";
+    if (context.prefersColorSchemeOverride !== scheme) {
+      context.prefersColorSchemeOverride = scheme;
+    }
+  }
+
   refresh(doc) {
     try {
+      if (doc.documentURI === "about:message") {
+        this.paintBody(doc.getElementById("messagepane"), this.settings);
+      }
       this.syncUnreadRow(doc);
       this.syncContextMenu(doc, !!this.settings?.contextMenu);
       if (doc.documentURI === "about:3pane") {
@@ -791,6 +815,9 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       cleanup();
     }
     this.documents.clear();
+    for (const win of Services.wm.getEnumerator("msgcompose")) {
+      this.paintBody(win.document.getElementById("messageEditor"), null);
+    }
     for (const ribbon of this.composeRibbons.values()) {
       ribbon.remove();
     }
