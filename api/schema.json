@@ -1,6 +1,13 @@
 [
   {
     "namespace": "ribbonbird",
+    "events": [
+      {
+        "name": "onSettingRequest",
+        "type": "function",
+        "parameters": [{ "name": "patch", "type": "any" }]
+      }
+    ],
     "functions": [
       {
         "name": "apply",

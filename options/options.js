@@ -2,19 +2,6 @@
 
 const msg = key => browser.i18n.getMessage(key) || key;
 
-const ACCENTS = {
-  blue: "#479ef5",
-  teal: "#2aa9b8",
-  green: "#54b054",
-  lime: "#a4cc44",
-  amber: "#eaa300",
-  orange: "#f7894a",
-  red: "#e5626a",
-  pink: "#e870c0",
-  violet: "#a78bfa",
-  indigo: "#7b83eb",
-};
-
 function translatePage() {
   document.documentElement.lang = browser.i18n.getUILanguage();
   for (const el of document.querySelectorAll("[data-i18n]")) {
@@ -126,6 +113,13 @@ function render() {
   document.body.classList.toggle("square", settings.avatarShape === "square");
   document.body.classList.toggle("no-avatars", !settings.avatars);
 }
+
+browser.storage.onChanged.addListener(async (changes, area) => {
+  if (area === "local" && settings) {
+    settings = normalizeSettings(await browser.storage.local.get());
+    render();
+  }
+});
 
 browser.storage.local.get().then(stored => {
   settings = normalizeSettings(stored);

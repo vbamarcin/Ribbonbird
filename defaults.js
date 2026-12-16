@@ -20,6 +20,19 @@ const DEFAULTS = {
   icons: true,
 };
 
+const ACCENTS = {
+  blue: "#479ef5",
+  teal: "#2aa9b8",
+  green: "#54b054",
+  lime: "#a4cc44",
+  amber: "#eaa300",
+  orange: "#f7894a",
+  red: "#e5626a",
+  pink: "#e870c0",
+  violet: "#a78bfa",
+  indigo: "#7b83eb",
+};
+
 // Kolory tekstu zależą od trybu, tła od wybranego wariantu.
 const MODE_COLORS = {
   dark: {

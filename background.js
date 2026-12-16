@@ -42,6 +42,8 @@ async function apply() {
   await browser.ribbonbird.apply({
     ...s,
     accent,
+    chosenAccent: s.accent,
+    accents: ACCENTS,
     colors: t,
     textScale: TEXT_SIZES[s.textSize].scale,
     accentText: textOn(accent),
@@ -53,6 +55,10 @@ let queue = Promise.resolve();
 function schedule() {
   queue = queue.then(apply).catch(console.error);
 }
+
+browser.ribbonbird.onSettingRequest.addListener(patch => {
+  browser.storage.local.set(patch);
+});
 
 browser.storage.onChanged.addListener((changes, area) => {
   if (area === "local") {

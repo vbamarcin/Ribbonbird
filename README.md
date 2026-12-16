@@ -17,6 +17,7 @@ Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout
 - **Unread mail that stands out**, including collapsed threads with unread replies.
 - **Tag colors** kept readable on dark backgrounds, even dark navy ones.
 - **Threads:** one click expands, double click opens.
+- **Quick switches** on the ribbon for light/dark and accent color.
 - **Fluent icons**, rounded panels and a folder tree with indent guides.
 - Every part can be switched off separately. English and Polish.
 
@@ -30,7 +31,7 @@ Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout
 
 ## Install
 
-1. Download [`dist/ribbonbird-1.1.1.xpi`](dist/ribbonbird-1.1.1.xpi) (use the **Download raw file** button).
+1. Download [`dist/ribbonbird-1.2.0.xpi`](dist/ribbonbird-1.2.0.xpi) (use the **Download raw file** button).
 2. In Thunderbird open **Add-ons and Themes**.
 3. Click the gear icon, choose **Install Add-on From File…** and pick the `.xpi`.
 4. Restart Thunderbird.

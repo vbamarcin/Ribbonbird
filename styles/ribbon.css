@@ -131,6 +131,85 @@
   .om-button[data-color="red"] { --om-icon: var(--om-red); }
 }
 
+/* Szybkie przełączniki: jasny/ciemny i kolor przewodni */
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+  #om-ribbon .om-quick {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-inline-start: auto;
+  }
+
+  #om-ribbon .om-quick-button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px !important;
+    border-radius: 6px !important;
+  }
+
+  #om-ribbon .om-quick-button:hover {
+    background: var(--om-hover) !important;
+  }
+
+  .om-quick-button .om-icon {
+    inline-size: 20px !important;
+    block-size: 20px !important;
+  }
+
+  .om-quick-button .om-dot {
+    inline-size: 12px;
+    block-size: 12px;
+    border-radius: 50%;
+    background: var(--om-accent);
+  }
+
+  #om-colors .om-swatches {
+    display: grid;
+    grid-template-columns: repeat(5, 28px);
+    gap: 10px;
+    padding: 12px;
+  }
+
+  #om-colors .om-swatch {
+    appearance: none;
+    inline-size: 28px;
+    block-size: 28px;
+    min-block-size: 0 !important;
+    min-inline-size: 0 !important;
+    margin: 0;
+    padding: 0 !important;
+    border: 2px solid transparent !important;
+    border-radius: 50% !important;
+    background: var(--swatch) !important;
+  }
+
+  #om-colors .om-swatch:hover {
+    transform: scale(1.12);
+  }
+
+  #om-colors .om-swatch[aria-checked="true"] {
+    box-shadow: 0 0 0 2px var(--om-text-strong) !important;
+  }
+
+  #om-colors .om-more {
+    appearance: none;
+    display: block;
+    inline-size: calc(100% - 16px);
+    margin: 0 8px 8px;
+    padding: 6px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: var(--om-text);
+    font: inherit;
+  }
+
+  #om-colors .om-more:hover {
+    background: var(--om-hover) !important;
+  }
+}
+
 /* "Nowa wiadomość" jest już na wstążce. */
 @-moz-document url("about:3pane") {
   #folderPaneWriteMessage {

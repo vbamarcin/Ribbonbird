@@ -74,7 +74,7 @@ const TABS = [
   ]],
 ];
 
-this.createRibbon = function (win, { openOptions, t }) {
+this.createRibbon = function (win, { openOptions, t, getSettings, request }) {
   const doc = win.document;
   const body = doc.getElementById("tabmail-container");
   const tabmail = doc.getElementById("tabmail");
@@ -225,6 +225,64 @@ this.createRibbon = function (win, { openOptions, t }) {
     panels.append(panel);
   });
 
+  // Szybkie przełączniki wyglądu po prawej stronie zakładek.
+  const icon = name => {
+    const img = html("img", "om-icon");
+    img.src = `resource://ribbonbird/icons/r-${name}.svg`;
+    img.alt = "";
+    return img;
+  };
+  const quick = html("div", "om-quick");
+  const mode = button("om-quick-button");
+  mode.id = "om-mode";
+  mode.addEventListener("click", () =>
+    request({ mode: getSettings().mode === "light" ? "dark" : "light" })
+  );
+  const palette = button("om-quick-button");
+  palette.id = "om-palette";
+  palette.title = t("secAccent");
+  palette.append(icon("theme"), html("span", "om-dot"));
+
+  const panel = doc.createXULElement("panel");
+  panel.id = "om-colors";
+  panel.setAttribute("type", "arrow");
+  const swatches = html("div", "om-swatches");
+  for (const [id, color] of Object.entries(getSettings().accents)) {
+    const swatch = button("om-swatch");
+    swatch.dataset.color = color;
+    swatch.title = t(`color_${id}`);
+    swatch.style.setProperty("--swatch", color);
+    swatch.addEventListener("click", () => {
+      request({ accent: color });
+      panel.hidePopup();
+    });
+    swatches.append(swatch);
+  }
+  const more = button("om-more", t("moreSettings"));
+  more.addEventListener("click", () => {
+    panel.hidePopup();
+    openOptions(win);
+  });
+  panel.append(swatches, more);
+  (doc.getElementById("mainPopupSet") || doc.documentElement).append(panel);
+  palette.addEventListener("click", () => panel.openPopup(palette, { position: "after_end" }));
+  quick.append(mode, palette);
+  tabs.append(quick);
+
+  // Ikona i zaznaczony kolor zależą od bieżących ustawień.
+  const syncQuick = () => {
+    const settings = getSettings();
+    const toLight = settings.mode !== "light";
+    mode.replaceChildren(icon(toLight ? "sun" : "moon"));
+    mode.title = t(toLight ? "toLight" : "toDark");
+    mode.setAttribute("aria-label", mode.title);
+    palette.setAttribute("aria-label", palette.title);
+    for (const swatch of swatches.children) {
+      swatch.setAttribute("aria-checked", swatch.dataset.color === settings.chosenAccent);
+    }
+  };
+  syncQuick();
+
   body.parentNode.insertBefore(ribbon, body);
   ribbon.classList.toggle("collapsed", Services.prefs.getBoolPref(COLLAPSED, false));
   select(0);
@@ -238,8 +296,12 @@ this.createRibbon = function (win, { openOptions, t }) {
   schedule();
 
   return {
-    update: schedule,
+    update() {
+      syncQuick();
+      schedule();
+    },
     remove() {
+      panel.remove();
       win.clearTimeout(pending);
       container.removeEventListener("select", schedule);
       win.removeEventListener("commandstate", schedule);

@@ -340,5 +340,14 @@
   },
   "tone_sky": {
     "message": "Sky"
+  },
+  "toLight": {
+    "message": "Switch to light mode"
+  },
+  "toDark": {
+    "message": "Switch to dark mode"
+  },
+  "moreSettings": {
+    "message": "More settings…"
   }
 }

@@ -2,10 +2,18 @@
 "use strict";
 
 var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
-  getAPI() {
+  getAPI(context) {
     this.start();
     return {
       ribbonbird: {
+        onSettingRequest: new ExtensionCommon.EventManager({
+          context,
+          name: "ribbonbird.onSettingRequest",
+          register: fire => {
+            this.listeners.add(fire);
+            return () => this.listeners.delete(fire);
+          },
+        }).api(),
         apply: async settings => this.apply(settings),
       },
     };
@@ -24,6 +32,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.previewQueue = new Map(); // folder -> klucze wiadomości bez podglądu
     this.rowPatches = new Map(); // Document -> przywrócenie wysokości wierszy
     this.ribbons = new Map(); // okno główne -> wstążka
+    this.listeners = new Set();
 
     const { MailServices } = ChromeUtils.importESModule(
       "resource:///modules/MailServices.sys.mjs"
@@ -250,6 +259,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
     const ribbon = this.ribbonScript.createRibbon(win, {
       t: key => this.extension.localeData.localizeMessage(key),
+      getSettings: () => this.settings,
+      request: patch => this.listeners.forEach(fire => fire.async(patch)),
       openOptions: w =>
         w.document.getElementById("tabmail").openTab("contentTab", {
           url: new URL(

@@ -340,5 +340,14 @@
   },
   "tone_sky": {
     "message": "Błękit"
+  },
+  "toLight": {
+    "message": "Przełącz na jasny"
+  },
+  "toDark": {
+    "message": "Przełącz na ciemny"
+  },
+  "moreSettings": {
+    "message": "Więcej ustawień…"
   }
 }
