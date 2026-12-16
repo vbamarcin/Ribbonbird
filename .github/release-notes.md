@@ -2,7 +2,6 @@
 
 - Buttons of other add-ons now sit on the compose ribbon.
 - **Light message background** option for the dark theme, also on the ribbon.
-- Fixed: buttons of other add-ons disappeared from the compose window.
 - **Automatic updates** from GitHub releases, plus **Check for updates** in the settings. Install this version by hand once; later ones arrive by themselves.
 - **Ribbon in the compose window** with icons in its right-click menu.
 - **All unread** row above the accounts and an **Unread** button on the ribbon.
