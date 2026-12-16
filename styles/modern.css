@@ -161,7 +161,7 @@
   #quick-filter-bar .button[aria-pressed="true"],
   #threadPaneQuickFilterButton[aria-pressed="true"] {
     background-color: color-mix(in srgb, var(--om-accent) 38%, var(--om-raised)) !important;
-    color: #fff !important;
+    color: var(--om-text-strong) !important;
   }
 
   #quick-filter-bar .button-group {

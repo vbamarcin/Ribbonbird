@@ -4,7 +4,6 @@
 
 @-moz-document regexp("(chrome://(messenger|calendar|chat|global|mozapps)/|about:(3pane|message|addressbook|accountsettings|preferences|addons)).*") {
   :root {
-    color-scheme: dark !important;
 
     --color-surface-base: var(--om-base) !important;
     --color-surface-raised: var(--om-raised) !important;
@@ -19,10 +18,10 @@
     --layout-background-2: var(--om-raised) !important;
     --layout-background-3: var(--om-hover) !important;
     --layout-background-4: var(--om-strong) !important;
-    --layout-color-0: #ffffff !important;
-    --layout-color-1: #f3f3f3 !important;
-    --layout-color-2: #c8c8c8 !important;
-    --layout-color-3: #9a9a9a !important;
+    --layout-color-0: var(--om-text-strong) !important;
+    --layout-color-1: var(--om-text) !important;
+    --layout-color-2: var(--om-text-2) !important;
+    --layout-color-3: var(--om-text-muted) !important;
     --layout-border-0: var(--om-border) !important;
     --layout-border-1: var(--om-border) !important;
     --layout-border-2: var(--om-strong) !important;
@@ -161,14 +160,14 @@
 
   #folderTree li.selected > .container {
     background-color: color-mix(in srgb, var(--om-accent) 20%, transparent) !important;
-    color: #fff !important;
+    color: var(--om-text-strong) !important;
     box-shadow: inset 3px 0 0 var(--om-accent) !important;
     font-weight: 600 !important;
     outline: none !important;
   }
 
   #folderTree li.selected > .container .name {
-    color: #fff !important;
+    color: var(--om-text-strong) !important;
   }
 
   #folderTree li > .container > .name {
@@ -180,7 +179,7 @@
   }
 
   #folderTree li > .container > .icon {
-    --icon-color: #b8b8b8 !important;
+    --icon-color: var(--om-icon-fg) !important;
   }
 
   #folderTree li:is([data-folder-type="inbox"], [data-server-type]) > .container > .icon {
@@ -242,17 +241,17 @@
   }
 
   #threadTree .card-layout .date {
-    color: #a8a8a8 !important;
+    color: var(--om-text-muted) !important;
   }
 
   /* Przeczytane są przygaszone... */
   #threadTree tr[is="thread-card"][data-properties~="read"]:not(.selected) .sender {
-    color: #c4c4c4 !important;
+    color: var(--om-text-read) !important;
     font-weight: 400 !important;
   }
 
   #threadTree tr[is="thread-card"][data-properties~="read"]:not(.selected) .subject {
-    color: #949494 !important;
+    color: var(--om-text-dim) !important;
     font-weight: 400 !important;
   }
 
@@ -276,12 +275,12 @@
   }
 
   #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) .sender {
-    color: #fff !important;
+    color: var(--om-text-strong) !important;
     font-weight: 800 !important;
   }
 
   #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) .subject {
-    color: var(--om-tag-new, #fff) !important;
+    color: var(--om-tag-new, var(--om-text-strong)) !important;
     font-weight: 700 !important;
   }
 
@@ -308,7 +307,7 @@
 
   /* Widok tabeli */
   #threadTree tr[is="thread-row"][data-properties~="read"]:not(.selected) {
-    color: #a0a0a0 !important;
+    color: var(--om-text-dim) !important;
   }
 
   #threadTree tr[is="thread-row"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]):not(.selected) {
@@ -316,7 +315,7 @@
   }
 
   #threadTree tr[is="thread-row"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) {
-    color: #fff !important;
+    color: var(--om-text-strong) !important;
     font-weight: 700;
   }
 
@@ -340,8 +339,8 @@
   /* Kolory etykiet. Jasność jest wymuszona, więc czytelny jest też ciemny
      granat; barwa zostaje taka jak w ustawieniach etykiety. */
   #threadTree tr[data-properties~="tagged"] {
-    --om-tag: oklch(from var(--tag-color) 0.72 c h);
-    --om-tag-new: oklch(from var(--tag-color) 0.87 c h);
+    --om-tag: oklch(from var(--tag-color) var(--om-tag-l) c h);
+    --om-tag-new: oklch(from var(--tag-color) var(--om-tag-new-l) c h);
   }
 
   #threadTree tr[is="thread-card"][data-properties~="tagged"][data-properties][data-properties] :is(.sender, .subject),
@@ -351,25 +350,25 @@
 
   /* Nowa z etykietą: nadawca zostaje biały, etykietę niesie temat. */
   #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"])[data-properties~="tagged"][data-properties][data-properties] .sender {
-    color: #fff !important;
+    color: var(--om-text-strong) !important;
   }
 
   #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"])[data-properties~="tagged"][data-properties][data-properties] .subject {
-    color: var(--om-tag-new, #fff) !important;
+    color: var(--om-tag-new, var(--om-text-strong)) !important;
   }
 
   #threadTree tr[is="thread-row"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"])[data-properties~="tagged"][data-properties][data-properties] {
-    color: #fff !important;
+    color: var(--om-text-strong) !important;
   }
 
   #threadTree tr[is="thread-row"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"])[data-properties~="tagged"][data-properties][data-properties] > td.subjectcol-column {
-    color: var(--om-tag-new, #fff) !important;
+    color: var(--om-tag-new, var(--om-text-strong)) !important;
   }
 
   /* Ikonki etykiet na karcie (wewnątrz thread-card-tags) */
   .tag-icon {
-    fill: oklch(from var(--tag-color, #9a9a9a) 0.45 c h) !important;
-    stroke: oklch(from var(--tag-color, #9a9a9a) 0.78 c h) !important;
+    fill: oklch(from var(--tag-color, #9a9a9a) var(--om-tag-icon-fill-l) c h) !important;
+    stroke: oklch(from var(--tag-color, #9a9a9a) var(--om-tag-icon-stroke-l) c h) !important;
   }
 
   /* Podgląd treści pod tematem */
@@ -384,14 +383,14 @@
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-    color: #8f8f8f;
+    color: var(--om-text-preview);
     font-size: var(--om-font-small);
     font-weight: 400;
     line-height: 1.5;
   }
 
   #threadTree tr:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) .thread-card-subject-container[data-om-preview]::after {
-    color: #e4e4e4;
+    color: var(--om-text-preview-new);
   }
 
   /* Kompaktowe karty (dwuwierszowy układ Thunderbirda) */
@@ -528,7 +527,7 @@
 
   #threadTree tr[is="thread-row"].selected {
     background-color: color-mix(in srgb, var(--om-accent) 24%, var(--om-base)) !important;
-    color: #fff !important;
+    color: var(--om-text-strong) !important;
   }
 
   #quickFilterBarContainer {

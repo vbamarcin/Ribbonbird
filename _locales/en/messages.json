@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Dark theme with a classic ribbon, accent colors, avatars and Fluent icons."
+    "message": "Light and dark theme with a classic ribbon, accent colors, avatars and Fluent icons."
   },
   "optTitle": {
     "message": "Ribbonbird: appearance"
@@ -322,5 +322,23 @@
   },
   "btnSettings": {
     "message": "Settings"
+  },
+  "secMode": {
+    "message": "Theme"
+  },
+  "mode_dark": {
+    "message": "Dark"
+  },
+  "mode_light": {
+    "message": "Light"
+  },
+  "tone_snow": {
+    "message": "Snow"
+  },
+  "tone_paper": {
+    "message": "Paper"
+  },
+  "tone_sky": {
+    "message": "Sky"
   }
 }

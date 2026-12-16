@@ -105,6 +105,27 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
         --om-hover: ${c.hover};
         --om-border: ${c.border};
         --om-strong: ${c.strong};
+        color-scheme: ${s.mode} !important;
+        --om-text: ${c.text};
+        --om-text-strong: ${c.textStrong};
+        --om-text-2: ${c.text2};
+        --om-text-read: ${c.textRead};
+        --om-text-dim: ${c.textDim};
+        --om-text-muted: ${c.textMuted};
+        --om-text-preview: ${c.textPreview};
+        --om-text-preview-new: ${c.textPreviewNew};
+        --om-icon-fg: ${c.iconFg};
+        --om-tag-l: ${c.tagL};
+        --om-tag-new-l: ${c.tagNewL};
+        --om-tag-icon-fill-l: ${c.tagIconFillL};
+        --om-tag-icon-stroke-l: ${c.tagIconStrokeL};
+        --om-shadow: ${c.shadow};
+        --om-ribbon-icon: ${c.ribbonIcon};
+        --om-green: ${c.green};
+        --om-blue: ${c.blue};
+        --om-purple: ${c.purple};
+        --om-orange: ${c.orange};
+        --om-red: ${c.red};
         --om-avatar-radius: ${s.avatarShape === "square" ? "22%" : "50%"};
       }
     }`;

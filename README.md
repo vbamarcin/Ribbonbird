@@ -1,8 +1,8 @@
 # Ribbonbird
 
-**A dark theme with a classic ribbon for Thunderbird.**
+**A light and dark theme with a classic ribbon for Thunderbird.**
 
-Ribbonbird gives Thunderbird a modern dark look and the ribbon layout many people miss when they move away from Outlook: tabs, groups of large buttons, avatars, message cards and your own accent color.
+Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout many people miss when they move away from Outlook: tabs, groups of large buttons, avatars, message cards and your own accent color.
 
 ![Ribbonbird with the classic ribbon](screenshots/ribbon.png)
 
@@ -11,7 +11,7 @@ Ribbonbird gives Thunderbird a modern dark look and the ribbon layout many peopl
 ## Features
 
 - **Classic ribbon** with File, Home, Send / Receive, Folder and View tabs. Buttons run Thunderbird's own commands. Double-click a tab to collapse it.
-- **Dark theme** with three backgrounds (Graphite, Midnight, OLED black), ten accent colors and a custom color picker.
+- **Light and dark themes**, each with three backgrounds (Snow, Paper, Sky / Graphite, Midnight, OLED black), ten accent colors and a custom color picker.
 - **Avatars** in the message list and header: address book photo, otherwise colored initials.
 - **Message cards** with sender, subject and a one-line preview, in a compact or a roomier size.
 - **Unread mail that stands out**, including collapsed threads with unread replies.
@@ -24,11 +24,13 @@ Ribbonbird gives Thunderbird a modern dark look and the ribbon layout many peopl
 | --- | --- |
 | ![Midnight theme](screenshots/midnight-violet.png) | ![Command bar](screenshots/command-bar.png) |
 
+![Light theme](screenshots/light.png)
+
 ![Settings](screenshots/settings.png)
 
 ## Install
 
-1. Download [`dist/ribbonbird-1.0.0.xpi`](dist/ribbonbird-1.0.0.xpi) (use the **Download raw file** button).
+1. Download [`dist/ribbonbird-1.1.0.xpi`](dist/ribbonbird-1.1.0.xpi) (use the **Download raw file** button).
 2. In Thunderbird open **Add-ons and Themes**.
 3. Click the gear icon, choose **Install Add-on From File…** and pick the `.xpi`.
 4. Restart Thunderbird.

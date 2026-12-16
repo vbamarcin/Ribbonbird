@@ -1,6 +1,6 @@
 {
   "extDescription": {
-    "message": "Ciemny motyw z klasyczną wstążką, kolorem przewodnim, avatarami i ikonami Fluent."
+    "message": "Jasny i ciemny motyw z klasyczną wstążką, kolorem przewodnim, avatarami i ikonami Fluent."
   },
   "optTitle": {
     "message": "Ribbonbird: wygląd"
@@ -322,5 +322,23 @@
   },
   "btnSettings": {
     "message": "Ustawienia wyglądu"
+  },
+  "secMode": {
+    "message": "Motyw"
+  },
+  "mode_dark": {
+    "message": "Ciemny"
+  },
+  "mode_light": {
+    "message": "Jasny"
+  },
+  "tone_snow": {
+    "message": "Śnieg"
+  },
+  "tone_paper": {
+    "message": "Papier"
+  },
+  "tone_sky": {
+    "message": "Błękit"
   }
 }

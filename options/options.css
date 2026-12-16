@@ -7,6 +7,10 @@
   --raised: #292929;
   --hover: #333333;
   --border: #383838;
+  --text: #f3f3f3;
+  --text-strong: #ffffff;
+  --text-muted: #a8a8a8;
+  --text-2: #c8c8c8;
 }
 
 * { box-sizing: border-box; }
@@ -15,14 +19,14 @@ body {
   margin: 0;
   padding: 32px 16px 48px;
   background: var(--deep);
-  color: #f3f3f3;
+  color: var(--text);
   font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
 }
 
 main { max-width: 680px; margin: 0 auto; display: grid; gap: 16px; }
 header { display: flex; align-items: center; gap: 14px; }
 h1 { margin: 0; font-size: 26px; font-weight: 700; }
-header p { margin: 0; color: #a8a8a8; }
+header p { margin: 0; color: var(--text-muted); }
 h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
 
 section {
@@ -36,15 +40,15 @@ section {
 .preview { display: grid; grid-template-columns: 180px 1fr; padding: 0; overflow: hidden; }
 .preview nav { background: var(--deep); padding: 12px; display: grid; gap: 4px; align-content: start; border-right: 1px solid var(--border); }
 .preview .new { background: var(--accent); color: var(--accent-text); border-radius: 6px; padding: 7px 10px; font-weight: 600; text-align: center; margin-bottom: 8px; }
-.folder { border-radius: 6px; padding: 5px 10px; display: flex; justify-content: space-between; color: #c8c8c8; }
-.folder.active { background: color-mix(in srgb, var(--accent) 20%, transparent); box-shadow: inset 3px 0 0 var(--accent); color: #fff; font-weight: 600; }
+.folder { border-radius: 6px; padding: 5px 10px; display: flex; justify-content: space-between; color: var(--text-2); }
+.folder.active { background: color-mix(in srgb, var(--accent) 20%, transparent); box-shadow: inset 3px 0 0 var(--accent); color: var(--text-strong); font-weight: 600; }
 .folder b { color: var(--accent); }
 .mail { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
 .mail:last-child { border-bottom: none; }
 .mail.selected { background: color-mix(in srgb, var(--accent) 20%, var(--base)); box-shadow: inset 3px 0 0 var(--accent); }
 .mail div { display: grid; flex: 1; min-width: 0; }
-.mail em { font-style: normal; color: #b8b8b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.mail time { color: #a8a8a8; font-size: 12px; }
+.mail em { font-style: normal; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mail time { color: var(--text-muted); font-size: 12px; }
 .avatar { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--c); display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 12.5px; }
 body.square .avatar { border-radius: 22%; }
 body.no-avatars .avatar { display: none; }
@@ -57,7 +61,7 @@ body.no-avatars .avatar { display: none; }
   padding: 0; transition: transform 120ms ease;
 }
 .swatch:hover { transform: scale(1.1); }
-.swatch[aria-checked="true"] { box-shadow: 0 0 0 2px #fff; border-color: var(--base); }
+.swatch[aria-checked="true"] { box-shadow: 0 0 0 2px var(--text-strong); border-color: var(--base); }
 input[type="color"] { width: 44px; height: 32px; border: 1px solid var(--border); border-radius: 8px; background: var(--raised); cursor: pointer; }
 
 .segmented { display: inline-flex; background: var(--deep); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; }
@@ -70,7 +74,7 @@ button:hover { background-color: var(--hover); }
 
 .row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 9px 0; cursor: pointer; }
 .row + .row { border-top: 1px solid var(--border); }
-.row small { display: block; color: #a8a8a8; }
+.row small { display: block; color: var(--text-muted); }
 
 input[role="switch"] {
   appearance: none; flex: none; width: 42px; height: 22px; margin: 0; border-radius: 11px;
@@ -93,3 +97,5 @@ input[role="switch"]:checked::before { transform: translateX(20px); background: 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.segmented button[hidden] { display: none; }

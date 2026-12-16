@@ -58,10 +58,19 @@ function build() {
   picker.addEventListener("change", () => save({ accent: picker.value }));
   swatches.appendChild(picker);
 
+  const modes = document.getElementById("modes");
+  for (const key of Object.keys(MODE_COLORS)) {
+    const name = msg(`mode_${key}`);
+    choice(modes, key, name, () => save({ mode: key })).textContent = name;
+  }
+
   const tones = document.getElementById("tones");
-  for (const key of Object.keys(TONES)) {
+  for (const [key, tone] of Object.entries(TONES)) {
     const name = msg(`tone_${key}`);
-    choice(tones, key, name, () => save({ tone: key })).textContent = name;
+    const setting = tone.mode === "light" ? "lightTone" : "tone";
+    const button = choice(tones, key, name, () => save({ [setting]: key }));
+    button.textContent = name;
+    button.dataset.mode = tone.mode;
   }
 
   const sizes = document.getElementById("sizes");
@@ -83,18 +92,28 @@ function build() {
 }
 
 function render() {
-  const t = TONES[settings.tone];
+  const t = palette(settings);
+  document.documentElement.style.colorScheme = settings.mode;
   const style = document.documentElement.style;
-  style.setProperty("--accent", settings.accent);
-  style.setProperty("--accent-text", textOn(settings.accent));
+  style.setProperty("--accent", accentFor(settings));
+  style.setProperty("--accent-text", textOn(accentFor(settings)));
   for (const key of ["deep", "base", "raised", "hover", "border"]) {
     style.setProperty(`--${key}`, t[key]);
   }
+  style.setProperty("--text", t.text);
+  style.setProperty("--text-strong", t.textStrong);
+  style.setProperty("--text-muted", t.textMuted);
+  style.setProperty("--text-2", t.text2);
   for (const b of document.querySelectorAll("#swatches button")) {
     b.setAttribute("aria-checked", b.dataset.value === settings.accent);
   }
+  for (const b of document.querySelectorAll("#modes button")) {
+    b.setAttribute("aria-checked", b.dataset.value === settings.mode);
+  }
+  const tone = settings.mode === "light" ? settings.lightTone : settings.tone;
   for (const b of document.querySelectorAll("#tones button")) {
-    b.setAttribute("aria-checked", b.dataset.value === settings.tone);
+    b.hidden = b.dataset.mode !== settings.mode;
+    b.setAttribute("aria-checked", b.dataset.value === tone);
   }
   for (const b of document.querySelectorAll("#sizes button")) {
     b.setAttribute("aria-checked", b.dataset.value === settings.textSize);
