@@ -33,6 +33,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.rowPatches = new Map(); // Document -> przywrócenie wysokości wierszy
     this.ribbons = new Map(); // okno główne -> wstążka
     this.listeners = new Set();
+    this.menus = new Map(); // Document -> przebudowane menu wiadomości
 
     const { MailServices } = ChromeUtils.importESModule(
       "resource:///modules/MailServices.sys.mjs"
@@ -48,6 +49,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       .getProtocolHandler("resource")
       .QueryInterface(Ci.nsIResProtocolHandler);
     this.resources.setSubstitution("ribbonbird", this.extension.rootURI);
+
+    this.menuScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/contextmenu.js?v=${this.extension.version}`,
+      this.menuScript
+    );
 
     this.ribbonScript = {};
     Services.scriptloader.loadSubScript(
@@ -151,6 +158,9 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
     if (s.commandBar || s.ribbon) {
       urls.push(`resource://ribbonbird/styles/commandbar.css?v=${this.extension.version}`);
+    }
+    if (s.contextMenu) {
+      urls.push(`resource://ribbonbird/styles/contextmenu.css?v=${this.extension.version}`);
     }
     if (s.icons) {
       urls.push(`resource://ribbonbird/styles/icons.css?v=${this.extension.version}`);
@@ -356,6 +366,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     win.addEventListener("unload", unload, { once: true });
     this.documents.set(doc, () => {
       win.removeEventListener("unload", unload);
+      this.syncContextMenu(doc, false);
       root.removeEventListener("click", expandThread);
       for (const name of events) {
         win.removeEventListener(name, selectionChanged, true);
@@ -376,8 +387,26 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     schedule();
   }
 
+  // Menu pod prawym przyciskiem w układzie jak w Outlooku.
+  syncContextMenu(doc, enabled) {
+    const existing = this.menus.get(doc);
+    if (enabled && !existing) {
+      const menu = this.menuScript.createContextMenu(doc, key =>
+        this.extension.localeData.localizeMessage(key)
+      );
+      if (menu) {
+        this.menus.set(doc, menu);
+        doc.defaultView.addEventListener("unload", () => this.menus.delete(doc), { once: true });
+      }
+    } else if (!enabled && existing) {
+      existing.remove();
+      this.menus.delete(doc);
+    }
+  }
+
   refresh(doc) {
     try {
+      this.syncContextMenu(doc, !!this.settings?.contextMenu);
       if (doc.documentURI === "about:3pane") {
         this.decorateList(doc);
       } else {

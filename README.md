@@ -18,6 +18,7 @@ Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout
 - **Tag colors** kept readable on dark backgrounds, even dark navy ones.
 - **Threads:** one click expands or collapses, double click opens.
 - **Quick switches** on the ribbon for light/dark and accent color.
+- **Right-click menu** arranged like Outlook's, with colored icons.
 - **Fluent icons**, rounded panels and a folder tree with indent guides.
 - Every part can be switched off separately. English and Polish.
 

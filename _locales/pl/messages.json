@@ -349,5 +349,29 @@
   },
   "moreSettings": {
     "message": "Więcej ustawień…"
+  },
+  "ctxDelete": {
+    "message": "Usuń"
+  },
+  "ctxArchive": {
+    "message": "Archiwizuj"
+  },
+  "ctxMarkRead": {
+    "message": "Oznacz jako przeczytane"
+  },
+  "ctxMarkUnread": {
+    "message": "Oznacz jako nieprzeczytane"
+  },
+  "ctxJunk": {
+    "message": "Oznacz jako niechciane"
+  },
+  "ctxNotJunk": {
+    "message": "To nie jest niechciane"
+  },
+  "contextMenu": {
+    "message": "Menu prawego przycisku jak w Outlooku"
+  },
+  "contextMenuHint": {
+    "message": "Główne akcje na górze, z kolorowymi ikonami."
   }
 }

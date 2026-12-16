@@ -349,5 +349,29 @@
   },
   "moreSettings": {
     "message": "More settings…"
+  },
+  "ctxDelete": {
+    "message": "Delete"
+  },
+  "ctxArchive": {
+    "message": "Archive"
+  },
+  "ctxMarkRead": {
+    "message": "Mark as read"
+  },
+  "ctxMarkUnread": {
+    "message": "Mark as unread"
+  },
+  "ctxJunk": {
+    "message": "Mark as junk"
+  },
+  "ctxNotJunk": {
+    "message": "Not junk"
+  },
+  "contextMenu": {
+    "message": "Outlook-style right-click menu"
+  },
+  "contextMenuHint": {
+    "message": "Main actions on top, with colored icons."
   }
 }

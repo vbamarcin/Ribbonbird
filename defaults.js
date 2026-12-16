@@ -11,6 +11,7 @@ const DEFAULTS = {
   preview: true,
   rounded: true,
   commandBar: true,
+  contextMenu: true,
   ribbon: true,
   compact: true,
   threadSingle: true,

@@ -1,6 +1,7 @@
 ## What's new
 
-- Clicking the first message of a thread now toggles it: one click expands, the next one collapses.
+- The message right-click menu is arranged like Outlook's, with colored icons.
+- Clicking the first message of a thread toggles it: one click expands, the next one collapses.
 
 ## Install
 

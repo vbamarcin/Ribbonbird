@@ -1,0 +1,69 @@
+/* Outlook-like context menus. The message menu is reordered by api/contextmenu.js. */
+
+@-moz-document regexp("(chrome://messenger/|about:(3pane|message|addressbook)).*") {
+  menupopup:not(#om-none) {
+    --panel-background: var(--om-raised) !important;
+    --panel-background-color: var(--om-raised) !important;
+    --panel-color: var(--om-text) !important;
+    --panel-text-color: var(--om-text) !important;
+    --panel-border-color: var(--om-border) !important;
+    --panel-border-radius: 10px !important;
+    --panel-padding-block: 5px !important;
+    --panel-separator-color: var(--om-border) !important;
+    --menuitem-hover-background-color: var(--om-hover) !important;
+    --menuitem-vertical-padding: 6px !important;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+    font-size: var(--om-font) !important;
+  }
+
+  menupopup > menu,
+  menupopup > menuitem {
+    margin-inline: 5px !important;
+    padding-inline: 8px 12px !important;
+    border-radius: 6px !important;
+  }
+
+  menupopup > menuseparator {
+    margin-block: 4px !important;
+  }
+
+  /* -- menu wiadomości ------------------------------------------------- */
+
+  /* rząd małych ikonek zastępują pełne pozycje */
+  #mailContext.om-context #mailContext-navigation,
+  #mailContext.om-context #mailContext-sep-navigation {
+    display: none !important;
+  }
+
+  /* ikony: każda pozycja dostaje miejsce, żeby napisy stały równo */
+  #mailContext.om-context > :is(menu, menuitem) > .menu-icon {
+    display: flex !important;
+    appearance: none !important;
+    inline-size: 17px !important;
+    block-size: 17px !important;
+    margin-inline-end: 12px !important;
+    -moz-context-properties: fill, stroke;
+    fill: color-mix(in srgb, var(--om-menu-icon, var(--om-text-2)) 20%, transparent);
+    stroke: var(--om-menu-icon, var(--om-text-2));
+  }
+
+  #mailContext.om-context > #navContext-delete { --menuitem-icon: var(--icon-trash) !important; }
+  #mailContext.om-context > #navContext-archive { --menuitem-icon: var(--icon-archive) !important; --om-menu-icon: var(--om-green); }
+  #mailContext.om-context > #mailContext-moveMenu { --menuitem-icon: url("resource://ribbonbird/icons/r-move.svg") !important; --om-menu-icon: var(--om-blue); }
+  #mailContext.om-context > #mailContext-copyMenu { --menuitem-icon: var(--icon-copy) !important; --om-menu-icon: var(--om-blue); }
+  #mailContext.om-context > #navContext-markRead { --menuitem-icon: url("resource://ribbonbird/icons/r-read.svg") !important; }
+  #mailContext.om-context > #navContext-markUnread { --menuitem-icon: var(--icon-unread) !important; }
+  #mailContext.om-context > #mailContext-tags { --menuitem-icon: var(--icon-tag) !important; --om-menu-icon: var(--om-orange); }
+  #mailContext.om-context > #mailContext-mark { --menuitem-icon: url("resource://ribbonbird/icons/r-flag.svg") !important; --om-menu-icon: var(--om-red); }
+  #mailContext.om-context > #mailContext-reply { --menuitem-icon: var(--icon-reply) !important; --om-menu-icon: var(--om-purple); }
+  #mailContext.om-context > #mailContext-forwardRedirect { --menuitem-icon: var(--icon-forward) !important; --om-menu-icon: var(--om-blue); }
+  #mailContext.om-context > #mailContext-editAsNew { --menuitem-icon: var(--icon-pencil) !important; }
+  #mailContext.om-context > #navContext-markAsJunk,
+  #mailContext.om-context > #navContext-markAsNotJunk { --menuitem-icon: var(--icon-spam) !important; --om-menu-icon: var(--om-orange); }
+  #mailContext.om-context > #mailContext-open { --menuitem-icon: var(--icon-mail) !important; }
+  #mailContext.om-context > #mailContext-organize { --menuitem-icon: var(--icon-folder) !important; }
+  #mailContext.om-context > #mailContext-threads { --menuitem-icon: url("resource://ribbonbird/icons/r-threads.svg") !important; }
+  #mailContext.om-context > #mailContext-saveAs { --menuitem-icon: var(--icon-download) !important; }
+  #mailContext.om-context > #mailContext-print { --menuitem-icon: var(--icon-print) !important; }
+  #mailContext.om-context > #mailContext-copy { --menuitem-icon: var(--icon-copy) !important; }
+}
