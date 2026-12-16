@@ -1,6 +1,6 @@
 ## What's new
 
-- Watched-folder notifications now use Ribbonbird's own popup (bottom-right corner), so they show even when Windows notifications are turned off for Thunderbird. The test button works again.
+- A message opened in its own window now has an Outlook-style ribbon (delete, reply, move and copy, tags, previous/next, print, light/dark message body). The old toolbar is hidden; the menu bar is shown with Alt.
 
 ## Install
 

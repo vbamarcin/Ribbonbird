@@ -76,6 +76,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.listeners = new Set();
     this.watchMenus = new Map(); // about:3pane -> pozycja menu folderów
     this.composeRibbons = new Map(); // okno pisania -> wstążka
+    this.messageRibbons = new Map(); // osobne okno wiadomości -> wstążka
     this.unreadRows = new Map(); // about:3pane -> wiersz nad drzewem folderów
     this.todayHeaders = new Map(); // okno główne -> nagłówek panelu Wydarzenia
     this.menus = new Map(); // Document -> przebudowane menu wiadomości
@@ -361,7 +362,40 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
   }
 
+  // Wiadomość otwarta w osobnym oknie ma własną wstążkę.
+  syncMessageWindow(win) {
+    const existing = this.messageRibbons.get(win);
+    if (!this.settings?.ribbon) {
+      existing?.remove();
+      this.messageRibbons.delete(win);
+      return;
+    }
+    if (existing) {
+      existing.update();
+      return;
+    }
+    if (!this.messageScript) {
+      this.messageScript = {};
+      Services.scriptloader.loadSubScript(
+        `resource://ribbonbird/api/messagewindow.js?v=${this.extension.version}`,
+        this.messageScript
+      );
+    }
+    const ribbon = this.messageScript.createMessageRibbon(win, {
+      t: key => this.extension.localeData.localizeMessage(key),
+      getSettings: () => this.settings,
+      request: patch => this.listeners.forEach(fire => fire.async(patch)),
+    });
+    if (ribbon) {
+      this.messageRibbons.set(win, ribbon);
+      win.addEventListener("unload", () => this.messageRibbons.delete(win), { once: true });
+    }
+  }
+
   syncRibbons() {
+    for (const win of Services.wm.getEnumerator("mail:messageWindow")) {
+      this.syncMessageWindow(win);
+    }
     for (const win of Services.wm.getEnumerator("msgcompose")) {
       this.syncCompose(win);
     }
@@ -436,6 +470,15 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
         this.syncCompose(win);
       } else {
         win.addEventListener("load", () => this.syncCompose(win), { once: true });
+      }
+      return;
+    }
+    if (url === "chrome://messenger/content/messageWindow.xhtml" && this.settings) {
+      const win = doc.defaultView;
+      if (doc.readyState === "complete") {
+        this.syncMessageWindow(win);
+      } else {
+        win.addEventListener("load", () => this.syncMessageWindow(win), { once: true });
       }
       return;
     }
@@ -875,6 +918,10 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       ribbon.remove();
     }
     this.composeRibbons.clear();
+    for (const ribbon of this.messageRibbons.values()) {
+      ribbon.remove();
+    }
+    this.messageRibbons.clear();
     for (const header of this.todayHeaders.values()) {
       header.remove();
     }

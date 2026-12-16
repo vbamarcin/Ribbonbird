@@ -1,7 +1,7 @@
 /* Wstążka jak w klasycznym Outlooku (budowana przez api/ribbon.js). */
 @namespace html url("http://www.w3.org/1999/xhtml");
 
-@-moz-document url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@-moz-document url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml"), url("chrome://messenger/content/messageWindow.xhtml") {
   #om-ribbon {
     flex: none;
     margin: 0 6px 4px 4px;
@@ -160,7 +160,7 @@
 }
 
 /* Szybkie przełączniki: jasny/ciemny i kolor przewodni */
-@-moz-document url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@-moz-document url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml"), url("chrome://messenger/content/messageWindow.xhtml") {
   #om-ribbon .om-quick {
     display: flex;
     align-items: center;
@@ -240,8 +240,8 @@
   }
 }
 
-/* Wąskie okno pisania: same ikony, nazwy w podpowiedziach. */
-@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+/* Wąskie okno pisania lub wiadomości: same ikony, nazwy w podpowiedziach. */
+@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml"), url("chrome://messenger/content/messageWindow.xhtml") {
   #om-ribbon.narrow .om-label {
     display: none !important;
   }
@@ -270,7 +270,7 @@
   }
 }
 
-@-moz-document url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+@-moz-document url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml"), url("chrome://messenger/content/messageWindow.xhtml") {
   #om-ribbon .om-button[aria-pressed="true"] {
     background: color-mix(in srgb, var(--om-accent) 28%, transparent) !important;
   }
@@ -527,5 +527,19 @@
 @-moz-document url("about:3pane") {
   #folderPaneWriteMessage {
     display: none !important;
+  }
+}
+
+/* Pusty pasek okna wiadomości znika; przyciski innych dodatków go przywracają. */
+@-moz-document url("chrome://messenger/content/messageWindow.xhtml") {
+  #mail-bar3:not(:has(> :is(toolbarbutton, toolbaritem):not([hidden]))) {
+    display: none !important;
+  }
+}
+
+@-moz-document url("chrome://messenger/content/messageWindow.xhtml") {
+  #om-ribbon.narrow .om-button {
+    min-inline-size: 30px !important;
+    padding-inline: 2px !important;
   }
 }

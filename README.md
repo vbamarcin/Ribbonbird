@@ -35,6 +35,8 @@ One row above your accounts shows unread mail from **all your accounts**, with a
 
 A ribbon with Message, Insert and Options tabs, buttons of your other add-ons on it, and a **light page** switch so signatures stay readable in the dark theme.
 
+A message opened in its own window gets a ribbon too: delete, reply, move and copy, tags, previous and next.
+
 ![Compose window with ribbon and light page](screenshots/compose.png)
 
 ### Right-click menus that make sense

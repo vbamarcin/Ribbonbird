@@ -640,5 +640,23 @@
   },
   "watchSearch": {
     "message": "Search folders…"
+  },
+  "btnCopyTo": {
+    "message": "Copy to"
+  },
+  "btnMarkUnread": {
+    "message": "Unread"
+  },
+  "grpNavigate": {
+    "message": "Navigate"
+  },
+  "btnPrevious": {
+    "message": "Previous"
+  },
+  "btnNext": {
+    "message": "Next"
+  },
+  "btnSaveAs": {
+    "message": "Save as"
   }
 }

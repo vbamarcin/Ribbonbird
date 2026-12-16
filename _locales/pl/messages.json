@@ -640,5 +640,23 @@
   },
   "watchSearch": {
     "message": "Szukaj folderu…"
+  },
+  "btnCopyTo": {
+    "message": "Kopiuj do"
+  },
+  "btnMarkUnread": {
+    "message": "Nieprzeczytana"
+  },
+  "grpNavigate": {
+    "message": "Nawigacja"
+  },
+  "btnPrevious": {
+    "message": "Poprzednia"
+  },
+  "btnNext": {
+    "message": "Następna"
+  },
+  "btnSaveAs": {
+    "message": "Zapisz jako"
   }
 }
