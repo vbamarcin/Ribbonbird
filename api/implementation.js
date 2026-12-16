@@ -77,6 +77,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       this.todayScript
     );
 
+    this.unreadScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/unread.js?v=${this.extension.version}`,
+      this.unreadScript
+    );
+
     this.ribbonScript = {};
     Services.scriptloader.loadSubScript(
       `resource://ribbonbird/api/ribbon.js?v=${this.extension.version}`,
@@ -303,6 +309,14 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     const ribbon = this.ribbonScript.createRibbon(win, {
       t: key => this.extension.localeData.localizeMessage(key),
       getSettings: () => this.settings,
+      unread: {
+        count: () => this.unreadScript.unreadTools.count(),
+        open: w =>
+          this.unreadScript.unreadTools.open(
+            w,
+            this.extension.localeData.localizeMessage("unreadFolderName")
+          ),
+      },
       openAppMenu: w =>
         Services.scriptloader.loadSubScript(
           `resource://ribbonbird/api/appmenu.js?v=${this.extension.version}`,

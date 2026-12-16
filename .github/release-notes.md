@@ -1,9 +1,6 @@
 ## What's new
 
-- Fixed: the **Settings** button on the ribbon and **More settings…** in the color popup did nothing.
-- **Performance section** in the settings: mail size, reclaimable space, largest folders, compacting, lightweight mode.
-- The folder right-click menu matches the message menu.
-- Clearer date header in the Events pane.
+- **Unread** button on the ribbon: all unread mail from every account in one tab.
 
 ## Install
 

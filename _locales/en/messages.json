@@ -418,5 +418,11 @@
   },
   "compactStarted": {
     "message": "Compacting started. Large folders can take several minutes."
+  },
+  "tabUnread": {
+    "message": "Unread"
+  },
+  "unreadFolderName": {
+    "message": "All unread"
   }
 }

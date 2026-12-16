@@ -1,5 +1,7 @@
-/* global Services */
+/* global Services, ChromeUtils, Ci */
 "use strict";
+
+const { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs");
 
 // Wstążka jak w klasycznym Outlooku. Każdy przycisk wywołuje polecenie
 // Thunderbirda tą samą drogą co przyciski na jego pasku narzędzi.
@@ -74,7 +76,7 @@ const TABS = [
   ]],
 ];
 
-this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request }) {
+this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread }) {
   const doc = win.document;
   const body = doc.getElementById("tabmail-container");
   const tabmail = doc.getElementById("tabmail");
@@ -152,6 +154,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   let pending = 0;
   const update = () => {
     pending = 0;
+    syncUnread();
     const mode = tabmail.currentTabInfo?.mode.name;
     ribbon.hidden = mode !== "mail3PaneTab" && mode !== "mailMessageTab";
     if (ribbon.hidden || ribbon.classList.contains("collapsed")) {
@@ -226,6 +229,18 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     panels.append(panel);
   });
 
+  // Wszystkie nieprzeczytane ze wszystkich kont, w osobnej karcie.
+  const unreadTab = button("om-unread", t("tabUnread"));
+  const unreadCount = html("span", "om-unread-count");
+  unreadTab.append(unreadCount);
+  unreadTab.addEventListener("click", () => unread.open(win));
+  tabs.append(unreadTab);
+  const syncUnread = () => {
+    const count = unread.count();
+    unreadCount.textContent = count > 999 ? "999+" : count;
+    unreadCount.hidden = !count;
+  };
+
   // Szybkie przełączniki wyglądu po prawej stronie zakładek.
   const icon = name => {
     const img = html("img", "om-icon");
@@ -288,6 +303,9 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   ribbon.classList.toggle("collapsed", Services.prefs.getBoolPref(COLLAPSED, false));
   select(0);
 
+  // Licznik ma się zmieniać także wtedy, gdy poczta przychodzi sama.
+  const folderListener = { onFolderIntPropertyChanged: () => schedule() };
+  MailServices.mailSession.AddFolderListener(folderListener, Ci.nsIFolderListener.intPropertyChanged);
   const container = tabmail.tabContainer;
   container.addEventListener("select", schedule);
   win.addEventListener("commandstate", schedule);
@@ -303,6 +321,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     },
     remove() {
       panel.remove();
+      MailServices.mailSession.RemoveFolderListener(folderListener);
       win.clearTimeout(pending);
       container.removeEventListener("select", schedule);
       win.removeEventListener("commandstate", schedule);

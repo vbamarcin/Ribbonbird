@@ -418,5 +418,11 @@
   },
   "compactStarted": {
     "message": "Porządkowanie rozpoczęte. Duże foldery mogą potrwać kilka minut."
+  },
+  "tabUnread": {
+    "message": "Nieprzeczytane"
+  },
+  "unreadFolderName": {
+    "message": "Wszystkie nieprzeczytane"
   }
 }
