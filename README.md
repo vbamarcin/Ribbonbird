@@ -23,6 +23,22 @@ A modern light and dark look for Thunderbird, with a classic ribbon, one place f
 
 Thunderbird is powerful, private and yours. But if you came from Outlook, you may miss the ribbon, the calm message list and the feeling that everything is one click away. Ribbonbird adds that, and you can switch the parts off one by one.
 
+## What you get that Thunderbird doesn't have
+
+| Thunderbird on its own | With Ribbonbird |
+| --- | --- |
+| A toolbar and a menu bar | 🎀 **A classic ribbon** in the main window, the compose window and a message opened in its own window |
+| Unread mail is spread over folders, unless you build a saved search yourself | 📬 **All unread mail from every account** in one row above your accounts, with a live count |
+| No single list where you choose which folders may notify you | 🔔 **Watched folders:** tick the folders, get a popup with a sound, click it to open the message. It shows even if Windows notifications are off for Thunderbird |
+| Message cards without avatars or a preview of the text | 👤 **Avatars and one-line previews** in the message list |
+| Threads open with a small arrow | 🧵 **One click on the message** opens or closes its thread and scrolls it into view |
+| Its own right-click menu order | 🖱️ **Outlook-style right-click menu:** Delete, Archive and Move on top, with colored icons |
+| Other add-ons put their compose buttons on a toolbar | 🧩 Those buttons sit in an **Add-ins group on the ribbon** |
+| No overview of what takes up space | 📊 **Performance section:** mail size, largest folders, compacting in one click |
+| Light and dark themes | 🎨 **Ten accent colors or your own**, three backgrounds and three text sizes, switched from the ribbon |
+
+<sub>Compared with a default Thunderbird 162. Some of this may be available through other add-ons.</sub>
+
 ## Highlights
 
 ### All your unread mail, one click away
@@ -51,7 +67,7 @@ Delete, Archive and Move on top, one per line, each with a colored icon. Folder 
 - **Unread mail stands out**, including collapsed threads with new replies.
 - **Tag colors** stay readable, even dark navy ones.
 - **Avatars**, one-line previews and a compact list.
-- **Watched folders:** a notification with a sound when mail lands in the folders you pick.
+- **Watched folders:** pick them from a list per account, or right-click a folder.
 - **Add-on updates** from the ribbon, all add-ons at once.
 - **Events pane** with a clear date header.
 - **Performance section:** mail size, largest folders, one-click compacting and a lightweight mode.
