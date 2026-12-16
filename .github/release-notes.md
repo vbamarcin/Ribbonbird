@@ -1,6 +1,8 @@
 ## What's new
 
-- Clearer date header in the Events pane: a day tile with the full weekday, month and week number.
+- **Performance section** in the settings: mail size, reclaimable space, largest folders, compacting, lightweight mode.
+- The folder right-click menu matches the message menu.
+- Clearer date header in the Events pane.
 
 ## Install
 

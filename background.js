@@ -39,8 +39,11 @@ async function apply() {
     properties: { color_scheme: s.mode, content_color_scheme: s.mode },
   });
 
+  // Tryb lekki wyłącza to, co kosztuje przy każdym rysowaniu listy.
+  const effective = s.lite ? { ...s, preview: false, avatars: false, rounded: false } : s;
+
   await browser.ribbonbird.apply({
-    ...s,
+    ...effective,
     accent,
     chosenAccent: s.accent,
     accents: ACCENTS,

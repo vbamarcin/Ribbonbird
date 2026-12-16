@@ -2,6 +2,53 @@
 
 const msg = key => browser.i18n.getMessage(key) || key;
 
+const size = bytes => {
+  const units = ["B", "KB", "MB", "GB"];
+  let i = 0;
+  while (bytes >= 1024 && i < units.length - 1) {
+    bytes /= 1024;
+    i++;
+  }
+  return `${bytes.toLocaleString(undefined, { maximumFractionDigits: i > 1 ? 1 : 0 })} ${units[i]}`;
+};
+
+async function diagnose() {
+  const d = await browser.ribbonbird.diagnostics();
+  document.getElementById("diagTotal").textContent = size(d.total);
+  document.getElementById("diagReclaim").textContent = size(d.reclaimable);
+  const list = document.getElementById("diagFolders");
+  list.replaceChildren(
+    ...d.biggest.map(f => {
+      const item = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = `${f.name} (${f.account})`;
+      const value = document.createElement("b");
+      value.textContent = size(f.size);
+      item.append(name, value);
+      return item;
+    })
+  );
+  document.getElementById("diagAddons").textContent = d.addons.join(", ") || "-";
+  for (const input of document.querySelectorAll("input[data-perf]")) {
+    input.checked = d[input.dataset.perf];
+  }
+}
+
+function buildPerformance() {
+  for (const input of document.querySelectorAll("input[data-perf]")) {
+    input.addEventListener("change", () =>
+      browser.ribbonbird.setPerformanceOption(input.dataset.perf, input.checked)
+    );
+  }
+  document.getElementById("refresh").addEventListener("click", diagnose);
+  document.getElementById("compact").addEventListener("click", async () => {
+    await browser.ribbonbird.compactFolders();
+    document.getElementById("compactStatus").textContent = msg("compactStarted");
+    setTimeout(diagnose, 4000);
+  });
+  diagnose();
+}
+
 function translatePage() {
   document.documentElement.lang = browser.i18n.getUILanguage();
   for (const el of document.querySelectorAll("[data-i18n]")) {
@@ -126,4 +173,5 @@ browser.storage.local.get().then(stored => {
   translatePage();
   build();
   render();
+  buildPerformance();
 });

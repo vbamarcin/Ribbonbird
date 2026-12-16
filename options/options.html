@@ -117,6 +117,38 @@
       </label>
     </section>
 
+    <section>
+      <h2 data-i18n="secPerf">Performance</h2>
+      <label class="row">
+        <span><span data-i18n="lite">Lightweight mode</span><small data-i18n="liteHint">Turns off previews, avatars and rounded panels.</small></span>
+        <input type="checkbox" role="switch" data-key="lite">
+      </label>
+      <label class="row">
+        <span><span data-i18n="autoCompact">Compact folders automatically</span><small data-i18n="autoCompactHint">Thunderbird reclaims space without asking.</small></span>
+        <input type="checkbox" role="switch" data-perf="autoCompact">
+      </label>
+      <label class="row">
+        <span><span data-i18n="indexer">Index messages for global search</span><small data-i18n="indexerHint">Off: less background work, but the top search bar stops finding mail.</small></span>
+        <input type="checkbox" role="switch" data-perf="indexer">
+      </label>
+      <div id="diagnostics">
+        <dl>
+          <dt data-i18n="diagTotal">Mail on disk</dt><dd id="diagTotal">…</dd>
+          <dt data-i18n="diagReclaim">Can be reclaimed by compacting</dt><dd id="diagReclaim">…</dd>
+        </dl>
+        <h3 data-i18n="diagBiggest">Largest folders</h3>
+        <ul id="diagFolders"></ul>
+        <h3 data-i18n="diagAddons">Other active add-ons</h3>
+        <p id="diagAddons">…</p>
+        <div class="actions">
+          <button type="button" id="compact" data-i18n="compactNow">Compact all folders</button>
+          <button type="button" id="refresh" data-i18n="refresh">Refresh</button>
+        </div>
+        <small data-i18n="compactNote">Removes the space left by deleted messages. It does not delete mail or touch the server. Back up very large folders first.</small>
+        <small id="compactStatus" role="status"></small>
+      </div>
+    </section>
+
     <button type="button" id="reset" data-i18n="reset">Restore defaults</button>
   </main>
   <script src="../defaults.js"></script>

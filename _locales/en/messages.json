@@ -373,5 +373,50 @@
   },
   "contextMenuHint": {
     "message": "Main actions on top, with colored icons."
+  },
+  "secPerf": {
+    "message": "Performance"
+  },
+  "lite": {
+    "message": "Lightweight mode"
+  },
+  "liteHint": {
+    "message": "Turns off previews, avatars and rounded panels."
+  },
+  "autoCompact": {
+    "message": "Compact folders automatically"
+  },
+  "autoCompactHint": {
+    "message": "Thunderbird reclaims space without asking."
+  },
+  "indexer": {
+    "message": "Index messages for global search"
+  },
+  "indexerHint": {
+    "message": "Off: less background work, but the top search bar stops finding mail."
+  },
+  "diagTotal": {
+    "message": "Mail on disk"
+  },
+  "diagReclaim": {
+    "message": "Can be reclaimed by compacting"
+  },
+  "diagBiggest": {
+    "message": "Largest folders"
+  },
+  "diagAddons": {
+    "message": "Other active add-ons"
+  },
+  "compactNow": {
+    "message": "Compact all folders"
+  },
+  "refresh": {
+    "message": "Refresh"
+  },
+  "compactNote": {
+    "message": "Removes the space left by deleted messages. It does not delete mail or touch the server. Back up very large folders first."
+  },
+  "compactStarted": {
+    "message": "Compacting started. Large folders can take several minutes."
   }
 }

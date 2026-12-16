@@ -99,3 +99,15 @@ input[role="switch"]:checked::before { transform: translateX(20px); background: 
 }
 
 .segmented button[hidden] { display: none; }
+
+#diagnostics { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 12px; }
+#diagnostics dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; margin: 0; }
+#diagnostics dd { margin: 0; font-weight: 600; text-align: right; }
+#diagnostics h3 { margin: 14px 0 6px; font-size: 13px; }
+#diagnostics ul { list-style: none; margin: 0; padding: 0; }
+#diagnostics li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+#diagnostics li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#diagnostics li b { flex: none; }
+#diagnostics p { margin: 0; color: var(--text-2); }
+#diagnostics .actions { display: flex; gap: 8px; margin: 14px 0 8px; }
+#diagnostics small { display: block; color: var(--text-muted); }

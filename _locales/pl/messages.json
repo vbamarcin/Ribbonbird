@@ -373,5 +373,50 @@
   },
   "contextMenuHint": {
     "message": "Główne akcje na górze, z kolorowymi ikonami."
+  },
+  "secPerf": {
+    "message": "Wydajność"
+  },
+  "lite": {
+    "message": "Tryb lekki"
+  },
+  "liteHint": {
+    "message": "Wyłącza podgląd treści, avatary i zaokrąglone panele."
+  },
+  "autoCompact": {
+    "message": "Porządkuj foldery automatycznie"
+  },
+  "autoCompactHint": {
+    "message": "Thunderbird odzyskuje miejsce bez pytania."
+  },
+  "indexer": {
+    "message": "Indeksuj wiadomości dla wyszukiwarki"
+  },
+  "indexerHint": {
+    "message": "Wyłączone: mniej pracy w tle, ale górna wyszukiwarka przestaje znajdować maile."
+  },
+  "diagTotal": {
+    "message": "Poczta na dysku"
+  },
+  "diagReclaim": {
+    "message": "Do odzyskania przez porządkowanie"
+  },
+  "diagBiggest": {
+    "message": "Największe foldery"
+  },
+  "diagAddons": {
+    "message": "Inne włączone dodatki"
+  },
+  "compactNow": {
+    "message": "Porządkuj wszystkie foldery"
+  },
+  "refresh": {
+    "message": "Odśwież"
+  },
+  "compactNote": {
+    "message": "Usuwa miejsce po skasowanych wiadomościach. Nie kasuje poczty i nie rusza serwera. Przy bardzo dużych folderach najpierw zrób kopię."
+  },
+  "compactStarted": {
+    "message": "Porządkowanie rozpoczęte. Duże foldery mogą potrwać kilka minut."
   }
 }

@@ -9,6 +9,17 @@
       }
     ],
     "functions": [
+      { "name": "diagnostics", "type": "function", "async": true, "parameters": [] },
+      { "name": "compactFolders", "type": "function", "async": true, "parameters": [] },
+      {
+        "name": "setPerformanceOption",
+        "type": "function",
+        "async": true,
+        "parameters": [
+          { "name": "name", "type": "string" },
+          { "name": "value", "type": "boolean" }
+        ]
+      },
       {
         "name": "apply",
         "type": "function",

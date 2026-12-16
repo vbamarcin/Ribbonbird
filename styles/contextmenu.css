@@ -92,4 +92,51 @@
   #mailContext.om-context > :is(menu, menuitem):not([image], [icon]) {
     --menuitem-icon: url("resource://ribbonbird/icons/blank.svg");
   }
+
+  /* -- menu folderów ---------------------------------------------------- */
+  #folderPaneContext > :is(menu, menuitem) > .menu-icon {
+    content: var(--menuitem-icon) !important;
+    visibility: visible !important;
+    display: flex !important;
+    appearance: none !important;
+    inline-size: 17px !important;
+    block-size: 17px !important;
+    margin-inline-end: 12px !important;
+    -moz-context-properties: fill, stroke;
+    fill: color-mix(in srgb, var(--om-menu-icon, var(--om-text-2)) 20%, transparent);
+    stroke: var(--om-menu-icon, var(--om-text-2));
+  }
+
+  #folderPaneContext > :is(menu, menuitem):not([image], [icon]) {
+    --menuitem-icon: url("resource://ribbonbird/icons/blank.svg");
+    padding-inline-start: 8px !important;
+  }
+
+  #folderPaneContext > #folderPaneContext-getMessages { --menuitem-icon: var(--icon-get-mail) !important; --om-menu-icon: var(--om-blue); }
+  #folderPaneContext > #folderPaneContext-pauseAllUpdates { --menuitem-icon: var(--icon-clock) !important; }
+  #folderPaneContext > #folderPaneContext-pauseUpdates { --menuitem-icon: var(--icon-clock) !important; }
+  #folderPaneContext > #folderPaneContext-openNewTab { --menuitem-icon: var(--icon-add) !important; }
+  #folderPaneContext > #folderPaneContext-openNewWindow { --menuitem-icon: var(--icon-mail) !important; }
+  #folderPaneContext > #folderPaneContext-searchMessages { --menuitem-icon: var(--icon-search) !important; --om-menu-icon: var(--om-blue); }
+  #folderPaneContext > #folderPaneContext-subscribe { --menuitem-icon: var(--icon-rss) !important; --om-menu-icon: var(--om-orange); }
+  #folderPaneContext > #folderPaneContext-newsUnsubscribe { --menuitem-icon: var(--icon-trash) !important; }
+  #folderPaneContext > #folderPaneContext-new { --menuitem-icon: url("resource://ribbonbird/icons/r-folder-new.svg") !important; --om-menu-icon: var(--om-green); }
+  #folderPaneContext > #folderPaneContext-remove { --menuitem-icon: var(--icon-trash) !important; --om-menu-icon: var(--om-red); }
+  #folderPaneContext > #folderPaneContext-rename { --menuitem-icon: var(--icon-pencil) !important; }
+  #folderPaneContext > #folderPaneContext-moveMenu { --menuitem-icon: url("resource://ribbonbird/icons/r-move.svg") !important; --om-menu-icon: var(--om-blue); }
+  #folderPaneContext > #folderPaneContext-copyMenu { --menuitem-icon: var(--icon-copy) !important; --om-menu-icon: var(--om-blue); }
+  #folderPaneContext > #folderPaneContext-compact { --menuitem-icon: url("resource://ribbonbird/icons/r-compact.svg") !important; }
+  #folderPaneContext > #folderPaneContext-compactAll { --menuitem-icon: url("resource://ribbonbird/icons/r-compact.svg") !important; }
+  #folderPaneContext > #folderPaneContext-markMailFolderAllRead { --menuitem-icon: url("resource://ribbonbird/icons/r-read-all.svg") !important; --om-menu-icon: var(--om-green); }
+  #folderPaneContext > #folderPaneContext-markNewsgroupAllRead { --menuitem-icon: url("resource://ribbonbird/icons/r-read-all.svg") !important; --om-menu-icon: var(--om-green); }
+  #folderPaneContext > #folderPaneContext-markAllFoldersRead { --menuitem-icon: url("resource://ribbonbird/icons/r-read-all.svg") !important; --om-menu-icon: var(--om-green); }
+  #folderPaneContext > #folderPaneContext-emptyTrash { --menuitem-icon: url("resource://ribbonbird/icons/r-trash-empty.svg") !important; --om-menu-icon: var(--om-red); }
+  #folderPaneContext > #folderPaneContext-emptyJunk { --menuitem-icon: var(--icon-spam) !important; --om-menu-icon: var(--om-orange); }
+  #folderPaneContext > #folderPaneContext-sendUnsentMessages { --menuitem-icon: url("resource://ribbonbird/icons/r-send.svg") !important; --om-menu-icon: var(--om-green); }
+  #folderPaneContext > #folderPaneContext-favoriteFolder:not([checked]) { --menuitem-icon: var(--icon-star) !important; --om-menu-icon: var(--om-orange); }
+  #folderPaneContext > #folderPaneContext-properties { --menuitem-icon: var(--icon-info) !important; }
+  #folderPaneContext > #folderPaneContext-settings { --menuitem-icon: var(--icon-settings) !important; }
+  #folderPaneContext > #folderPaneContext-filters { --menuitem-icon: var(--icon-filter) !important; }
+  #folderPaneContext > #folderPaneContext-manageTags { --menuitem-icon: var(--icon-tag) !important; --om-menu-icon: var(--om-orange); }
+  #folderPaneContext > #folderPaneContext-resetSort { --menuitem-icon: var(--icon-sync) !important; }
 }

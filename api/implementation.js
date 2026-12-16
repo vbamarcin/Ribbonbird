@@ -15,8 +15,22 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
           },
         }).api(),
         apply: async settings => this.apply(settings),
+        diagnostics: async () => this.performance().diagnostics(this.extension.id),
+        compactFolders: async () => this.performance().compactAll(),
+        setPerformanceOption: async (name, value) => this.performance().setOption(name, value),
       },
     };
+  }
+
+  performance() {
+    if (!this.performanceScript) {
+      this.performanceScript = {};
+      Services.scriptloader.loadSubScript(
+        `resource://ribbonbird/api/performance.js?v=${this.extension.version}`,
+        this.performanceScript
+      );
+    }
+    return this.performanceScript.performanceTools;
   }
 
   start() {
