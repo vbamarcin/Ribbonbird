@@ -118,6 +118,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       this.composeScript
     );
 
+    this.updateScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/updates.js?v=${this.extension.version}`,
+      this.updateScript
+    );
+
     this.ribbonScript = {};
     Services.scriptloader.loadSubScript(
       `resource://ribbonbird/api/ribbon.js?v=${this.extension.version}`,
@@ -375,6 +381,11 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     const ribbon = this.ribbonScript.createRibbon(win, {
       t: key => this.extension.localeData.localizeMessage(key),
       getSettings: () => this.settings,
+      updates: {
+        check: () => this.updateScript.updateTools.check(),
+        installAll: () => this.updateScript.updateTools.installAll(this.extension.id),
+        openManager: w => w.openAddonsMgr("addons://list/extension"),
+      },
       unread: {
         count: () => this.unreadScript.unreadTools.count(),
         open: w =>

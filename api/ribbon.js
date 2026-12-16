@@ -39,6 +39,7 @@ const TABS = [
     ]],
     ["lblPrint", [["print", "lblPrint", "cmd_print"]]],
     ["lblUndo", [["undo", "lblUndo", "cmd_undo"]]],
+    ["grpAddons", [["update", "btnUpdates", { updates: true }, "green"]]],
   ]],
   ["tabSendReceive", [
     ["grpSendReceive", [
@@ -79,7 +80,7 @@ const TABS = [
   ]],
 ];
 
-this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread }) {
+this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates }) {
   const doc = win.document;
   const body = doc.getElementById("tabmail-container");
   const tabmail = doc.getElementById("tabmail");
@@ -148,6 +149,8 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       });
     } else if (action.click) {
       doc.getElementById(action.click)?.click();
+    } else if (action.updates) {
+      showUpdates(anchor);
     } else if (action.toggle) {
       request({ [action.toggle]: !getSettings()[action.toggle] });
     } else if (action.options) {
@@ -219,7 +222,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
         el.dataset.action =
           typeof action === "string"
             ? action
-            : action.popup || action.click || action.call || action.value || action.toggle || "options";
+            : action.popup || action.click || action.call || action.value || action.toggle || (action.updates ? "updates" : "options");
         if (color) {
           el.dataset.color = color;
         }
@@ -293,6 +296,53 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   quick.append(mode, palette);
   tabs.append(quick);
 
+  // Aktualizacje wszystkich dodatków: lista w okienku pod przyciskiem.
+  const updatePanel = doc.createXULElement("panel");
+  updatePanel.id = "om-updates";
+  updatePanel.setAttribute("type", "arrow");
+  const box = html("div", "om-updates-box");
+  const status = html("p", "om-updates-status");
+  const list = html("ul", "om-updates-list");
+  const install = button("om-updates-install", t("updateAll"));
+  const manager = button("om-more", t("openManager"));
+  box.append(status, list, install, manager);
+  updatePanel.append(box);
+  (doc.getElementById("mainPopupSet") || doc.documentElement).append(updatePanel);
+  manager.addEventListener("click", () => {
+    updatePanel.hidePopup();
+    updates.openManager(win);
+  });
+  install.addEventListener("click", async () => {
+    install.hidden = true;
+    status.textContent = t("installing");
+    list.replaceChildren();
+    const needConsent = await updates.installAll();
+    status.textContent = needConsent.length ? t("needConsent") : t("updatesDone");
+    list.replaceChildren(...needConsent.map(name => html("li", "", name)));
+  });
+  let checking = false;
+  const showUpdates = async anchor => {
+    updatePanel.openPopup(anchor, { position: "after_start" });
+    if (checking) {
+      return;
+    }
+    checking = true;
+    install.hidden = true;
+    list.replaceChildren();
+    status.textContent = t("checking");
+    const result = await updates.check();
+    checking = false;
+    if (result.list.length) {
+      status.textContent = t("updatesFound");
+      list.replaceChildren(
+        ...result.list.map(item => html("li", "", `${item.name} → ${item.version}`))
+      );
+      install.hidden = false;
+    } else {
+      status.textContent = t(result.failed ? "updateFailed" : "allUpToDate");
+    }
+  };
+
   // Ikona i zaznaczony kolor zależą od bieżących ustawień.
   const syncQuick = () => {
     const settings = getSettings();
@@ -329,6 +379,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     },
     remove() {
       panel.remove();
+      updatePanel.remove();
       MailServices.mailSession.RemoveFolderListener(folderListener);
       win.clearTimeout(pending);
       container.removeEventListener("select", schedule);

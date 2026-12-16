@@ -577,5 +577,26 @@
   },
   "grpAddons": {
     "message": "Add-ins"
+  },
+  "btnUpdates": {
+    "message": "Add-on updates"
+  },
+  "updateAll": {
+    "message": "Update all"
+  },
+  "openManager": {
+    "message": "Open Add-ons Manager"
+  },
+  "updatesFound": {
+    "message": "New versions:"
+  },
+  "allUpToDate": {
+    "message": "All add-ons are up to date."
+  },
+  "updatesDone": {
+    "message": "Updates installed."
+  },
+  "needConsent": {
+    "message": "These ask for new permissions. Update them in the Add-ons Manager:"
   }
 }

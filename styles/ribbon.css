@@ -368,6 +368,53 @@
   }
 }
 
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+  #om-updates .om-updates-box {
+    min-inline-size: 240px;
+    max-inline-size: 360px;
+    padding: 12px 14px;
+    color: var(--om-text);
+    font-size: var(--om-font);
+  }
+
+  #om-updates .om-updates-status {
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+
+  #om-updates .om-updates-list {
+    margin: 0 0 10px;
+    padding-inline-start: 16px;
+  }
+
+  #om-updates button {
+    appearance: none;
+    display: block;
+    inline-size: 100%;
+    margin: 4px 0 0;
+    padding: 7px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: var(--om-text);
+    font: inherit;
+  }
+
+  #om-updates button[hidden] {
+    display: none;
+  }
+
+  #om-updates .om-updates-install {
+    background: var(--om-accent) !important;
+    color: var(--om-accent-text);
+    font-weight: 600;
+  }
+
+  #om-updates .om-more:hover {
+    background: var(--om-hover) !important;
+  }
+}
+
 /* "Nowa wiadomość" jest już na wstążce. */
 @-moz-document url("about:3pane") {
   #folderPaneWriteMessage {

@@ -1,6 +1,6 @@
 ## What's new
 
-- Expanding a thread near the bottom of the list now scrolls it into view.
+- **Add-on updates** button on the ribbon: checks all your add-ons and updates them in one click. Updates asking for new permissions are left for you to approve.
 
 ## Install
 

@@ -577,5 +577,26 @@
   },
   "grpAddons": {
     "message": "Dodatki"
+  },
+  "btnUpdates": {
+    "message": "Aktualizacje dodatków"
+  },
+  "updateAll": {
+    "message": "Zaktualizuj"
+  },
+  "openManager": {
+    "message": "Otwórz Menedżera dodatków"
+  },
+  "updatesFound": {
+    "message": "Nowe wersje:"
+  },
+  "allUpToDate": {
+    "message": "Wszystkie dodatki są aktualne."
+  },
+  "updatesDone": {
+    "message": "Aktualizacje zainstalowane."
+  },
+  "needConsent": {
+    "message": "Te proszą o nowe uprawnienia. Zaktualizuj je w Menedżerze dodatków:"
   }
 }
