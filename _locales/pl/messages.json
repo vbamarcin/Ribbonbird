@@ -422,6 +422,8 @@
   "tabUnread": {
     "message": "Nieprzeczytane"
   },
+  "unreadMailbox": { "message": "Skrzynka:" },
+  "unreadAllMailboxes": { "message": "Wszystkie skrzynki" },
   "unreadFolderName": {
     "message": "Wszystkie nieprzeczytane"
   },

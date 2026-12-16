@@ -28,7 +28,7 @@ Thunderbird is powerful, private and yours. But if you came from Outlook, you ma
 | Thunderbird on its own | With Ribbonbird |
 | --- | --- |
 | A toolbar and a menu bar | 🎀 **A classic ribbon** in the main window, the compose window and a message opened in its own window |
-| Unread mail is spread over folders, unless you build a saved search yourself | 📬 **All unread mail from every account** in one row above your accounts, with a live count |
+| Unread mail is spread over folders, unless you build a saved search yourself | 📬 **All unread mail from every account** in one row above your accounts, with a live count, a mailbox label on each message and a filter by mailbox |
 | No single list where you choose which folders may notify you | 🔔 **Watched folders:** tick the folders, get a popup with a sound, click it to open the message. It shows even if Windows notifications are off for Thunderbird |
 | Message cards without avatars or a preview of the text | 👤 **Avatars and one-line previews** in the message list |
 | Threads open with a small arrow | 🧵 **One click on the message** opens or closes its thread and scrolls it into view |
@@ -43,7 +43,7 @@ Thunderbird is powerful, private and yours. But if you came from Outlook, you ma
 
 ### All your unread mail, one click away
 
-One row above your accounts shows unread mail from **all your accounts**, with a live count. No more clicking through folder after folder.
+One row above your accounts shows unread mail from **all your accounts**, with a live count. No more clicking through folder after folder. Each message is labelled with its mailbox (and folder, outside the inbox), and a drop-down above the list narrows the view to a single mailbox.
 
 ![All unread from every account](screenshots/unread.png)
 

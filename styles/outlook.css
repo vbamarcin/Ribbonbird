@@ -732,4 +732,50 @@
   #folderTree li[data-om-duplicate] {
     display: none !important;
   }
+
+  /* Widok nieprzeczytanych: wybór skrzynki i jej nazwa na karcie. */
+  .om-mailbox-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-block-end: 1px solid var(--om-border);
+    font-size: var(--om-font-small);
+    color: var(--om-text-2);
+  }
+
+  .om-mailbox-bar[hidden] {
+    display: none;
+  }
+
+  #om-mailbox-list {
+    flex: 1;
+    min-inline-size: 0;
+    max-inline-size: 320px;
+    margin: 0 !important;
+  }
+
+  /* Nadawca ma pierwszeństwo; skraca się najpierw nazwa skrzynki. */
+  #threadTree .thread-card-row:has(.om-mailbox) .sender {
+    min-inline-size: 7.5em;
+  }
+
+  #threadTree .om-mailbox {
+    flex: 0 8 auto;
+    min-inline-size: 0;
+    max-inline-size: 48%;
+    margin-inline: 6px;
+    padding: 0 7px;
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--om-mailbox-color) 20%, transparent);
+    border-inline-start: 3px solid var(--om-mailbox-color);
+    color: var(--om-text);
+    font-size: var(--om-font-small);
+    font-weight: normal;
+    line-height: 1.35;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

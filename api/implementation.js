@@ -579,6 +579,9 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       for (const el of doc.querySelectorAll("[data-om-initials]")) {
         this.clearAvatar(el);
       }
+      for (const el of doc.querySelectorAll(".om-mailbox")) {
+        el.remove();
+      }
       for (const el of doc.querySelectorAll("[data-om-preview]")) {
         el.removeAttribute("data-om-preview");
       }
@@ -613,9 +616,10 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       return;
     }
     const message = key => this.extension.localeData.localizeMessage(key);
-    const row = this.unreadScript.unreadTools.attach(
-      doc, message("unreadFolderName"), message("unreadFolderName")
-    );
+    const row = this.unreadScript.unreadTools.attach(doc, message("unreadFolderName"), {
+      label: message("unreadMailbox"),
+      all: message("unreadAllMailboxes"),
+    });
     if (row) {
       this.unreadRows.set(doc, row);
       doc.defaultView.addEventListener("unload", () => this.unreadRows.delete(doc), { once: true });
@@ -666,6 +670,31 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
   }
 
+  // W widoku nieprzeczytanych karta mówi, z której skrzynki jest wiadomość.
+  setMailbox(doc, row, hdr) {
+    const tools = this.unreadScript.unreadTools;
+    let chip = row.querySelector(".om-mailbox");
+    if (!hdr || !tools.isUnreadFolder(doc.defaultView.gFolder?.URI)) {
+      chip?.remove();
+      return;
+    }
+    const date = row.querySelector(".thread-card-row .date");
+    if (!date) {
+      return;
+    }
+    if (!chip) {
+      chip = doc.createElementNS("http://www.w3.org/1999/xhtml", "span");
+      chip.className = "om-mailbox";
+      date.before(chip);
+    }
+    const box = tools.mailbox(hdr.folder);
+    if (chip.textContent !== box.text) {
+      chip.textContent = box.text;
+    }
+    chip.title = box.title;
+    chip.style.setProperty("--om-mailbox-color", box.color);
+  }
+
   decorateList(doc) {
     this.syncRowHeight(doc, this.settings);
     const view = doc.defaultView.gDBView;
@@ -701,6 +730,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       if (!isCard) {
         continue;
       }
+      this.setMailbox(doc, row, hdr);
       // Na karcie sama nazwa, bez adresu w nawiasach.
       const sender = row.querySelector(".sender");
       const names = people.map(person => person.name).join(", ");

@@ -1,6 +1,8 @@
 ## What's new
 
-- The main ribbon no longer gets cut off in narrower windows: groups that do not fit shrink to icons.
+- **All unread** now shows which mailbox each message is in (and the folder, outside the inbox).
+- A drop-down above the list filters the view to a single mailbox.
+- Fixed: on Thunderbird 140 ESR, All unread listed read messages too.
 
 ## Install
 

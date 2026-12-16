@@ -422,6 +422,8 @@
   "tabUnread": {
     "message": "Unread"
   },
+  "unreadMailbox": { "message": "Mailbox:" },
+  "unreadAllMailboxes": { "message": "All mailboxes" },
   "unreadFolderName": {
     "message": "All unread"
   },
