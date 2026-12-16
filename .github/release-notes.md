@@ -1,8 +1,6 @@
 ## What's new
 
-- **Light theme** with Snow, Paper and Sky backgrounds.
-- **Quick switches** on the ribbon: light/dark and accent color.
-- **New tab strip:** rounded tabs, no separator lines.
+- Less space between the light/dark and color buttons on the ribbon.
 
 ## Install
 
