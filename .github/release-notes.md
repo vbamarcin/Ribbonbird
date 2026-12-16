@@ -1,6 +1,6 @@
 ## What's new
 
-- Other add-ons on the compose ribbon get matching icons (templates, AI assistants, translation, signatures, encryption).
+- Expanding a thread near the bottom of the list now scrolls it into view.
 
 ## Install
 

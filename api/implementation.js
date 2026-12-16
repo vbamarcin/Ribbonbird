@@ -455,9 +455,15 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       attributes: true,
       attributeFilter: ["data-properties", "hidden"],
     });
+    // Rozwinięty wątek ma być widoczny w całości, także gdy był na samym dole.
+    // Przewijamy z opóźnieniem: przy dwukliku drugie kliknięcie musi jeszcze
+    // trafić w tę samą wiadomość, więc wtedy przewijanie jest odwoływane.
+    let reveal = 0;
+    const cancelReveal = () => win.clearTimeout(reveal);
     // Pojedyncze kliknięcie wątku rozwija go albo zwija. Nie przewijamy listy,
     // żeby drugie kliknięcie (otwarcie maila) trafiło w tę samą wiadomość.
     const expandThread = event => {
+      cancelReveal();
       if (
         !this.settings?.threadExpand || event.button !== 0 || event.detail !== 1 ||
         event.ctrlKey || event.shiftKey || event.metaKey || event.target.closest("button")
@@ -472,7 +478,9 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
         if (root.view.isContainerOpen(row.index)) {
           root.collapseRowAtIndex(row.index);
         } else {
-          root.expandRowAtIndex(row.index);
+          const index = row.index;
+          const added = root.expandRowAtIndex(index);
+          reveal = win.setTimeout(() => root.scrollExpandedRowIntoView(index, added), 400);
         }
       }
     };
@@ -490,6 +498,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       this.paintBody(doc.getElementById("messagepane"), null);
       this.unreadRows.get(doc)?.remove();
       this.unreadRows.delete(doc);
+      cancelReveal();
       root.removeEventListener("click", expandThread);
       for (const name of events) {
         win.removeEventListener(name, selectionChanged, true);
