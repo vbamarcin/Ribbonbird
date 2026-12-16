@@ -35,19 +35,72 @@
     margin-inline-end: 4px !important;
   }
 
-  /* Karty: płaskie, aktywna podkreślona */
-  .tabmail-tab .tab-background,
-  .tabmail-tab[selected] .tab-background {
-    background-color: transparent !important;
-    border-radius: 0 !important;
+  /* Pasek kart bez ramek i linii Thunderbirda */
+  :root {
+    --chrome-content-separator-color: transparent !important;
+    --tabs-toolbar-background-color: transparent !important;
+    --tabs-toolbar-box-shadow: none !important;
+    --lwt-tabs-border-color: transparent !important;
   }
 
-  .tabmail-tab[selected] .tab-background {
-    box-shadow: inset 0 -2px 0 var(--om-accent) !important;
+  #navigation-toolbox,
+  #tabs-toolbar,
+  #tabmail-tabs,
+  #tabmail-arrowscrollbox,
+  #messengerBody,
+  #tabmail-container,
+  #spacesToolbar {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  #tabs-toolbar {
+    background-image: none !important;
+    background-color: var(--om-deep) !important;
+    padding: 4px 6px !important;
+  }
+
+  /* Karty jako zaokrąglone kafelki, aktywna uniesiona */
+  .tabmail-tab {
+    margin-inline-end: 4px !important;
+  }
+
+  .tabmail-tab .tab-line {
+    display: none !important;
+  }
+
+  .tabmail-tab .tab-background,
+  .tabmail-tab .tab-background[selected] {
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 9px !important;
+    background-image: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
   }
 
   .tabmail-tab:not([selected]):hover .tab-background {
-    background-color: var(--om-base) !important;
+    background-color: var(--om-hover) !important;
+  }
+
+  .tabmail-tab .tab-background[selected] {
+    background-color: light-dark(var(--om-base), var(--om-raised)) !important;
+    box-shadow: 0 1px 4px var(--om-shadow) !important;
+  }
+
+  .tabmail-tab:not([selected]) .tab-content {
+    color: var(--om-text-muted) !important;
+  }
+
+  .tabmail-tab[selected] .tab-label {
+    font-weight: 600 !important;
+  }
+
+  .tabmail-tab[selected] .tab-icon-image {
+    -moz-context-properties: fill, stroke !important;
+    fill: color-mix(in srgb, var(--om-accent) 20%, transparent) !important;
+    stroke: var(--om-accent) !important;
   }
 }
 

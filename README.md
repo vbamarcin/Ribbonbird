@@ -30,7 +30,7 @@ Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout
 
 ## Install
 
-1. Download [`dist/ribbonbird-1.1.0.xpi`](dist/ribbonbird-1.1.0.xpi) (use the **Download raw file** button).
+1. Download [`dist/ribbonbird-1.1.1.xpi`](dist/ribbonbird-1.1.1.xpi) (use the **Download raw file** button).
 2. In Thunderbird open **Add-ons and Themes**.
 3. Click the gear icon, choose **Install Add-on From File…** and pick the `.xpi`.
 4. Restart Thunderbird.
