@@ -66,4 +66,30 @@
   #mailContext.om-context > #mailContext-saveAs { --menuitem-icon: var(--icon-download) !important; }
   #mailContext.om-context > #mailContext-print { --menuitem-icon: var(--icon-print) !important; }
   #mailContext.om-context > #mailContext-copy { --menuitem-icon: var(--icon-copy) !important; }
+
+  /* Pozycje widoczne tylko czasami (linki, obrazki, szkice, ponowne przeniesienie). */
+  #mailContext.om-context > #mailContext-moveToFolderAgain { --menuitem-icon: url("resource://ribbonbird/icons/r-move.svg") !important; --om-menu-icon: var(--om-blue); }
+  #mailContext.om-context > #mailContext-openInBrowser { --menuitem-icon: var(--icon-globe) !important; }
+  #mailContext.om-context > #mailContext-openLinkInBrowser { --menuitem-icon: var(--icon-globe) !important; }
+  #mailContext.om-context > #mailContext-copylink { --menuitem-icon: var(--icon-link, var(--icon-copy)) !important; }
+  #mailContext.om-context > #mailContext-savelink { --menuitem-icon: var(--icon-download) !important; }
+  #mailContext.om-context > #mailContext-reportPhishingURL { --menuitem-icon: var(--icon-warning) !important; --om-menu-icon: var(--om-orange); }
+  #mailContext.om-context > #mailContext-addemail { --menuitem-icon: var(--icon-new-contact) !important; }
+  #mailContext.om-context > #mailContext-composeemailto { --menuitem-icon: var(--icon-new-mail) !important; --om-menu-icon: var(--om-green); }
+  #mailContext.om-context > #mailContext-copyemail { --menuitem-icon: var(--icon-copy) !important; }
+  #mailContext.om-context > #mailContext-copyimage { --menuitem-icon: var(--icon-copy) !important; }
+  #mailContext.om-context > #mailContext-saveimage { --menuitem-icon: var(--icon-download) !important; }
+  #mailContext.om-context > #mailContext-selectall { --menuitem-icon: url("resource://ribbonbird/icons/r-read-all.svg") !important; }
+  #mailContext.om-context > #mailContext-searchTheWeb { --menuitem-icon: var(--icon-search) !important; --om-menu-icon: var(--om-blue); }
+  #mailContext.om-context > #mailContext-editDraftMsg { --menuitem-icon: var(--icon-pencil) !important; }
+  #mailContext.om-context > #mailContext-editTemplateMsg { --menuitem-icon: var(--icon-pencil) !important; }
+  #mailContext.om-context > #mailContext-newMsgFromTemplate { --menuitem-icon: var(--icon-template) !important; --om-menu-icon: var(--om-green); }
+  #mailContext.om-context > #mailContext-cancel { --menuitem-icon: url("resource://ribbonbird/icons/r-stop.svg") !important; --om-menu-icon: var(--om-red); }
+  #mailContext.om-context > #mailContext-downloadSelected { --menuitem-icon: var(--icon-download) !important; }
+
+  /* Cokolwiek innego dostaje puste miejsce zamiast pustego kwadratu. Pozycje
+     innych dodatków zachowują własne ikony. */
+  #mailContext.om-context > :is(menu, menuitem):not([image], [icon]) {
+    --menuitem-icon: url("resource://ribbonbird/icons/blank.svg");
+  }
 }
