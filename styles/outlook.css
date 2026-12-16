@@ -569,3 +569,106 @@
     border-radius: 6px !important;
   }
 }
+
+/* ---- nagłówek panelu "Wydarzenia": kafelek z dniem i pełne nazwy -------- */
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+  #mini-day-image {
+    align-items: center !important;
+    padding: 8px 8px 8px 10px !important;
+    background: none !important;
+  }
+
+  #dateContainer {
+    min-inline-size: 46px !important;
+    block-size: 46px !important;
+    margin-inline-end: 9px !important;
+    border-radius: 12px !important;
+    background: var(--om-accent) !important;
+  }
+
+  #datevalue-label {
+    margin: 0 !important;
+    color: var(--om-accent-text) !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+  }
+
+  #weekdayNameLabel {
+    margin: 0 !important;
+    color: var(--om-text-strong) !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+  }
+
+  #monthNameContainer,
+  #currentWeek-label {
+    margin: 0 !important;
+    color: var(--om-text-muted) !important;
+    font-size: var(--om-font-small) !important;
+    font-weight: 400 !important;
+  }
+
+  /* Trzy wiersze: dzień, miesiąc z rokiem, tydzień ze strzałkami.
+     Mieści się także w najwęższym panelu. */
+  #dateContainer {
+    flex: none !important;
+  }
+
+  #dateContainer + vbox {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    min-inline-size: 0 !important;
+  }
+
+  #dateContainer + vbox > hbox,
+  #weekdayNameLabel + hbox {
+    display: contents !important;
+  }
+
+  #dateContainer + vbox spacer {
+    display: none !important;
+  }
+
+  #weekdayNameLabel {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  #monthNameContainer {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+
+  #currentWeek-label {
+    grid-area: 3 / 1;
+  }
+
+  .miniday-nav-buttons {
+    grid-row: 3;
+    min-inline-size: 0 !important;
+    margin: 0 !important;
+    padding: 1px 2px !important;
+  }
+
+  #dateContainer + vbox {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+  }
+
+  #weekdayNameLabel,
+  #monthNameContainer {
+    grid-column: 1 / -1;
+  }
+
+  #miniday-dropdown-button {
+    align-self: center;
+    min-inline-size: 16px !important;
+    margin: 0 !important;
+    padding: 6px 1px !important;
+  }
+
+  #dateContainer + vbox > hbox > #currentWeek-label,
+  #currentWeek-label {
+    margin-inline-end: 8px !important;
+  }
+}
+}

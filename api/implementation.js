@@ -33,6 +33,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.rowPatches = new Map(); // Document -> przywrócenie wysokości wierszy
     this.ribbons = new Map(); // okno główne -> wstążka
     this.listeners = new Set();
+    this.todayHeaders = new Map(); // okno główne -> nagłówek panelu Wydarzenia
     this.menus = new Map(); // Document -> przebudowane menu wiadomości
 
     const { MailServices } = ChromeUtils.importESModule(
@@ -54,6 +55,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     Services.scriptloader.loadSubScript(
       `resource://ribbonbird/api/contextmenu.js?v=${this.extension.version}`,
       this.menuScript
+    );
+
+    this.todayScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/todaypane.js?v=${this.extension.version}`,
+      this.todayScript
     );
 
     this.ribbonScript = {};
@@ -256,7 +263,19 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
   }
 
+  syncTodayHeader(win) {
+    if (this.todayHeaders.has(win)) {
+      return;
+    }
+    const header = this.todayScript.createTodayHeader(win, Services.locale.appLocaleAsBCP47);
+    if (header) {
+      this.todayHeaders.set(win, header);
+      win.addEventListener("unload", () => this.todayHeaders.delete(win), { once: true });
+    }
+  }
+
   syncRibbon(win) {
+    this.syncTodayHeader(win);
     const existing = this.ribbons.get(win);
     if (!this.settings?.ribbon) {
       existing?.remove();
@@ -661,6 +680,10 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       cleanup();
     }
     this.documents.clear();
+    for (const header of this.todayHeaders.values()) {
+      header.remove();
+    }
+    this.todayHeaders.clear();
     for (const ribbon of this.ribbons.values()) {
       ribbon.remove();
     }

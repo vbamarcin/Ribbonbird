@@ -1,7 +1,6 @@
 ## What's new
 
-- The message right-click menu is arranged like Outlook's, with colored icons.
-- Clicking the first message of a thread toggles it: one click expands, the next one collapses.
+- Clearer date header in the Events pane: a day tile with the full weekday, month and week number.
 
 ## Install
 
