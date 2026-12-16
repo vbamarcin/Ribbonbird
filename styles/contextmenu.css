@@ -172,4 +172,5 @@
   #msgComposeContext > menuitem[command="cmd_pasteQuote"] { --menuitem-icon: var(--icon-paste) !important; }
   #msgComposeContext > menuitem[command="cmd_delete"] { --menuitem-icon: var(--icon-trash) !important; }
   #msgComposeContext > menuitem[command="cmd_selectAll"] { --menuitem-icon: url("resource://ribbonbird/icons/r-read-all.svg") !important; }
+  #folderPaneContext > #om-ctx-watch:not([checked]) { --menuitem-icon: var(--icon-bell) !important; --om-menu-icon: var(--om-orange); }
 }

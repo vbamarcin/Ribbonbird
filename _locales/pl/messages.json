@@ -598,5 +598,38 @@
   },
   "needConsent": {
     "message": "Te proszą o nowe uprawnienia. Zaktualizuj je w Menedżerze dodatków:"
+  },
+  "grpNotify": {
+    "message": "Powiadomienia"
+  },
+  "btnWatch": {
+    "message": "Obserwowane foldery"
+  },
+  "watchTitle": {
+    "message": "Powiadamiaj o nowej poczcie w:"
+  },
+  "watchSubfolders": {
+    "message": "Razem z podfolderami"
+  },
+  "watchSound": {
+    "message": "Odtwarzaj dźwięk"
+  },
+  "notifyTest": {
+    "message": "Powiadomienie testowe"
+  },
+  "ctxWatch": {
+    "message": "Powiadamiaj o nowej poczcie"
+  },
+  "notifyNewIn": {
+    "message": "Nowa poczta w"
+  },
+  "notifyCount": {
+    "message": "Nowe wiadomości:"
+  },
+  "notifyTestTitle": {
+    "message": "Powiadomienie Ribbonbird"
+  },
+  "notifyTestText": {
+    "message": "Tak wygląda nowa poczta w obserwowanym folderze."
   }
 }

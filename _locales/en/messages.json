@@ -598,5 +598,38 @@
   },
   "needConsent": {
     "message": "These ask for new permissions. Update them in the Add-ons Manager:"
+  },
+  "grpNotify": {
+    "message": "Notifications"
+  },
+  "btnWatch": {
+    "message": "Watched folders"
+  },
+  "watchTitle": {
+    "message": "Notify me about new mail in:"
+  },
+  "watchSubfolders": {
+    "message": "Including subfolders"
+  },
+  "watchSound": {
+    "message": "Play a sound"
+  },
+  "notifyTest": {
+    "message": "Test notification"
+  },
+  "ctxWatch": {
+    "message": "Notify me about new mail"
+  },
+  "notifyNewIn": {
+    "message": "New mail in"
+  },
+  "notifyCount": {
+    "message": "New messages:"
+  },
+  "notifyTestTitle": {
+    "message": "Ribbonbird notification"
+  },
+  "notifyTestText": {
+    "message": "This is how new mail in a watched folder looks."
   }
 }

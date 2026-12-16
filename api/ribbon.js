@@ -39,6 +39,7 @@ const TABS = [
     ]],
     ["lblPrint", [["print", "lblPrint", "cmd_print"]]],
     ["lblUndo", [["undo", "lblUndo", "cmd_undo"]]],
+    ["grpNotify", [["bell", "btnWatch", { watch: true }, "orange"]]],
     ["grpAddons", [["update", "btnUpdates", { updates: true }, "green"]]],
   ]],
   ["tabSendReceive", [
@@ -80,7 +81,7 @@ const TABS = [
   ]],
 ];
 
-this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates }) {
+this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates, watch }) {
   const doc = win.document;
   const body = doc.getElementById("tabmail-container");
   const tabmail = doc.getElementById("tabmail");
@@ -149,6 +150,8 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       });
     } else if (action.click) {
       doc.getElementById(action.click)?.click();
+    } else if (action.watch) {
+      showWatch(anchor);
     } else if (action.updates) {
       showUpdates(anchor);
     } else if (action.toggle) {
@@ -222,7 +225,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
         el.dataset.action =
           typeof action === "string"
             ? action
-            : action.popup || action.click || action.call || action.value || action.toggle || (action.updates ? "updates" : "options");
+            : action.popup || action.click || action.call || action.value || action.toggle || (action.updates ? "updates" : action.watch ? "watch" : "options");
         if (color) {
           el.dataset.color = color;
         }
@@ -295,6 +298,46 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   palette.addEventListener("click", () => panel.openPopup(palette, { position: "after_end" }));
   quick.append(mode, palette);
   tabs.append(quick);
+
+  // Obserwowane foldery: wybór w okienku pod przyciskiem.
+  const watchPanel = doc.createXULElement("panel");
+  watchPanel.id = "om-watch";
+  watchPanel.setAttribute("type", "arrow");
+  const watchBox = html("div", "om-watch-box");
+  const watchList = html("div", "om-watch-list");
+  const check = (className, label, checked, onChange) => {
+    const row = html("label", className);
+    const input = html("input", "");
+    input.type = "checkbox";
+    input.checked = checked;
+    input.addEventListener("change", () => onChange(input.checked));
+    row.append(input, html("span", "", label));
+    return row;
+  };
+  const test = button("om-more", t("notifyTest"));
+  test.addEventListener("click", () => watch.test());
+  const showWatch = anchor => {
+    watchList.replaceChildren(
+      ...watch.tree().map(item => {
+        if (item.account) {
+          return html("div", "om-watch-account", item.account);
+        }
+        const row = check("om-watch-row", item.name, item.watched, on => watch.set(item.uri, on));
+        row.style.paddingInlineStart = `${6 + item.depth * 16}px`;
+        return row;
+      })
+    );
+    watchBox.replaceChildren(
+      html("p", "om-watch-title", t("watchTitle")),
+      watchList,
+      check("om-watch-option", t("watchSubfolders"), watch.subfolders, on => (watch.subfolders = on)),
+      check("om-watch-option", t("watchSound"), watch.sound, on => (watch.sound = on)),
+      test
+    );
+    watchPanel.openPopup(anchor, { position: "after_start" });
+  };
+  watchPanel.append(watchBox);
+  (doc.getElementById("mainPopupSet") || doc.documentElement).append(watchPanel);
 
   // Aktualizacje wszystkich dodatków: lista w okienku pod przyciskiem.
   const updatePanel = doc.createXULElement("panel");
@@ -380,6 +423,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     remove() {
       panel.remove();
       updatePanel.remove();
+      watchPanel.remove();
       MailServices.mailSession.RemoveFolderListener(folderListener);
       win.clearTimeout(pending);
       container.removeEventListener("select", schedule);

@@ -74,6 +74,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.rowPatches = new Map(); // Document -> przywrócenie wysokości wierszy
     this.ribbons = new Map(); // okno główne -> wstążka
     this.listeners = new Set();
+    this.watchMenus = new Map(); // about:3pane -> pozycja menu folderów
     this.composeRibbons = new Map(); // okno pisania -> wstążka
     this.unreadRows = new Map(); // about:3pane -> wiersz nad drzewem folderów
     this.todayHeaders = new Map(); // okno główne -> nagłówek panelu Wydarzenia
@@ -123,6 +124,19 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       `resource://ribbonbird/api/updates.js?v=${this.extension.version}`,
       this.updateScript
     );
+
+    this.watchScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/watch.js?v=${this.extension.version}`,
+      this.watchScript
+    );
+    const message = key => this.extension.localeData.localizeMessage(key);
+    this.watchScript.watchTools.start({
+      title: message("notifyNewIn"),
+      count: message("notifyCount"),
+      testTitle: message("notifyTestTitle"),
+      testText: message("notifyTestText"),
+    });
 
     this.ribbonScript = {};
     Services.scriptloader.loadSubScript(
@@ -381,6 +395,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     const ribbon = this.ribbonScript.createRibbon(win, {
       t: key => this.extension.localeData.localizeMessage(key),
       getSettings: () => this.settings,
+      watch: this.watchScript.watchTools,
       updates: {
         check: () => this.updateScript.updateTools.check(),
         installAll: () => this.updateScript.updateTools.installAll(this.extension.id),
@@ -506,6 +521,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.documents.set(doc, () => {
       win.removeEventListener("unload", unload);
       this.syncContextMenu(doc, false);
+      this.watchMenus.get(doc)?.remove();
+      this.watchMenus.delete(doc);
       this.paintBody(doc.getElementById("messagepane"), null);
       this.unreadRows.get(doc)?.remove();
       this.unreadRows.delete(doc);
@@ -574,8 +591,22 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
   }
 
+  syncWatchMenu(doc) {
+    if (doc.documentURI !== "about:3pane" || this.watchMenus.has(doc)) {
+      return;
+    }
+    const menu = this.watchScript.watchTools.attachMenu(
+      doc, this.extension.localeData.localizeMessage("ctxWatch")
+    );
+    if (menu) {
+      this.watchMenus.set(doc, menu);
+      doc.defaultView.addEventListener("unload", () => this.watchMenus.delete(doc), { once: true });
+    }
+  }
+
   refresh(doc) {
     try {
+      this.syncWatchMenu(doc);
       if (doc.documentURI === "about:message") {
         this.paintBody(doc.getElementById("messagepane"), this.settings);
       }
@@ -830,6 +861,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     if (isAppShutdown || !this.started) {
       return;
     }
+    this.watchScript.watchTools.stop();
     Services.obs.removeObserver(this.observer, "chrome-document-loaded");
     for (const cleanup of this.documents.values()) {
       cleanup();

@@ -49,6 +49,7 @@ Delete, Archive and Move on top, one per line, each with a colored icon. Folder 
 - **Unread mail stands out**, including collapsed threads with new replies.
 - **Tag colors** stay readable, even dark navy ones.
 - **Avatars**, one-line previews and a compact list.
+- **Watched folders:** a notification with a sound when mail lands in the folders you pick.
 - **Add-on updates** from the ribbon, all add-ons at once.
 - **Events pane** with a clear date header.
 - **Performance section:** mail size, largest folders, one-click compacting and a lightweight mode.

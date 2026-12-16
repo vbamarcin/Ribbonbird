@@ -415,6 +415,65 @@
   }
 }
 
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+  #om-watch .om-watch-box {
+    inline-size: 320px;
+    padding: 12px 14px;
+    color: var(--om-text);
+    font-size: var(--om-font);
+  }
+
+  #om-watch .om-watch-title {
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+
+  #om-watch .om-watch-list {
+    max-block-size: 360px;
+    overflow-y: auto;
+    margin-block-end: 8px;
+    border-block: 1px solid var(--om-border);
+    padding-block: 4px;
+  }
+
+  #om-watch .om-watch-account {
+    margin: 6px 0 2px;
+    color: var(--om-text-muted);
+    font-size: var(--om-font-small);
+    font-weight: 700;
+  }
+
+  #om-watch label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-block: 2px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  #om-watch label:hover {
+    background: var(--om-hover);
+  }
+
+  #om-watch input {
+    accent-color: var(--om-accent);
+    margin: 0;
+  }
+
+  #om-watch button {
+    appearance: none;
+    inline-size: 100%;
+    margin: 8px 0 0;
+    padding: 6px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    background: var(--om-hover) !important;
+    color: var(--om-text);
+    font: inherit;
+  }
+}
+
 /* "Nowa wiadomość" jest już na wstążce. */
 @-moz-document url("about:3pane") {
   #folderPaneWriteMessage {
