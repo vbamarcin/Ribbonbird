@@ -543,3 +543,26 @@
     padding-inline: 2px !important;
   }
 }
+
+/* Grupy, które się nie mieszczą w oknie głównym: same ikony. */
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+  #om-ribbon .om-group.om-icons {
+    padding-inline: 3px;
+  }
+
+  #om-ribbon .om-group.om-icons .om-label {
+    display: none !important;
+  }
+
+  #om-ribbon .om-group.om-icons .om-button {
+    min-inline-size: 30px !important;
+    padding-inline: 2px !important;
+  }
+
+  #om-ribbon .om-group.om-icons .om-group-name {
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    contain: inline-size;
+  }
+}

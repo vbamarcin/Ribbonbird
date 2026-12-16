@@ -13,7 +13,7 @@ A modern light and dark look for Thunderbird, with a classic ribbon, one place f
 
 ### [⬇ Download the latest version](https://github.com/vbamarcin/Ribbonbird/releases/latest)
 
-![Ribbonbird: ribbon, message cards and folder tree](screenshots/ribbon.png)
+![Ribbonbird in action: the ribbon, all unread mail, threads, themes, notification popup and message window](screenshots/demo.gif)
 
 </div>
 
@@ -53,6 +53,8 @@ A ribbon with Message, Insert and Options tabs, buttons of your other add-ons on
 
 A message opened in its own window gets a ribbon too: delete, reply, move and copy, tags, previous and next.
 
+![Message window with its own ribbon](screenshots/message-window.png)
+
 ![Compose window with ribbon and light page](screenshots/compose.png)
 
 ### Right-click menus that make sense
@@ -60,6 +62,12 @@ A message opened in its own window gets a ribbon too: delete, reply, move and co
 <img src="screenshots/menu.png" alt="Right-click menu with main actions on top and colored icons" width="220" align="right">
 
 Delete, Archive and Move on top, one per line, each with a colored icon. Folder and compose menus match.
+
+### Know when the right mail arrives
+
+<img src="screenshots/notification.png" alt="Notification popup: new mail in the Projects folder" width="360">
+
+Pick the folders that matter. When mail lands there, you get a popup with a sound; click it to open the message.
 
 ### And the rest
 
@@ -102,7 +110,7 @@ Settings are in **Add-ons and Themes → Ribbonbird → Options**, or **View →
 
 ## Compatibility
 
-Developed and tested on **Thunderbird 162 on Windows 11**. The manifest allows 140 and newer, but older versions, ESR, Linux and macOS have **not been tested**. [Reports are very welcome](https://github.com/vbamarcin/Ribbonbird/issues/new/choose).
+Developed on **Thunderbird 162 on Windows 11** and checked on **153 ESR and 140 ESR**. Linux and macOS have **not been tested**. [Reports are very welcome](https://github.com/vbamarcin/Ribbonbird/issues/new/choose).
 
 ## Read before installing
 

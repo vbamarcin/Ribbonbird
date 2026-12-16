@@ -162,6 +162,25 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     schedule();
   };
 
+  // Gdy wstążka się nie mieści, kolejne grupy od prawej zostają z samymi
+  // ikonami (nazwy są w podpowiedziach), jak w Outlooku.
+  let fitted = "";
+  const fit = () => {
+    const panel = [...panels.children].find(p => !p.hidden);
+    const key = panel && `${[...panels.children].indexOf(panel)}:${panel.clientWidth}`;
+    if (!panel?.clientWidth || key === fitted) {
+      return;
+    }
+    fitted = key;
+    const groups = [...panel.children];
+    for (const group of groups) {
+      group.classList.remove("om-icons");
+    }
+    for (let i = groups.length - 1; i >= 0 && panel.scrollWidth > panel.clientWidth + 1; i--) {
+      groups[i].classList.add("om-icons");
+    }
+  };
+
   let pending = 0;
   const update = () => {
     pending = 0;
@@ -171,6 +190,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     if (ribbon.hidden || ribbon.classList.contains("collapsed")) {
       return;
     }
+    fit();
     for (const [el, action] of items) {
       if (action.toggle) {
         el.setAttribute("aria-pressed", !!getSettings()[action.toggle]);
@@ -516,6 +536,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   win.addEventListener("focus", schedule, true);
   win.addEventListener("click", schedule);
   win.addEventListener("keyup", schedule);
+  win.addEventListener("resize", schedule);
   schedule();
 
   return {
@@ -534,6 +555,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       win.removeEventListener("focus", schedule, true);
       win.removeEventListener("click", schedule);
       win.removeEventListener("keyup", schedule);
+      win.removeEventListener("resize", schedule);
       ribbon.remove();
     },
   };
