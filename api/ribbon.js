@@ -316,24 +316,127 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   };
   const test = button("om-more", t("notifyTest"));
   test.addEventListener("click", () => watch.test());
-  const showWatch = anchor => {
-    watchList.replaceChildren(
-      ...watch.tree().map(item => {
-        if (item.account) {
-          return html("div", "om-watch-account", item.account);
+  const search = html("input", "om-watch-search");
+  search.type = "search";
+  search.placeholder = t("watchSearch");
+  search.setAttribute("aria-label", t("watchSearch"));
+
+  // Na raz widać foldery jednego konta: kilka kont na jednej liście się zlewa.
+  const account = doc.createXULElement("menulist");
+  account.id = "om-watch-accounts";
+  account.setAttribute("aria-label", t("watchAccount"));
+  account.append(doc.createXULElement("menupopup"));
+  let accounts = [];
+  let current = "";
+  const accountLabel = group => {
+    const count = group.rows.filter(row => row.watched).length;
+    return count ? `${group.name}  (✓ ${count})` : group.name;
+  };
+
+  // Drzewo jest domyślnie zwinięte: folderów bywają setki.
+  let rows = [];
+  const open = new Set();
+  const fillList = () => {
+    const query = search.value.trim().toLocaleLowerCase();
+    // Przy szukaniu pokazujemy trafienia razem z folderami nadrzędnymi,
+    // bez szukania tylko gałęzie rozwinięte przez użytkownika.
+    const visible = new Set();
+    const path = [];
+    for (const row of rows) {
+      path.length = row.depth;
+      if (query) {
+        if (row.name.toLocaleLowerCase().includes(query)) {
+          visible.add(row);
+          path.forEach(parent => visible.add(parent));
         }
-        const row = check("om-watch-row", item.name, item.watched, on => watch.set(item.uri, on));
-        row.style.paddingInlineStart = `${6 + item.depth * 16}px`;
-        return row;
+      } else if (path.every(parent => open.has(parent.uri))) {
+        visible.add(row);
+      }
+      path.push(row);
+    }
+    watchList.replaceChildren(
+      ...rows.filter(row => visible.has(row)).map(row => {
+        const line = html("div", "om-watch-line");
+        line.style.paddingInlineStart = `${row.depth * 16}px`;
+        const expanded = !!query || open.has(row.uri);
+        const twisty = button("om-watch-twisty", row.children ? (expanded ? "⌄" : "›") : "");
+        twisty.disabled = !row.children || !!query;
+        twisty.setAttribute("aria-label", row.name);
+        twisty.addEventListener("click", () => {
+          if (!open.delete(row.uri)) {
+            open.add(row.uri);
+          }
+          fillList();
+        });
+        const box = check("om-watch-row", row.name, row.watched, on => {
+          row.watched = on;
+          watch.set(row.uri, on);
+          const group = accounts[account.selectedIndex];
+          account.selectedItem.setAttribute("label", accountLabel(group));
+          account.setAttribute("label", accountLabel(group));
+        });
+        box.title = row.name;
+        line.append(twisty, box);
+        return line;
+      })
+    );
+  };
+  search.addEventListener("input", fillList);
+
+  const showAccount = index => {
+    const group = accounts[index];
+    current = group?.name || "";
+    rows = group?.rows || [];
+    search.value = "";
+    // Zaznaczone foldery mają być widoczne od razu.
+    open.clear();
+    const path = [];
+    for (const row of rows) {
+      path.length = row.depth;
+      if (row.watched) {
+        path.forEach(parent => open.add(parent.uri));
+      }
+      path.push(row);
+    }
+    fillList();
+    watchList.scrollTop = 0;
+  };
+  account.addEventListener("command", () => showAccount(account.selectedIndex));
+
+  const showWatch = anchor => {
+    accounts = [];
+    for (const row of watch.tree()) {
+      if (row.account) {
+        accounts.push({ name: row.account, local: row.local, rows: [] });
+      } else {
+        accounts.at(-1).rows.push(row);
+      }
+    }
+    // Ostatnio oglądane, potem z zaznaczonymi folderami, potem pocztowe.
+    const index = [
+      accounts.findIndex(group => group.name === current),
+      accounts.findIndex(group => group.rows.some(row => row.watched)),
+      accounts.findIndex(group => !group.local),
+      0,
+    ].find(i => i >= 0);
+    account.menupopup.replaceChildren(
+      ...accounts.map(group => {
+        const item = doc.createXULElement("menuitem");
+        item.setAttribute("label", accountLabel(group));
+        return item;
       })
     );
     watchBox.replaceChildren(
       html("p", "om-watch-title", t("watchTitle")),
+      account,
+      search,
       watchList,
       check("om-watch-option", t("watchSubfolders"), watch.subfolders, on => (watch.subfolders = on)),
       check("om-watch-option", t("watchSound"), watch.sound, on => (watch.sound = on)),
       test
     );
+    account.selectedIndex = index;
+    showAccount(index);
     watchPanel.openPopup(anchor, { position: "after_start" });
   };
   watchPanel.append(watchBox);

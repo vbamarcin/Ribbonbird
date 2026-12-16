@@ -1,7 +1,6 @@
 ## What's new
 
-- **Watched folders:** pick folders and get a notification with a sound when new mail lands there, from the ribbon or the folder's right-click menu.
-- **Add-on updates** button on the ribbon: checks all your add-ons and updates them in one click. Updates asking for new permissions are left for you to approve.
+- The watched folders picker shows one account at a time (pick it from a list), as a collapsible tree with search; long names no longer break it.
 
 ## Install
 

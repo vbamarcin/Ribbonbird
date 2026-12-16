@@ -102,13 +102,19 @@ this.watchTools = {
         if (child.getFlag(Ci.nsMsgFolderFlags.Virtual)) {
           continue;
         }
-        rows.push({ uri: child.URI, name: child.localizedName || child.name, depth, watched: this.isWatched(child.URI) });
+        rows.push({
+          uri: child.URI,
+          name: child.localizedName || child.name,
+          depth,
+          watched: this.isWatched(child.URI),
+          children: child.subFolders.some(f => !f.getFlag(Ci.nsMsgFolderFlags.Virtual)),
+        });
         walk(child, depth + 1);
       }
     };
     for (const server of MailServices.accounts.allServers) {
       if (["imap", "pop3", "none", "ews", "rss"].includes(server.type)) {
-        rows.push({ account: server.prettyName });
+        rows.push({ account: server.prettyName, local: server.type === "none" });
         walk(server.rootFolder, 0);
       }
     }

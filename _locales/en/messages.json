@@ -631,5 +631,11 @@
   },
   "notifyTestText": {
     "message": "This is how new mail in a watched folder looks."
+  },
+  "watchAccount": {
+    "message": "Account"
+  },
+  "watchSearch": {
+    "message": "Search folders…"
   }
 }

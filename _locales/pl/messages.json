@@ -631,5 +631,11 @@
   },
   "notifyTestText": {
     "message": "Tak wygląda nowa poczta w obserwowanym folderze."
+  },
+  "watchAccount": {
+    "message": "Konto"
+  },
+  "watchSearch": {
+    "message": "Szukaj folderu…"
   }
 }

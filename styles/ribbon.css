@@ -436,11 +436,11 @@
     padding-block: 4px;
   }
 
-  #om-watch .om-watch-account {
-    margin: 6px 0 2px;
-    color: var(--om-text-muted);
-    font-size: var(--om-font-small);
-    font-weight: 700;
+  #om-watch #om-watch-accounts {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin: 0 0 6px;
+    font-size: var(--om-font);
   }
 
   #om-watch label {
@@ -454,6 +454,55 @@
 
   #om-watch label:hover {
     background: var(--om-hover);
+  }
+
+  #om-watch .om-watch-list {
+    overflow-x: hidden;
+    min-block-size: 200px;
+  }
+
+  #om-watch .om-watch-search {
+    box-sizing: border-box;
+    inline-size: 100%;
+    margin-block-end: 8px;
+    padding: 5px 8px;
+    border: 1px solid var(--om-border);
+    border-radius: 6px;
+    background: var(--om-base);
+    color: var(--om-text);
+    font: inherit;
+  }
+
+  #om-watch .om-watch-line {
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  #om-watch button.om-watch-twisty {
+    flex: none;
+    inline-size: 18px !important;
+    min-inline-size: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 15px;
+    background: transparent !important;
+    color: var(--om-text-muted);
+  }
+
+  #om-watch .om-watch-row {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  #om-watch .om-watch-row span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* pole wyboru nie może się ściskać przy długiej nazwie */
+  #om-watch input[type="checkbox"] {
+    flex: none;
   }
 
   #om-watch input {
