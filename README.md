@@ -1,38 +1,73 @@
+<div align="center">
+
 # Ribbonbird
 
-**A light and dark theme with a classic ribbon for Thunderbird.**
+**The ribbon you miss, in the mail client you trust.**
 
-Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout many people miss when they move away from Outlook: tabs, groups of large buttons, avatars, message cards and your own accent color.
+A modern light and dark look for Thunderbird, with a classic ribbon, one place for all unread mail and a friendlier compose window. Free and open source.
 
-![Ribbonbird with the classic ribbon](screenshots/ribbon.png)
+[![Latest release](https://img.shields.io/github/v/release/vbamarcin/Ribbonbird?label=release&color=479ef5)](https://github.com/vbamarcin/Ribbonbird/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/vbamarcin/Ribbonbird/total?color=54b054)](https://github.com/vbamarcin/Ribbonbird/releases)
+[![Thunderbird](https://img.shields.io/badge/Thunderbird-tested%20on%20162-8764b8)](#compatibility)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+
+### [⬇ Download the latest version](https://github.com/vbamarcin/Ribbonbird/releases/latest)
+
+![Ribbonbird: ribbon, message cards and folder tree](screenshots/ribbon.png)
+
+</div>
 
 *All names, addresses and messages in the screenshots are made up.*
 
-## Features
+## Why
 
-- **Classic ribbon** with File, Home, Send / Receive, Folder and View tabs. Buttons run Thunderbird's own commands. Double-click a tab to collapse it.
-- **Light and dark themes**, each with three backgrounds (Snow, Paper, Sky / Graphite, Midnight, OLED black), ten accent colors and a custom color picker.
-- **Avatars** in the message list and header: address book photo, otherwise colored initials.
-- **Message cards** with sender, subject and a one-line preview, in a compact or a roomier size.
-- **Unread mail that stands out**, including collapsed threads with unread replies.
-- **Tag colors** kept readable on dark backgrounds, even dark navy ones.
-- **Threads:** one click expands or collapses, double click opens.
-- **Quick switches** on the ribbon for light/dark and accent color.
-- **Right-click menus** with colored icons; the message menu is arranged like Outlook's.
-- **Performance section:** mail size, largest folders, one-click compacting, lightweight mode.
-- **Compose window ribbon** with Message, Insert and Options tabs. Buttons of other add-ons move onto the ribbon.
-- **Light message page** option in the dark theme, for reading and writing.
-- **All unread** in one tab: unread mail from every account, one click on the ribbon.
-- **Fluent icons**, rounded panels and a folder tree with indent guides.
-- Every part can be switched off separately. English and Polish.
+Thunderbird is powerful, private and yours. But if you came from Outlook, you may miss the ribbon, the calm message list and the feeling that everything is one click away. Ribbonbird adds that, and you can switch the parts off one by one.
 
-| Midnight with a violet accent | Without the ribbon: command bar |
+## Highlights
+
+### All your unread mail, one click away
+
+One row above your accounts shows unread mail from **all your accounts**, with a live count. No more clicking through folder after folder.
+
+![All unread from every account](screenshots/unread.png)
+
+### A compose window that helps
+
+A ribbon with Message, Insert and Options tabs, buttons of your other add-ons on it, and a **light page** switch so signatures stay readable in the dark theme.
+
+![Compose window with ribbon and light page](screenshots/compose.png)
+
+### Right-click menus that make sense
+
+<img src="screenshots/menu.png" alt="Right-click menu with main actions on top and colored icons" width="220" align="right">
+
+Delete, Archive and Move on top, one per line, each with a colored icon. Folder and compose menus match.
+
+### And the rest
+
+- **Threads:** one click opens or closes them, a double click opens the message.
+- **Unread mail stands out**, including collapsed threads with new replies.
+- **Tag colors** stay readable, even dark navy ones.
+- **Avatars**, one-line previews and a compact list.
+- **Events pane** with a clear date header.
+- **Performance section:** mail size, largest folders, one-click compacting and a lightweight mode.
+
+<br clear="right">
+
+### Make it yours
+
+Light or dark, three backgrounds each, ten accent colors or your own, and three text sizes. Switch theme and color right from the ribbon.
+
+| Light | Midnight with violet |
 | --- | --- |
-| ![Midnight theme](screenshots/midnight-violet.png) | ![Command bar](screenshots/command-bar.png) |
+| ![Light theme](screenshots/light.png) | ![Midnight theme with violet accent](screenshots/midnight-violet.png) |
 
-![Light theme](screenshots/light.png)
+<details>
+<summary><b>Settings page</b></summary>
 
 ![Settings](screenshots/settings.png)
+
+</details>
 
 ## Install
 
@@ -41,37 +76,40 @@ Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout
 3. Click the gear icon, choose **Install Add-on From File…** and pick the `.xpi`.
 4. Restart Thunderbird.
 
-From version 1.6.0 on, updates arrive by themselves: Thunderbird checks the latest GitHub release about once a day. You can also use **Check for updates** in the settings, or turn automatic updates off in the add-on's details.
+**Updates arrive by themselves** (from version 1.6.0): Thunderbird checks the latest release about once a day. You can also use **Check for updates** in the settings, or turn automatic updates off in the add-on's details.
 
-Settings are in **Add-ons and Themes → Ribbonbird → Options**, or **View → Settings** on the ribbon.
+Settings are in **Add-ons and Themes → Ribbonbird → Options**, or **View → Settings** on the ribbon. The interface is in English and Polish.
 
 ## Compatibility
 
-Developed and tested on **Thunderbird 162 on Windows 11**. The manifest allows 140 and newer, but older versions, Linux and macOS have **not been tested**. Reports are welcome.
+Developed and tested on **Thunderbird 162 on Windows 11**. The manifest allows 140 and newer, but older versions, ESR, Linux and macOS have **not been tested**. [Reports are very welcome](https://github.com/vbamarcin/Ribbonbird/issues/new/choose).
 
 ## Read before installing
 
-- **Full access.** Thunderbird's standard extension API cannot restyle the main window, so Ribbonbird uses an [Experiment API](https://developer.thunderbird.net/add-ons/mailextensions/experiments). This gives it the same access as Thunderbird itself. The source is all here, so you can check it.
-- **Thunderbird updates** can break parts of the look. Thunderbird also has a setting that can block experiment add-ons (`extensions.experiments.suppressed`).
-- **It changes some preferences** (pane layout, card view, thread selection, top toolbar). The previous values are saved and restored when you turn an option off or disable the add-on.
+- **Full access.** Thunderbird's standard extension API cannot restyle the main window, so Ribbonbird uses an [Experiment API](https://developer.thunderbird.net/add-ons/mailextensions/experiments). This gives it the same access as Thunderbird itself. All source is here, so you can check it.
+- **Thunderbird updates** can break parts of the look. Thunderbird also plans to restrict experiment add-ons outside its ESR channel, so a future release may stop running Ribbonbird.
+- **It changes some preferences** (pane layout, card view, thread selection, top toolbar). Previous values are saved and restored when you turn an option off or disable the add-on. The indexing and compacting switches in the Performance section are ordinary Thunderbird settings and stay as you set them.
 - **With the default "select one message" setting**, Delete on a collapsed thread removes only that message.
 
 ## Privacy
 
 Ribbonbird sends no data about you or your mail: no analytics, no downloaded avatars. The only network request is Thunderbird asking GitHub whether a newer version exists (and downloading it). Message previews are read only from mail already stored on your computer.
 
+## Help it grow
+
+If Ribbonbird makes your mail nicer, **give the repository a ⭐** and tell someone who misses the ribbon. Ideas, bug reports and translations are welcome in [Issues](https://github.com/vbamarcin/Ribbonbird/issues).
+
 ## Build
 
 ```sh
-python build.py        # creates dist/ribbonbird-<version>.xpi
+python build.py        # creates dist/ribbonbird-<version>.xpi and updates.json
 ```
 
 The icons are generated from the npm package `@fluentui/svg-icons` with [`tools/gen_icons.py`](tools/gen_icons.py).
 
 | Path | What is inside |
 | --- | --- |
-| `api/implementation.js` | styling, avatars, previews, preferences |
-| `api/ribbon.js` | the ribbon |
+| `api/` | the ribbon, compose window, menus, unread view, avatars, performance tools |
 | `styles/` | the CSS, one file per optional part |
 | `options/` | settings page |
 | `_locales/` | translations |
