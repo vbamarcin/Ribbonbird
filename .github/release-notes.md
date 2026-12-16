@@ -1,10 +1,6 @@
 ## What's new
 
-- Buttons of other add-ons now sit on the compose ribbon.
-- **Light message background** option for the dark theme, also on the ribbon.
-- **Automatic updates** from GitHub releases, plus **Check for updates** in the settings. Install this version by hand once; later ones arrive by themselves.
-- **Ribbon in the compose window** with icons in its right-click menu.
-- **All unread** row above the accounts and an **Unread** button on the ribbon.
+- Other add-ons on the compose ribbon get matching icons (templates, AI assistants, translation, signatures, encryption).
 
 ## Install
 

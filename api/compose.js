@@ -71,7 +71,27 @@ const DUPLICATES = [
   "button-print", "button-returnReceipt",
 ];
 
+// Ikony w stylu wstążki dla rozpoznanych dodatków; nieznane zachowują własne.
+const ADDON_ICONS = [
+  [/(^|[^a-z])(ai|gpt)([^a-z]|$)|assistant|asystent|copilot/i, "sparkle", "purple"],
+  [/templat|szablon|snippet|quicktext/i, "template", "blue"],
+  [/translat|tłumacz/i, "translate", "green"],
+  [/signature|podpis/i, "signature", "blue"],
+  [/encrypt|szyfr|pgp/i, "lock", "green"],
+];
+
 this.createComposeRibbon = function (win, { t, getSettings, request }) {
+  const restyle = el => {
+    const name = `${el.getAttribute("label")} ${el.id}`;
+    const match = getSettings().icons && ADDON_ICONS.find(([pattern]) => pattern.test(name));
+    if (match) {
+      el.dataset.omIcon = match[1];
+      el.dataset.color = match[2];
+    } else {
+      delete el.dataset.omIcon;
+      delete el.dataset.color;
+    }
+  };
   const doc = win.document;
   const toolbox = doc.getElementById("compose-toolbox");
   if (!toolbox) {
@@ -228,12 +248,20 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
       addonRow.append(el);
     }
     addons.hidden = !addonRow.querySelector("toolbarbutton");
+    // Nazwę Thunderbird wpisuje chwilę po dodaniu przycisku.
+    for (const el of adopted.keys()) {
+      restyle(el);
+    }
     schedule();
   };
   const observer = new win.MutationObserver(adopt);
   if (source) {
     observer.observe(source, { childList: true });
-    observer.observe(addonRow, { childList: true });
+    observer.observe(addonRow, {
+      childList: true,
+      subtree: true,
+      attributeFilter: ["label"],
+    });
   }
   adopt();
   select(0);
@@ -254,11 +282,18 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
   schedule();
 
   return {
-    update: schedule,
+    update() {
+      for (const el of adopted.keys()) {
+        restyle(el);
+      }
+      schedule();
+    },
     remove() {
       win.clearTimeout(pending);
       observer.disconnect();
       for (const [el, placeholder] of adopted) {
+        delete el.dataset.omIcon;
+        delete el.dataset.color;
         if (el.isConnected) {
           placeholder.replaceWith(el);
         }
