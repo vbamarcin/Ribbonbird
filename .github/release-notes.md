@@ -1,6 +1,6 @@
 ## What's new
 
-- The watched folders picker shows one account at a time (pick it from a list), as a collapsible tree with search; long names no longer break it.
+- Watched-folder notifications now use Ribbonbird's own popup (bottom-right corner), so they show even when Windows notifications are turned off for Thunderbird. The test button works again.
 
 ## Install
 

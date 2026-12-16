@@ -136,7 +136,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       count: message("notifyCount"),
       testTitle: message("notifyTestTitle"),
       testText: message("notifyTestText"),
-    });
+      close: message("notifyClose"),
+    }, this.extension.version, () => this.settings);
 
     this.ribbonScript = {};
     Services.scriptloader.loadSubScript(

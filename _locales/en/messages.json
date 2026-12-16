@@ -626,6 +626,9 @@
   "notifyCount": {
     "message": "New messages:"
   },
+  "notifyClose": {
+    "message": "Close"
+  },
   "notifyTestTitle": {
     "message": "Ribbonbird notification"
   },

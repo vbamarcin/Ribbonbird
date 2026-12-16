@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(__file__).parent
 files = ["manifest.json", "defaults.js", "background.js", "LICENSE", "LICENSE-fluent.txt",
          "_locales/en/messages.json", "_locales/pl/messages.json"]
-for folder in ("api", "styles", "options", "icons"):
+for folder in ("api", "styles", "options", "icons", "popup"):
     files += sorted(p.relative_to(root).as_posix() for p in (root / folder).iterdir())
 
 version = json.loads((root / "manifest.json").read_text(encoding="utf-8"))["version"]

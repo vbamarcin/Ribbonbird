@@ -1,7 +1,7 @@
 /* global Services, ChromeUtils, Components, Cc, Ci */
 "use strict";
 
-// Watched folders: a system notification with a sound when new mail lands in a
+// Watched folders: a notification popup with a sound when new mail lands in a
 // folder the user picked. Everything stays on this computer.
 // Loaded by implementation.js (loadSubScript).
 
@@ -24,6 +24,9 @@ const writeList = (pref, list) => Services.prefs.setStringPref(pref, JSON.string
 
 this.watchTools = {
   strings: null,
+  version: "",
+  theme: null, // () => ustawienia z kolorami motywu
+  popups: new Map(), // okienko -> miejsce w stosie
   pending: new Map(), // folder URI -> wiadomości czekające na wspólny dymek
   seen: new Set(),
   timer: 0,
@@ -123,8 +126,10 @@ this.watchTools = {
 
   // ---- new mail ---------------------------------------------------------
 
-  start(strings) {
+  start(strings, version, theme) {
     this.strings = strings;
+    this.version = version;
+    this.theme = theme;
     const mfn = MailServices.mfn;
     mfn.addListener(this, mfn.msgAdded | mfn.msgsClassified | mfn.msgsMoveCopyCompleted);
     this.syncCheckNew();
@@ -135,6 +140,10 @@ this.watchTools = {
     clearTimeout(this.timer);
     this.timer = 0;
     this.pending.clear();
+    for (const popup of this.popups.keys()) {
+      popup.close();
+    }
+    this.popups.clear();
   },
 
   msgAdded(hdr) {
@@ -212,26 +221,103 @@ this.watchTools = {
       hdrs.length === 1
         ? `${author?.name || author?.email || ""}\n${hdr.mime2DecodedSubject}`
         : `${this.strings.count} ${hdrs.length}`;
-    this.alert(`${this.strings.title} ${folder.localizedName || folder.name}`, text, folder.generateMessageURI(hdr.messageKey), () => {
+    this.alert(`${this.strings.title} ${folder.localizedName || folder.name}`, text, () => {
       const { MailUtils } = ChromeUtils.importESModule("resource:///modules/MailUtils.sys.mjs");
+      const main = Services.wm.getMostRecentWindow("mail:3pane");
+      if (main && main.windowState === main.STATE_MINIMIZED) {
+        main.restore();
+      }
       MailUtils.displayMessageInFolderTab(hdr, true);
-      Services.wm.getMostRecentWindow("mail:3pane")?.focus();
+      main?.focus();
     });
   },
 
-  alert(title, text, name, onClick) {
-    const AlertNotification = Components.Constructor(
-      "@mozilla.org/alert-notification;1", "nsIAlertNotification", "initWithObject"
-    );
-    Cc["@mozilla.org/system-alerts-service;1"].getService(Ci.nsIAlertsService).showAlertWithCallbacks(
-      // silent: the sound is ours, so it can be switched off.
-      new AlertNotification({ name, imageURL: "chrome://branding/content/icon48.png", title, text, textClickable: true, silent: true }),
-      {
-        QueryInterface: ChromeUtils.generateQI(["nsIAlertCallbacks"]),
-        onAlertClick: () => onClick?.(),
-        onAlertFinished() {},
+  // Własne okienko zamiast powiadomienia systemowego: Windows potrafi mieć je
+  // wyłączone dla Thunderbirda i wtedy dymek znika bez śladu.
+  alert(title, text, onClick) {
+    const main = Services.wm.getMostRecentWindow("mail:3pane");
+    const { availLeft, availTop, availWidth, availHeight } = main.screen;
+    const width = 360;
+    const height = 92;
+    const gap = 10;
+    // Najniższe wolne miejsce; gdy są cztery, najstarsze ustępuje.
+    for (const old of [...this.popups.keys()]) {
+      if (old.closed) {
+        this.popups.delete(old);
       }
+    }
+    if (this.popups.size >= 4) {
+      const [oldest] = this.popups.keys();
+      this.popups.delete(oldest);
+      oldest.close();
+    }
+    const taken = new Set(this.popups.values());
+    let slot = 0;
+    while (taken.has(slot)) {
+      slot++;
+    }
+    const left = availLeft + availWidth - width - 16;
+    const top = availTop + availHeight - (height + gap) * (slot + 1) - 6;
+    const popup = Services.ww.openWindow(
+      null,
+      `resource://ribbonbird/popup/notify.html?v=${this.version}`,
+      "_blank",
+      `chrome,dialog=yes,titlebar=no,popup=yes,alwaysontop,width=${width},height=${height},left=${left},top=${top}`,
+      null
     );
+    this.popups.set(popup, slot);
+
+    let timer = 0;
+    const close = () => {
+      clearTimeout(timer);
+      this.popups.delete(popup);
+      popup.close();
+    };
+    const arm = () => {
+      clearTimeout(timer);
+      timer = setTimeout(close, 8000);
+    };
+    // Nowe okno ma najpierw pusty dokument about:blank z własnym "load",
+    // więc czekamy, aż pojawi się właściwa strona.
+    const fill = (tries = 100) => {
+      if (popup.closed) {
+        return;
+      }
+      const doc = popup.document;
+      if (!doc.documentURI.includes("popup/notify.html") || doc.readyState !== "complete") {
+        if (tries) {
+          timer = setTimeout(() => fill(tries - 1), 30);
+        } else {
+          close();
+        }
+        return;
+      }
+      const theme = this.theme?.();
+      if (theme) {
+        const style = doc.documentElement.style;
+        for (const name of ["raised", "hover", "border", "text"]) {
+          style.setProperty(`--om-${name}`, theme.colors[name]);
+        }
+        style.setProperty("--om-accent", theme.accent);
+        style.setProperty("--om-accent-text", theme.accentText);
+      }
+      const [first, ...rest] = text.split("\n");
+      doc.getElementById("title").textContent = title;
+      doc.getElementById("line1").textContent = first;
+      doc.getElementById("line2").textContent = rest.join(" ");
+      doc.getElementById("close").setAttribute("aria-label", this.strings.close);
+      doc.getElementById("close").addEventListener("click", close);
+      doc.getElementById("card").addEventListener("click", () => {
+        close();
+        onClick?.();
+      });
+      // Dymek nie znika spod kursora.
+      doc.documentElement.addEventListener("mouseenter", () => clearTimeout(timer));
+      doc.documentElement.addEventListener("mouseleave", arm);
+      popup.moveTo(left, top);
+      arm();
+    };
+    fill();
   },
 
   playSound() {
@@ -241,7 +327,7 @@ this.watchTools = {
   },
 
   test() {
-    this.alert(this.strings.testTitle, this.strings.testText, "ribbonbird-test");
+    this.alert(this.strings.testTitle, this.strings.testText);
     this.playSound();
   },
 

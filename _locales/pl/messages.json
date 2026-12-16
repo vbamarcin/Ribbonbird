@@ -626,6 +626,9 @@
   "notifyCount": {
     "message": "Nowe wiadomości:"
   },
+  "notifyClose": {
+    "message": "Zamknij"
+  },
   "notifyTestTitle": {
     "message": "Powiadomienie Ribbonbird"
   },
