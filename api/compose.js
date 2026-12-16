@@ -210,6 +210,32 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
   });
 
   toolbox.after(ribbon);
+
+  // Przyciski innych dodatków trafiają na wstążkę, jak wtyczki w Outlooku.
+  // Przenoszone są te same elementy, więc ich menu i okienka działają.
+  const addons = html("div", "om-group om-addons");
+  const addonRow = html("div", "om-buttons");
+  addons.append(addonRow, html("div", "om-group-name", t("grpAddons")));
+  addons.hidden = true;
+  panels.firstElementChild.append(addons);
+  const source = doc.getElementById("composeToolbar2");
+  const adopted = new Map(); // przycisk -> miejsce, z którego pochodzi
+  const adopt = () => {
+    for (const el of source?.querySelectorAll(':scope > toolbarbutton[id$="-composeAction-toolbarbutton"]') || []) {
+      const placeholder = doc.createComment(el.id);
+      el.before(placeholder);
+      adopted.set(el, placeholder);
+      addonRow.append(el);
+    }
+    addons.hidden = !addonRow.querySelector("toolbarbutton");
+    schedule();
+  };
+  const observer = new win.MutationObserver(adopt);
+  if (source) {
+    observer.observe(source, { childList: true });
+    observer.observe(addonRow, { childList: true });
+  }
+  adopt();
   select(0);
 
   const hidden = DUPLICATES.map(id => doc.getElementById(id)).filter(el => el && !el.hidden);
@@ -231,6 +257,12 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
     update: schedule,
     remove() {
       win.clearTimeout(pending);
+      observer.disconnect();
+      for (const [el, placeholder] of adopted) {
+        if (el.isConnected) {
+          placeholder.replaceWith(el);
+        }
+      }
       for (const name of events) {
         win.removeEventListener(name, schedule, true);
       }

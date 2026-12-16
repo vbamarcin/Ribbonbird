@@ -574,5 +574,8 @@
   },
   "bodyLightHint": {
     "message": "Przy czytaniu i pisaniu. Pomaga przy podpisach i mailach projektowanych na białe tło."
+  },
+  "grpAddons": {
+    "message": "Dodatki"
   }
 }

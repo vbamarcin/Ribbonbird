@@ -276,6 +276,60 @@
   }
 }
 
+/* Przyciski innych dodatków przeniesione na wstążkę: ikona nad nazwą. */
+@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+  #om-ribbon .om-addons toolbarbutton {
+    appearance: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 3px !important;
+    min-inline-size: 58px !important;
+    max-inline-size: 96px !important;
+    margin: 0 !important;
+    padding: 4px 6px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    color: var(--om-text) !important;
+    font-size: var(--om-font-small) !important;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  #om-ribbon .om-addons toolbarbutton:hover:not([disabled]) {
+    background: var(--om-hover) !important;
+  }
+
+  #om-ribbon .om-addons toolbarbutton[open] {
+    background: var(--om-strong) !important;
+  }
+
+  #om-ribbon .om-addons toolbarbutton .toolbarbutton-icon {
+    inline-size: 28px !important;
+    block-size: 28px !important;
+    margin: 0 !important;
+  }
+
+  #om-ribbon .om-addons toolbarbutton .toolbarbutton-text {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: normal !important;
+  }
+
+  #om-ribbon.narrow .om-addons toolbarbutton {
+    min-inline-size: 36px !important;
+  }
+
+  #om-ribbon.narrow .om-addons toolbarbutton .toolbarbutton-text {
+    display: none !important;
+  }
+}
+
 /* "Nowa wiadomość" jest już na wstążce. */
 @-moz-document url("about:3pane") {
   #folderPaneWriteMessage {

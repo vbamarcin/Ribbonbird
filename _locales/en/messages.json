@@ -574,5 +574,8 @@
   },
   "bodyLightHint": {
     "message": "For reading and writing. Helps with signatures and mails made for white paper."
+  },
+  "grpAddons": {
+    "message": "Add-ins"
   }
 }
