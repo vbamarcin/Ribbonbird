@@ -16,7 +16,7 @@ Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout
 - **Message cards** with sender, subject and a one-line preview, in a compact or a roomier size.
 - **Unread mail that stands out**, including collapsed threads with unread replies.
 - **Tag colors** kept readable on dark backgrounds, even dark navy ones.
-- **Threads:** one click expands, double click opens.
+- **Threads:** one click expands or collapses, double click opens.
 - **Quick switches** on the ribbon for light/dark and accent color.
 - **Fluent icons**, rounded panels and a folder tree with indent guides.
 - Every part can be switched off separately. English and Polish.

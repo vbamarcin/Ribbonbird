@@ -1,7 +1,6 @@
 ## What's new
 
-- The **File** tab opens the application menu right under itself.
-- The application menu now matches the theme: rounded, accent colored, light or dark.
+- Clicking the first message of a thread now toggles it: one click expands, the next one collapses.
 
 ## Install
 

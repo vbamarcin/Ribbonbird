@@ -325,7 +325,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       attributes: true,
       attributeFilter: ["data-properties", "hidden"],
     });
-    // Pojedyncze kliknięcie zwiniętego wątku rozwija go. Nie przewijamy listy,
+    // Pojedyncze kliknięcie wątku rozwija go albo zwija. Nie przewijamy listy,
     // żeby drugie kliknięcie (otwarcie maila) trafiło w tę samą wiadomość.
     const expandThread = event => {
       if (
@@ -336,10 +336,14 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       }
       const row = event.target.closest('tr[is^="thread-"]');
       if (
-        row && root.view?.isContainer(row.index) && !root.view.isContainerOpen(row.index) &&
+        row && root.view?.isContainer(row.index) &&
         !row.dataset.properties?.split(" ").includes("dummy")
       ) {
-        root.expandRowAtIndex(row.index);
+        if (root.view.isContainerOpen(row.index)) {
+          root.collapseRowAtIndex(row.index);
+        } else {
+          root.expandRowAtIndex(row.index);
+        }
       }
     };
     if (is3pane) {

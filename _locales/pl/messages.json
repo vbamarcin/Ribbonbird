@@ -60,10 +60,10 @@
     "message": "Niższe karty, więcej wiadomości na ekranie."
   },
   "threadExpand": {
-    "message": "Wątek: kliknięcie rozwija"
+    "message": "Wątek: kliknięcie rozwija i zwija"
   },
   "threadExpandHint": {
-    "message": "Jedno kliknięcie pokazuje odpowiedzi, dwa otwierają wiadomość."
+    "message": "Jedno kliknięcie pokazuje lub chowa odpowiedzi, dwa otwierają wiadomość."
   },
   "threadSingle": {
     "message": "Wątek: zaznaczaj jedną wiadomość"

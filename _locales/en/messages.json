@@ -60,10 +60,10 @@
     "message": "Shorter cards, more messages on screen."
   },
   "threadExpand": {
-    "message": "Thread: click expands"
+    "message": "Thread: click expands and collapses"
   },
   "threadExpandHint": {
-    "message": "One click shows the replies, a double click opens the message."
+    "message": "One click shows or hides the replies, a double click opens the message."
   },
   "threadSingle": {
     "message": "Thread: select one message"
