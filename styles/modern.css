@@ -273,3 +273,49 @@
     border-color: transparent !important;
   }
 }
+
+/* Menu aplikacji (Plik i przycisk z trzema kreskami) oraz okienko kolorów */
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+  #appMenu-popup,
+  #om-colors {
+    --panel-background: var(--om-raised) !important;
+    --panel-background-color: var(--om-raised) !important;
+    --arrowpanel-background: var(--om-raised) !important;
+    --panel-color: var(--om-text) !important;
+    --panel-text-color: var(--om-text) !important;
+    --panel-border-color: var(--om-border) !important;
+    --panel-border-radius: 14px !important;
+    --panel-menuitem-border-radius: 8px !important;
+    --panel-separator-color: var(--om-border) !important;
+    --panel-background-color-dimmed: color-mix(in srgb, var(--om-accent) 18%, transparent) !important;
+    --panel-background-color-dimmed-further: color-mix(in srgb, var(--om-accent) 30%, transparent) !important;
+    --appmenu-button-margin: 1px 6px !important;
+    --appmenu-button-padding: 6px !important;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+  }
+
+  #appMenu-popup toolbarseparator {
+    margin: 5px 14px !important;
+  }
+
+  #appMenu-popup .subviewbutton > .toolbarbutton-icon,
+  #appMenu-popup .subviewbutton > image,
+  #appMenu-popup .toolbaritem-combined-buttons > img {
+    -moz-context-properties: fill, stroke !important;
+    fill: color-mix(in srgb, var(--om-accent) 20%, transparent) !important;
+    stroke: var(--om-accent) !important;
+  }
+
+  /* wybrana gęstość */
+  #appMenu-popup .toolbaritem-combined-buttons > toolbarbutton:is([checked], [aria-pressed="true"]) {
+    background-color: color-mix(in srgb, var(--om-accent) 35%, transparent) !important;
+    border-radius: 8px !important;
+  }
+
+  /* linia pod nagłówkiem logowania w kolorze przewodnim */
+  #appMenu-popup .tbpro-divider {
+    background-image: none !important;
+    background-color: var(--om-accent) !important;
+    border-radius: 2px !important;
+  }
+}

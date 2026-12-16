@@ -1,6 +1,7 @@
 ## What's new
 
-- The **File** tab now opens the application menu right under itself, not on the other side of the window.
+- The **File** tab opens the application menu right under itself.
+- The application menu now matches the theme: rounded, accent colored, light or dark.
 
 ## Install
 
