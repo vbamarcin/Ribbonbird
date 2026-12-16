@@ -1,0 +1,116 @@
+"use strict";
+
+const msg = key => browser.i18n.getMessage(key) || key;
+
+const ACCENTS = {
+  blue: "#479ef5",
+  teal: "#2aa9b8",
+  green: "#54b054",
+  lime: "#a4cc44",
+  amber: "#eaa300",
+  orange: "#f7894a",
+  red: "#e5626a",
+  pink: "#e870c0",
+  violet: "#a78bfa",
+  indigo: "#7b83eb",
+};
+
+function translatePage() {
+  document.documentElement.lang = browser.i18n.getUILanguage();
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    el.textContent = msg(el.dataset.i18n);
+  }
+}
+
+let settings;
+
+function save(patch) {
+  settings = { ...settings, ...patch };
+  render();
+  return browser.storage.local.set(patch);
+}
+
+function choice(container, value, label, onPick) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("role", "radio");
+  button.dataset.value = value;
+  button.title = label;
+  button.addEventListener("click", onPick);
+  container.appendChild(button);
+  return button;
+}
+
+function build() {
+  const swatches = document.getElementById("swatches");
+  for (const [id, color] of Object.entries(ACCENTS)) {
+    const name = msg(`color_${id}`);
+    const b = choice(swatches, color, name, () => save({ accent: color }));
+    b.className = "swatch";
+    b.setAttribute("aria-label", name);
+    b.style.setProperty("--c", color);
+  }
+  const picker = document.createElement("input");
+  picker.type = "color";
+  picker.id = "custom";
+  picker.title = msg("customColor");
+  picker.setAttribute("aria-label", msg("customColor"));
+  picker.addEventListener("change", () => save({ accent: picker.value }));
+  swatches.appendChild(picker);
+
+  const tones = document.getElementById("tones");
+  for (const key of Object.keys(TONES)) {
+    const name = msg(`tone_${key}`);
+    choice(tones, key, name, () => save({ tone: key })).textContent = name;
+  }
+
+  const sizes = document.getElementById("sizes");
+  for (const key of Object.keys(TEXT_SIZES)) {
+    const name = msg(`size_${key}`);
+    choice(sizes, key, name, () => save({ textSize: key })).textContent = name;
+  }
+
+  for (const input of document.querySelectorAll("input[data-key]")) {
+    const key = input.dataset.key;
+    input.addEventListener("change", () => {
+      const value =
+        key === "avatarShape" ? (input.checked ? "circle" : "square") : input.checked;
+      save({ [key]: value });
+    });
+  }
+
+  document.getElementById("reset").addEventListener("click", () => save({ ...DEFAULTS }));
+}
+
+function render() {
+  const t = TONES[settings.tone];
+  const style = document.documentElement.style;
+  style.setProperty("--accent", settings.accent);
+  style.setProperty("--accent-text", textOn(settings.accent));
+  for (const key of ["deep", "base", "raised", "hover", "border"]) {
+    style.setProperty(`--${key}`, t[key]);
+  }
+  for (const b of document.querySelectorAll("#swatches button")) {
+    b.setAttribute("aria-checked", b.dataset.value === settings.accent);
+  }
+  for (const b of document.querySelectorAll("#tones button")) {
+    b.setAttribute("aria-checked", b.dataset.value === settings.tone);
+  }
+  for (const b of document.querySelectorAll("#sizes button")) {
+    b.setAttribute("aria-checked", b.dataset.value === settings.textSize);
+  }
+  document.getElementById("custom").value = settings.accent;
+  for (const input of document.querySelectorAll("input[data-key]")) {
+    const key = input.dataset.key;
+    input.checked = key === "avatarShape" ? settings[key] === "circle" : settings[key];
+  }
+  document.body.classList.toggle("square", settings.avatarShape === "square");
+  document.body.classList.toggle("no-avatars", !settings.avatars);
+}
+
+browser.storage.local.get().then(stored => {
+  settings = normalizeSettings(stored);
+  translatePage();
+  build();
+  render();
+});

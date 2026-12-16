@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="optTitle">Ribbonbird: appearance</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/app.svg" alt="" width="44" height="44">
+      <div>
+        <h1 data-i18n="optHeading">Appearance</h1>
+        <p data-i18n="optSaved">Changes are saved and applied immediately.</p>
+      </div>
+    </header>
+
+    <section class="preview" aria-hidden="true">
+      <nav>
+        <span class="new" data-i18n="pvNew">New message</span>
+        <span class="folder active"><span data-i18n="pvInbox">Inbox</span> <b>3</b></span>
+        <span class="folder" data-i18n="pvDrafts">Drafts</span>
+        <span class="folder" data-i18n="pvSent">Sent</span>
+      </nav>
+      <div class="list">
+        <div class="mail selected">
+          <span class="avatar" style="--c:#8764b8">AN</span>
+          <div><strong>Anna Novak</strong><em data-i18n="pvSubject1">Plan for next week</em></div>
+          <time>09:41</time>
+        </div>
+        <div class="mail">
+          <span class="avatar" style="--c:#038387">PW</span>
+          <div><strong>Peter Wright</strong><em data-i18n="pvSubject2">December invoice</em></div>
+          <time>08:15</time>
+        </div>
+        <div class="mail">
+          <span class="avatar" style="--c:#ca5010">SK</span>
+          <div><strong>Sophie Kane</strong><em data-i18n="pvSubject3">Photos from the meetup</em></div>
+          <time data-i18n="pvYesterday">yesterday</time>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="secAccent">Accent color</h2>
+      <div id="swatches" role="radiogroup" aria-label="Accent color"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="secTone">Background</h2>
+      <div id="tones" class="segmented" role="radiogroup" aria-label="Background"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="secSize">Text size</h2>
+      <div id="sizes" class="segmented" role="radiogroup" aria-label="Text size"></div>
+    </section>
+
+    <section>
+      <h2 data-i18n="secList">Message list</h2>
+      <label class="row">
+        <span><span data-i18n="compact">Compact list</span><small data-i18n="compactHint">Shorter cards, more messages on screen.</small></span>
+        <input type="checkbox" role="switch" data-key="compact">
+      </label>
+      <label class="row">
+        <span><span data-i18n="threadExpand">Thread: click expands</span><small data-i18n="threadExpandHint">One click shows the replies, a double click opens the message.</small></span>
+        <input type="checkbox" role="switch" data-key="threadExpand">
+      </label>
+      <label class="row">
+        <span><span data-i18n="threadSingle">Thread: select one message</span><small data-i18n="threadSingleHint">On a collapsed thread, Delete affects only that message.</small></span>
+        <input type="checkbox" role="switch" data-key="threadSingle">
+      </label>
+      <label class="row">
+        <span><span data-i18n="preview">Message preview</span><small data-i18n="previewHint">First line under the subject. Downloaded messages only.</small></span>
+        <input type="checkbox" role="switch" data-key="preview">
+      </label>
+      <label class="row">
+        <span><span data-i18n="avatars">Avatars</span><small data-i18n="avatarsHint">Address book photo, otherwise initials.</small></span>
+        <input type="checkbox" role="switch" data-key="avatars">
+      </label>
+      <label class="row">
+        <span><span data-i18n="round">Round avatars</span><small data-i18n="roundHint">Off: rounded squares.</small></span>
+        <input type="checkbox" role="switch" data-key="avatarShape">
+      </label>
+    </section>
+
+    <section>
+      <h2 data-i18n="secLayout">Layout</h2>
+      <label class="row">
+        <span><span data-i18n="rounded">Rounded panels</span><small data-i18n="roundedHint">Separate panes, message tiles and pill buttons.</small></span>
+        <input type="checkbox" role="switch" data-key="rounded">
+      </label>
+      <label class="row">
+        <span><span data-i18n="ribbon">Classic ribbon</span><small data-i18n="ribbonHint">Tabs with groups of large buttons. Double-click a tab to collapse.</small></span>
+        <input type="checkbox" role="switch" data-key="ribbon">
+      </label>
+      <label class="row">
+        <span><span data-i18n="commandBar">Command bar</span><small data-i18n="commandBarHint">Without the ribbon: buttons on the top toolbar.</small></span>
+        <input type="checkbox" role="switch" data-key="commandBar">
+      </label>
+      <label class="row">
+        <span><span data-i18n="threePane">Three columns and cards</span><small data-i18n="threePaneHint">Folders, list, message. Your previous layout returns when off.</small></span>
+        <input type="checkbox" role="switch" data-key="threePane">
+      </label>
+      <label class="row">
+        <span><span data-i18n="fluentIcons">Fluent icons</span><small data-i18n="fluentIconsHint">Microsoft's open-source icon set.</small></span>
+        <input type="checkbox" role="switch" data-key="icons">
+      </label>
+    </section>
+
+    <button type="button" id="reset" data-i18n="reset">Restore defaults</button>
+  </main>
+  <script src="../defaults.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

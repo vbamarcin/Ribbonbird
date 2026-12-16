@@ -1,0 +1,49 @@
+{
+  "manifest_version": 2,
+  "name": "Ribbonbird",
+  "version": "1.0.0",
+  "description": "__MSG_extDescription__",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ribbonbird@vbamarcin.github.io",
+      "strict_min_version": "140.0"
+    }
+  },
+  "icons": {
+    "48": "icons/app.svg",
+    "96": "icons/app.svg"
+  },
+  "permissions": [
+    "storage",
+    "theme"
+  ],
+  "background": {
+    "scripts": [
+      "defaults.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "experiment_apis": {
+    "ribbonbird": {
+      "schema": "api/schema.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "ribbonbird"
+          ]
+        ],
+        "script": "api/implementation.js"
+      }
+    }
+  },
+  "default_locale": "en",
+  "author": "vbamarcin",
+  "homepage_url": "https://github.com/vbamarcin/Ribbonbird"
+}

@@ -1,0 +1,100 @@
+/* Pasek poleceń jak w Outlooku: płaskie przyciski, podkreślenia zamiast pigułek.
+   Ładowany po modern.css. */
+
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+  unified-toolbar {
+    background-color: var(--om-base) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    margin-inline: 4px 6px !important;
+  }
+
+  .unified-toolbar .unified-toolbar-button {
+    border: 1px solid transparent !important;
+    border-radius: 6px !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .unified-toolbar .unified-toolbar-button:hover:not(:disabled) {
+    background-color: var(--om-hover) !important;
+  }
+
+  .unified-toolbar [item-id="write-message"] .unified-toolbar-button {
+    background-color: var(--om-accent) !important;
+    color: var(--om-accent-text) !important;
+    border-radius: 6px !important;
+    padding-inline: 14px !important;
+  }
+
+  /* cienka kreska oddziela grupy poleceń */
+  .unified-toolbar [item-id="write-message"],
+  .unified-toolbar [item-id="move-to"] {
+    border-inline-end: 1px solid var(--om-strong) !important;
+    padding-inline-end: 8px !important;
+    margin-inline-end: 4px !important;
+  }
+
+  /* Karty: płaskie, aktywna podkreślona */
+  .tabmail-tab .tab-background,
+  .tabmail-tab[selected] .tab-background {
+    background-color: transparent !important;
+    border-radius: 0 !important;
+  }
+
+  .tabmail-tab[selected] .tab-background {
+    box-shadow: inset 0 -2px 0 var(--om-accent) !important;
+  }
+
+  .tabmail-tab:not([selected]):hover .tab-background {
+    background-color: var(--om-base) !important;
+  }
+}
+
+@-moz-document url("about:3pane") {
+  #quick-filter-bar .button,
+  #threadPaneQuickFilterButton {
+    border-radius: 4px !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #quick-filter-bar .button:hover,
+  #threadPaneQuickFilterButton:hover {
+    background-color: var(--om-hover) !important;
+  }
+
+  #quick-filter-bar .button[aria-pressed="true"],
+  #threadPaneQuickFilterButton[aria-pressed="true"] {
+    background-color: transparent !important;
+    box-shadow: inset 0 -2px 0 var(--om-accent) !important;
+    border-radius: 4px 4px 0 0 !important;
+    color: #fff !important;
+  }
+
+  #qfb-qs-textbox {
+    --search-bar-border-radius: 6px !important;
+    --search-bar-border: 1px solid var(--om-border) !important;
+    border-radius: 6px !important;
+  }
+
+  #folderPaneWriteMessage,
+  #folderPaneHeaderBar .button,
+  #threadPaneHeaderBar .button:not(#threadPaneQuickFilterButton) {
+    border-radius: 6px !important;
+  }
+}
+
+@-moz-document url("about:message") {
+  .message-header-view-button,
+  #messageHeader .toolbarbutton-1,
+  #messageHeader button {
+    border-radius: 6px !important;
+    background-color: transparent !important;
+  }
+
+  #messageHeader button:hover:not(:disabled),
+  #messageHeader .toolbarbutton-1:hover:not(:disabled) {
+    background-color: var(--om-hover) !important;
+  }
+}

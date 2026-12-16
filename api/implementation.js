@@ -1,0 +1,604 @@
+/* global ExtensionCommon, ChromeUtils, Services, Cc, Ci */
+"use strict";
+
+var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
+  getAPI() {
+    this.start();
+    return {
+      ribbonbird: {
+        apply: async settings => this.apply(settings),
+      },
+    };
+  }
+
+  start() {
+    if (this.started) {
+      return;
+    }
+    this.started = true;
+    this.documents = new Map(); // Document -> funkcja sprzątająca
+    this.sheets = [];
+    this.settings = null;
+    this.people = new Map();
+    this.previewTried = new Set();
+    this.previewQueue = new Map(); // folder -> klucze wiadomości bez podglądu
+    this.rowPatches = new Map(); // Document -> przywrócenie wysokości wierszy
+    this.ribbons = new Map(); // okno główne -> wstążka
+
+    const { MailServices } = ChromeUtils.importESModule(
+      "resource:///modules/MailServices.sys.mjs"
+    );
+    this.MailServices = MailServices;
+    this.sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService(
+      Ci.nsIStyleSheetService
+    );
+
+    // resource:// zamiast moz-extension://, żeby ikony SVG dostawały kolory
+    // z interfejsu (context-fill / context-stroke).
+    this.resources = Services.io
+      .getProtocolHandler("resource")
+      .QueryInterface(Ci.nsIResProtocolHandler);
+    this.resources.setSubstitution("ribbonbird", this.extension.rootURI);
+
+    this.ribbonScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/ribbon.js?v=${this.extension.version}`,
+      this.ribbonScript
+    );
+
+    // Nowe dokumenty interfejsu (karty, okna, podgląd wiadomości).
+    this.observer = { observe: doc => this.watch(doc) };
+    Services.obs.addObserver(this.observer, "chrome-document-loaded");
+  }
+
+  apply(settings) {
+    this.settings = settings;
+    this.loadSheets();
+    this.managedPrefs(settings);
+    for (const win of Services.wm.getEnumerator(null)) {
+      this.walk(win.document);
+    }
+    this.syncRibbons();
+    for (const doc of this.documents.keys()) {
+      this.refresh(doc);
+    }
+  }
+
+  walk(doc) {
+    if (!doc) {
+      return;
+    }
+    this.watch(doc);
+    for (const frame of doc.querySelectorAll("browser, iframe")) {
+      try {
+        this.walk(frame.contentDocument);
+      } catch (e) {
+        // Treści zdalne nas nie interesują.
+      }
+    }
+  }
+
+  // ---- arkusze stylów -----------------------------------------------------
+
+  unloadSheets() {
+    for (const uri of this.sheets) {
+      if (this.sss.sheetRegistered(uri, this.sss.USER_SHEET)) {
+        this.sss.unregisterSheet(uri, this.sss.USER_SHEET);
+      }
+    }
+    this.sheets = [];
+  }
+
+  loadSheets() {
+    this.unloadSheets();
+    const s = this.settings;
+    const c = s.colors;
+    const vars = `@-moz-document regexp("(chrome://(messenger|calendar|chat|global|mozapps)/|about:(3pane|message|addressbook|accountsettings|preferences|addons)).*") {
+      :root {
+        --om-font: ${s.textScale.toFixed(4)}rem;
+        --om-font-small: ${(s.textScale - 1 / 12).toFixed(4)}rem;
+        --om-accent: ${s.accent};
+        --om-accent-text: ${s.accentText};
+        --om-deep: ${c.deep};
+        --om-base: ${c.base};
+        --om-raised: ${c.raised};
+        --om-hover: ${c.hover};
+        --om-border: ${c.border};
+        --om-strong: ${c.strong};
+        --om-avatar-radius: ${s.avatarShape === "square" ? "22%" : "50%"};
+      }
+    }`;
+
+    const urls = [
+      "data:text/css," + encodeURIComponent(vars),
+      `resource://ribbonbird/styles/outlook.css?v=${this.extension.version}`,
+    ];
+    if (s.rounded) {
+      urls.push(`resource://ribbonbird/styles/modern.css?v=${this.extension.version}`);
+    }
+    if (s.ribbon) {
+      urls.push(`resource://ribbonbird/styles/ribbon.css?v=${this.extension.version}`);
+    }
+    if (s.commandBar || s.ribbon) {
+      urls.push(`resource://ribbonbird/styles/commandbar.css?v=${this.extension.version}`);
+    }
+    if (s.icons) {
+      urls.push(`resource://ribbonbird/styles/icons.css?v=${this.extension.version}`);
+    }
+    for (const url of urls) {
+      const uri = Services.io.newURI(url);
+      this.sss.loadAndRegisterSheet(uri, this.sss.USER_SHEET);
+      this.sheets.push(uri);
+    }
+  }
+
+  // ---- ustawienia Thunderbirda, z przywracaniem poprzednich wartości --------
+
+  managedPrefs(settings) {
+    this.commandBar(settings?.commandBar && !settings.ribbon);
+    // Układ Outlooka: trzy kolumny i karty.
+    this.override("savedLayout", settings?.threePane, {
+      "mail.pane_config.dynamic": 2,
+      "mail.threadpane.listview": 0,
+    });
+    // Kompaktowa lista to dwuwierszowe karty wbudowane w Thunderbirda.
+    this.override("savedDensity", settings?.compact, {
+      "mail.threadpane.cardsview.rowcount": 2,
+    });
+    // Kliknięcie zwiniętego wątku zaznacza jedną wiadomość, nie cały wątek.
+    this.override("savedThreads", settings?.threadSingle, {
+      "mail.operate_on_msgs_in_collapsed_threads": false,
+    });
+  }
+
+  // Górny pasek Thunderbirda wypełniony poleceniami, jak w Outlooku.
+  commandBar(enabled) {
+    const key = "extensions.ribbonbird.savedToolbar";
+    const saved = Services.prefs.getStringPref(key, "");
+    if (!!enabled === !!saved) {
+      return;
+    }
+    const { getState, storeState } = ChromeUtils.importESModule(
+      "resource:///modules/CustomizationState.mjs"
+    );
+    const state = getState();
+    if (enabled) {
+      // Przyciski innych dodatków zostają na końcu paska.
+      const extensions = (state.mail || []).filter(id => id.startsWith("ext-"));
+      Services.prefs.setStringPref(key, JSON.stringify({ mail: state.mail ?? null }));
+      state.mail = [
+        "write-message", "delete", "archive", "junk", "move-to",
+        "reply", "reply-all", "forward-inline", "tag-message", "mark-as",
+        "spacer", "search-bar", "spacer", "get-messages", ...extensions,
+      ];
+    } else {
+      const previous = JSON.parse(saved).mail;
+      if (previous) {
+        state.mail = previous;
+      } else {
+        delete state.mail;
+      }
+      Services.prefs.clearUserPref(key);
+    }
+    storeState(state);
+  }
+
+  override(name, enabled, prefs) {
+    const key = `extensions.ribbonbird.${name}`;
+    const saved = Services.prefs.getStringPref(key, "");
+    const isBool = value => typeof value === "boolean";
+    const set = (pref, value) =>
+      isBool(value)
+        ? Services.prefs.setBoolPref(pref, value)
+        : Services.prefs.setIntPref(pref, value);
+    if (enabled && !saved) {
+      const previous = {};
+      for (const [pref, value] of Object.entries(prefs)) {
+        previous[pref] = isBool(value)
+          ? Services.prefs.getBoolPref(pref, true)
+          : Services.prefs.getIntPref(pref, pref.endsWith("rowcount") ? 3 : 0);
+        set(pref, value);
+      }
+      Services.prefs.setStringPref(key, JSON.stringify(previous));
+    } else if (!enabled && saved) {
+      for (const [pref, value] of Object.entries(JSON.parse(saved))) {
+        set(pref, value);
+      }
+      Services.prefs.clearUserPref(key);
+    }
+  }
+
+  // ---- avatary --------------------------------------------------------------
+
+  syncRibbons() {
+    for (const win of Services.wm.getEnumerator("mail:3pane")) {
+      this.syncRibbon(win);
+    }
+  }
+
+  syncRibbon(win) {
+    const existing = this.ribbons.get(win);
+    if (!this.settings?.ribbon) {
+      existing?.remove();
+      this.ribbons.delete(win);
+      return;
+    }
+    if (existing) {
+      existing.update();
+      return;
+    }
+    const ribbon = this.ribbonScript.createRibbon(win, {
+      t: key => this.extension.localeData.localizeMessage(key),
+      openOptions: w =>
+        w.document.getElementById("tabmail").openTab("contentTab", {
+          url: new URL(
+            this.extension.manifest.options_ui.page,
+            this.extension.baseURI.spec
+          ).href,
+        }),
+    });
+    if (ribbon) {
+      this.ribbons.set(win, ribbon);
+      win.addEventListener("unload", () => this.ribbons.delete(win), { once: true });
+    }
+  }
+
+  watch(doc) {
+    const url = doc?.documentURI;
+    // Nowe okno główne też dostaje wstążkę.
+    if (url === "chrome://messenger/content/messenger.xhtml" && this.settings) {
+      const win = doc.defaultView;
+      if (doc.readyState === "complete") {
+        this.syncRibbon(win);
+      } else {
+        win.addEventListener("load", () => this.syncRibbon(win), { once: true });
+      }
+      return;
+    }
+    if (this.documents.has(doc) || (url !== "about:3pane" && url !== "about:message")) {
+      return;
+    }
+    if (doc.readyState !== "complete") {
+      doc.defaultView.addEventListener("load", () => this.watch(doc), { once: true });
+      return;
+    }
+    const win = doc.defaultView;
+    const is3pane = url === "about:3pane";
+    const root = doc.getElementById(is3pane ? "threadTree" : "messageHeader");
+    if (!root) {
+      return;
+    }
+
+    // Bez timera: obserwator działa przed narysowaniem ekranu, więc wiersz
+    // od razu pojawia się z avatarem. Kolejne wywołanie niczego już nie
+    // zmienia, więc nie ma pętli.
+    const schedule = () => this.refresh(doc);
+    const selectionChanged = () => this.ribbons.forEach(ribbon => ribbon.update());
+    const events = ["select", "folderURIChanged", "MsgLoaded"];
+    for (const name of events) {
+      win.addEventListener(name, selectionChanged, true);
+    }
+    // Wiersze listy są używane wielokrotnie, więc reagujemy na każdą zmianę
+    // treści. Własne atrybuty (data-om-*, style) nie są obserwowane.
+    const observer = new win.MutationObserver(schedule);
+    observer.observe(root, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+      attributes: true,
+      attributeFilter: ["data-properties", "hidden"],
+    });
+    // Pojedyncze kliknięcie zwiniętego wątku rozwija go. Nie przewijamy listy,
+    // żeby drugie kliknięcie (otwarcie maila) trafiło w tę samą wiadomość.
+    const expandThread = event => {
+      if (
+        !this.settings?.threadExpand || event.button !== 0 || event.detail !== 1 ||
+        event.ctrlKey || event.shiftKey || event.metaKey || event.target.closest("button")
+      ) {
+        return;
+      }
+      const row = event.target.closest('tr[is^="thread-"]');
+      if (
+        row && root.view?.isContainer(row.index) && !root.view.isContainerOpen(row.index) &&
+        !row.dataset.properties?.split(" ").includes("dummy")
+      ) {
+        root.expandRowAtIndex(row.index);
+      }
+    };
+    if (is3pane) {
+      root.addEventListener("click", expandThread);
+    }
+    const unload = () => {
+      observer.disconnect();
+      this.documents.delete(doc);
+    };
+    win.addEventListener("unload", unload, { once: true });
+    this.documents.set(doc, () => {
+      win.removeEventListener("unload", unload);
+      root.removeEventListener("click", expandThread);
+      for (const name of events) {
+        win.removeEventListener(name, selectionChanged, true);
+      }
+      observer.disconnect();
+      for (const el of doc.querySelectorAll("[data-om-initials]")) {
+        this.clearAvatar(el);
+      }
+      for (const el of doc.querySelectorAll("[data-om-preview]")) {
+        el.removeAttribute("data-om-preview");
+      }
+      if (is3pane) {
+        this.syncRowHeight(doc, null);
+        // Przywraca pełne napisy nadawców.
+        doc.getElementById("threadTree").reset?.();
+      }
+    });
+    schedule();
+  }
+
+  refresh(doc) {
+    try {
+      if (doc.documentURI === "about:3pane") {
+        this.decorateList(doc);
+      } else {
+        this.decorateHeader(doc);
+      }
+    } catch (e) {
+      console.error("ribbonbird:", e);
+    }
+  }
+
+  decorateList(doc) {
+    this.syncRowHeight(doc, this.settings);
+    const view = doc.defaultView.gDBView;
+    const rows = doc.querySelectorAll('#threadTree tr[is="thread-card"], #threadTree tr[is="thread-row"]');
+    for (const row of rows) {
+      const isCard = row.getAttribute("is") === "thread-card";
+      const target = isCard
+        ? row.querySelector(".card-container")
+        : row.querySelector(
+            ":is(.sendercol-column, .correspondentcol-column, .recipientcol-column):not([hidden])"
+          );
+      for (const old of row.querySelectorAll("[data-om-initials]")) {
+        if (old !== target) {
+          this.clearAvatar(old);
+        }
+      }
+      let hdr = null;
+      if (view && !row.dataset.properties?.split(" ").includes("dummy")) {
+        try {
+          hdr = view.getMsgHdrAt(row.index);
+        } catch (e) {
+          // Wiersz bez wiadomości (np. trwające ładowanie).
+        }
+      }
+      const people = hdr ? this.peopleFor(hdr) : [];
+      if (target) {
+        if (this.settings?.avatars && people.length) {
+          this.setAvatar(target, people[0]);
+        } else {
+          this.clearAvatar(target);
+        }
+      }
+      if (!isCard) {
+        continue;
+      }
+      // Na karcie sama nazwa, bez adresu w nawiasach.
+      const sender = row.querySelector(".sender");
+      const names = people.map(person => person.name).join(", ");
+      if (sender && names && sender.textContent !== names) {
+        sender.textContent = names;
+      }
+      const subject = row.querySelector(".thread-card-subject-container");
+      const preview = hdr && this.settings?.preview ? this.previewFor(doc, hdr) : "";
+      if (preview) {
+        subject?.setAttribute("data-om-preview", preview);
+      } else {
+        subject?.removeAttribute("data-om-preview");
+      }
+    }
+  }
+
+  // Nadawca, a w folderach wychodzących wszyscy odbiorcy.
+  peopleFor(hdr) {
+    const flags = Ci.nsMsgFolderFlags;
+    const outgoing = hdr.folder?.isSpecialFolder(
+      flags.SentMail | flags.Drafts | flags.Queue | flags.Templates,
+      true
+    );
+    const raw = outgoing ? hdr.recipients : hdr.author;
+    const list = this.MailServices.headerParser.parseEncodedHeader(raw || "");
+    return list.slice(0, outgoing ? 5 : 1).map(a => this.describe(a.name, a.email));
+  }
+
+  // ---- podgląd treści -------------------------------------------------------
+
+  previewFor(doc, hdr) {
+    const text = hdr.getStringProperty("preview");
+    if (text) {
+      return text.startsWith("-----BEGIN PGP")
+        ? ""
+        : text.replace(/\s+/g, " ").trim().slice(0, 200);
+    }
+    const folder = hdr.folder;
+    // Tylko wiadomości, które są już na dysku. Pobieranie początku treści
+    // z serwera IMAP blokowało połączenia i spowalniało cały program.
+    const onDisk =
+      folder?.server.type === "none" || hdr.flags & Ci.nsMsgMessageFlags.Offline;
+    if (!onDisk) {
+      return "";
+    }
+    const id = `${folder?.URI}#${hdr.messageKey}`;
+    if (folder && !this.previewTried.has(id)) {
+      if (this.previewTried.size > 5000) {
+        this.previewTried.clear();
+      }
+      this.previewTried.add(id);
+      if (!this.previewQueue.size) {
+        doc.defaultView.setTimeout(() => this.fetchPreviews(doc), 30);
+      }
+      if (!this.previewQueue.has(folder)) {
+        this.previewQueue.set(folder, []);
+      }
+      this.previewQueue.get(folder).push(hdr.messageKey);
+    }
+    return "";
+  }
+
+  // Ten sam mechanizm, którego Thunderbird używa w powiadomieniach o poczcie:
+  // nie oznacza wiadomości jako przeczytanej.
+  fetchPreviews(doc) {
+    const queue = [...this.previewQueue];
+    this.previewQueue.clear();
+    const done = () => {
+      if (this.documents.has(doc)) {
+        this.refresh(doc);
+      }
+    };
+    for (const [folder, keys] of queue) {
+      try {
+        const isAsync = folder.fetchMsgPreviewText(keys, {
+          OnStartRunningUrl() {},
+          OnStopRunningUrl: done,
+        });
+        if (!isAsync) {
+          done();
+        }
+      } catch (e) {
+        console.warn("ribbonbird: no preview for", folder.URI, e);
+      }
+    }
+  }
+
+  // Lista jest wirtualna i sama liczy wysokość karty, więc poprawiamy wynik
+  // o większą czcionkę i linię podglądu. settings === null przywraca oryginał.
+  syncRowHeight(doc, settings) {
+    const win = doc.defaultView;
+    const pane = win.threadPane;
+    const card = win.customElements.get("thread-card");
+    if (!pane?.densityChange || !card) {
+      return;
+    }
+    const scale = settings?.textScale || 1;
+    const preview = settings?.preview ? 1 : 0;
+    // Odstęp między kafelkami; w trybie kompaktowym mniejszy i z ciaśniejszymi
+    // marginesami wewnątrz karty.
+    const trim = settings?.compact ? 4 : 0;
+    const gap = settings?.rounded ? (trim ? 4 : 6) : 0;
+    const key = `${scale}|${preview}|${gap}|${trim}`;
+    const patch = this.rowPatches.get(doc);
+    if (key === (patch?.key ?? "1|0|0|0")) {
+      return;
+    }
+    patch?.restore();
+    this.rowPatches.delete(doc);
+    if (key !== "1|0|0|0") {
+      const original = pane.densityChange;
+      pane.densityChange = async function () {
+        await original.call(this);
+        const size = parseFloat(win.getComputedStyle(doc.documentElement).fontSize);
+        const rows = this.rowCount;
+        card.ROW_HEIGHT += gap - trim + Math.ceil(1.5 * size * ((rows + preview) * scale - rows));
+      };
+      this.rowPatches.set(doc, { key, restore: () => (pane.densityChange = original) });
+      win.addEventListener("unload", () => this.rowPatches.delete(doc), { once: true });
+    }
+    pane.updateThreadItemSize();
+  }
+
+  describe(name, email) {
+    const key = `${name}|${email}`;
+    let person = this.people.get(key);
+    if (!person) {
+      let card = null;
+      try {
+        card = email ? this.MailServices.ab.cardForEmailAddress(email) : null;
+      } catch (e) {
+        // Brak dostępu do książki adresowej nie może psuć listy.
+      }
+      const label = (card?.displayName || name || email || "").normalize();
+      // "Kowalski, Jan" -> "Jan Kowalski"
+      const ordered = label.replace(/^([^,@]+),\s*(.+)$/, "$2 $1");
+      const words = ordered
+        .split("@")[0]
+        .split(/[^\p{L}\p{N}]+/u)
+        .filter(Boolean);
+      const letters = words.length > 1 ? [words[0], words.at(-1)] : words.slice(0, 1);
+      const colors = [
+        "#c4314b", "#ca5010", "#986f0b", "#498205", "#038387", "#0078d4",
+        "#4f6bed", "#8764b8", "#c239b3", "#e3008c", "#00758f", "#7a7574",
+      ];
+      let hash = 0;
+      for (const ch of `${label}|${email}`.toLowerCase()) {
+        hash = (hash * 31 + ch.codePointAt(0)) >>> 0;
+      }
+      let photo = "";
+      try {
+        photo = card?.photoURL || "";
+      } catch (e) {}
+      person = {
+        name: label,
+        initials: letters.map(w => Array.from(w)[0]).join("").toUpperCase() || "?",
+        color: colors[hash % colors.length],
+        photo: photo.replace(/["\\\n]/g, encodeURIComponent),
+      };
+      if (this.people.size > 2000) {
+        this.people.clear();
+      }
+      this.people.set(key, person);
+    }
+    return person;
+  }
+
+  setAvatar(el, person) {
+    el.setAttribute("data-om-initials", person.photo ? "" : person.initials);
+    el.style.setProperty("--om-av-color", person.color);
+    el.style.setProperty("--om-av-photo", person.photo ? `url("${person.photo}")` : "none");
+  }
+
+  clearAvatar(el) {
+    el.removeAttribute("data-om-initials");
+    el.style.removeProperty("--om-av-color");
+    el.style.removeProperty("--om-av-photo");
+  }
+
+  decorateHeader(doc) {
+    // Nagłówek ma własny avatar Thunderbirda; dodajemy kolor i dwa inicjały.
+    const from = doc.querySelector('#messageHeader .header-recipient[data-header-name="from"]');
+    const avatar = from?.querySelector(".recipient-avatar");
+    if (!avatar) {
+      return;
+    }
+    const letter = avatar.querySelector("span");
+    if (!letter || !from.emailAddress) {
+      this.clearAvatar(avatar);
+      return;
+    }
+    const person = this.describe(from.displayName, from.emailAddress);
+    if (letter.textContent !== person.initials) {
+      letter.textContent = person.initials;
+    }
+    this.setAvatar(avatar, person);
+  }
+
+  // ---- wyłączanie -------------------------------------------------------------
+
+  onShutdown(isAppShutdown) {
+    if (isAppShutdown || !this.started) {
+      return;
+    }
+    Services.obs.removeObserver(this.observer, "chrome-document-loaded");
+    for (const cleanup of this.documents.values()) {
+      cleanup();
+    }
+    this.documents.clear();
+    for (const ribbon of this.ribbons.values()) {
+      ribbon.remove();
+    }
+    this.ribbons.clear();
+    this.unloadSheets();
+    this.managedPrefs(null);
+    this.resources.setSubstitution("ribbonbird", null);
+    this.started = false;
+    Services.obs.notifyObservers(null, "startupcache-invalidate");
+  }
+};

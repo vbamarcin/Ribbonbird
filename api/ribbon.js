@@ -1,0 +1,252 @@
+/* global Services */
+"use strict";
+
+// Wstążka jak w klasycznym Outlooku. Każdy przycisk wywołuje polecenie
+// Thunderbirda tą samą drogą co przyciski na jego pasku narzędzi.
+// Ładowany przez implementation.js do obiektu (loadSubScript).
+
+// Pozycja: [ikona, podpis, akcja, kolor]. Akcja: nazwa polecenia albo
+// { popup } / { click } / { options }. Przedrostek "~" = mały przycisk.
+const TABS = [
+  ["tabHome", [
+    ["grpNew", [
+      ["new-mail", "btnNewMessage", "cmd_newMessage", "green"],
+      ["new-event", "btnNewEvent", "calendar_new_event_command", "blue"],
+    ]],
+    ["lblDelete", [
+      ["delete", "lblDelete", "cmd_delete"],
+      ["archive", "btnArchive", "cmd_archive", "green"],
+      ["junk", "btnJunk", "cmd_markAsJunk", "orange"],
+    ]],
+    ["grpRespond", [
+      ["reply", "btnReply", "cmd_reply", "purple"],
+      ["reply-all", "btnReplyAll", "cmd_replyall", "purple"],
+      ["forward", "btnForward", "cmd_forward", "blue"],
+    ]],
+    ["grpMove", [
+      ["move", "btnMoveTo", { popup: "toolbarMoveToPopup", command: "cmd_moveMessage" }, "blue"],
+    ]],
+    ["grpTags", [
+      ["read", "btnMarkRead", "cmd_markAsRead"],
+      ["read-all", "btnMarkAllRead", "cmd_markAllRead"],
+      ["tag", "btnTag", { popup: "toolbarTagPopup", command: "cmd_tag" }, "orange"],
+      ["flag", "btnStar", "cmd_markAsFlagged", "red"],
+    ]],
+    ["grpFind", [
+      ["book", "btnAddressBook", { click: "addressBookButton" }],
+    ]],
+    ["lblPrint", [["print", "lblPrint", "cmd_print"]]],
+    ["lblUndo", [["undo", "lblUndo", "cmd_undo"]]],
+  ]],
+  ["tabSendReceive", [
+    ["grpSendReceive", [
+      ["sync", "btnAllAccounts", "cmd_getMsgsForAuthAccounts", "blue"],
+      ["download", "btnThisAccount", "cmd_getNewMessages", "blue"],
+      ["send", "btnSendUnsent", "cmd_sendUnsentMsgs", "green"],
+      ["stop", "btnStop", "cmd_stop", "red"],
+    ]],
+  ]],
+  ["tabFolder", [
+    ["grpNewFolder", [["folder-new", "btnNewFolder", "cmd_newFolder", "green"]]],
+    ["grpCleanUp", [
+      ["read-all", "btnMarkAllRead", "cmd_markAllRead"],
+      ["compact", "btnCompact", "cmd_compactFolder"],
+      ["trash-empty", "btnEmptyTrash", "cmd_emptyTrash", "red"],
+    ]],
+    ["grpFind", [["search", "btnSearch", { call: "searchAllMessages" }, "blue"]]],
+  ]],
+  ["tabView", [
+    ["grpLayout", [
+      ["columns", "btnColumns", "cmd_viewVerticalMailLayout"],
+      ["rows", "btnClassic", "cmd_viewClassicMailLayout"],
+    ]],
+    ["grpList", [
+      ["cards", "btnCards", "cmd_threadPaneViewCards"],
+      ["table", "btnTable", "cmd_threadPaneViewTable"],
+    ]],
+    ["grpThreads", [
+      ["threads", "btnThreaded", { command: "cmd_sort", value: "threaded" }, "blue"],
+      ["expand", "btnExpandAll", "cmd_expandAllThreads"],
+      ["collapse", "btnCollapseAll", "cmd_collapseAllThreads"],
+    ]],
+    ["grpFilter", [["filter", "btnQuickFilter", "cmd_toggleQuickFilterBar"]]],
+    ["grpLook", [["theme", "btnSettings", { options: true }, "purple"]]],
+  ]],
+];
+
+this.createRibbon = function (win, { openOptions, t }) {
+  const doc = win.document;
+  const body = doc.getElementById("tabmail-container");
+  const tabmail = doc.getElementById("tabmail");
+  if (!body || !tabmail) {
+    return null;
+  }
+  const html = (tag, className, text) => {
+    const el = doc.createElementNS("http://www.w3.org/1999/xhtml", tag);
+    el.className = className || "";
+    if (text) {
+      el.textContent = text;
+    }
+    return el;
+  };
+  const button = (className, label) => {
+    const el = html("button", className, label);
+    el.type = "button";
+    // Fokus zostaje w liście lub treści, inaczej polecenia nie mają celu.
+    el.addEventListener("mousedown", event => event.preventDefault());
+    return el;
+  };
+
+  const ribbon = html("div", "om-ribbon");
+  ribbon.id = "om-ribbon";
+  const tabs = html("div", "om-tabs");
+  const panels = html("div", "om-panels");
+  ribbon.append(tabs, panels);
+  const items = []; // [przycisk, akcja]
+
+  const controllerFor = command => {
+    try {
+      return win.getEnabledControllerForCommand(command);
+    } catch {
+      return null;
+    }
+  };
+  const isEnabled = action => {
+    if (typeof action === "string") {
+      if (controllerFor(action)) {
+        return true;
+      }
+      const element = doc.getElementById(action);
+      return !!element?.hasAttribute("oncommand") && !element.hasAttribute("disabled");
+    }
+    return action.command ? !!controllerFor(action.command) : true;
+  };
+  const run = (action, anchor, event) => {
+    if (typeof action === "string") {
+      const controller = controllerFor(action);
+      if (controller) {
+        (controller.wrappedJSObject ?? controller).doCommand(action, event);
+      } else {
+        doc.getElementById(action)?.doCommand();
+      }
+    } else if (action.value) {
+      const controller = controllerFor(action.command);
+      (controller?.wrappedJSObject ?? controller)?.doCommand(action.command, {
+        target: { value: action.value },
+      });
+    } else if (action.call) {
+      win[action.call]();
+    } else if (action.popup) {
+      doc.getElementById(action.popup)?.openPopup(anchor, {
+        position: "after_start",
+        triggerEvent: event,
+      });
+    } else if (action.click) {
+      doc.getElementById(action.click)?.click();
+    } else if (action.options) {
+      openOptions(win);
+    }
+    schedule();
+  };
+
+  let pending = 0;
+  const update = () => {
+    pending = 0;
+    const mode = tabmail.currentTabInfo?.mode.name;
+    ribbon.hidden = mode !== "mail3PaneTab" && mode !== "mailMessageTab";
+    if (ribbon.hidden || ribbon.classList.contains("collapsed")) {
+      return;
+    }
+    for (const [el, action] of items) {
+      if (el.offsetParent) {
+        el.disabled = !isEnabled(action);
+      }
+    }
+  };
+  // Zmiany zaznaczenia przychodzą seriami, więc łączymy je w jedno odświeżenie.
+  function schedule() {
+    win.clearTimeout(pending);
+    pending = win.setTimeout(update, 120);
+  }
+
+  const COLLAPSED = "extensions.ribbonbird.ribbonCollapsed";
+  const select = index => {
+    [...tabs.querySelectorAll(".om-tab")].forEach((t, i) =>
+      t.setAttribute("aria-selected", i === index)
+    );
+    [...panels.children].forEach((p, i) => (p.hidden = i !== index));
+    update();
+  };
+  const setCollapsed = collapsed => {
+    ribbon.classList.toggle("collapsed", collapsed);
+    Services.prefs.setBoolPref(COLLAPSED, collapsed);
+    update();
+  };
+
+  const file = button("om-file", t("tabFile"));
+  file.addEventListener("click", () => doc.getElementById("button-appmenu")?.click());
+  tabs.append(file);
+
+  TABS.forEach(([title, groups], index) => {
+    const tab = button("om-tab", t(title));
+    tab.addEventListener("click", () => {
+      setCollapsed(false);
+      select(index);
+    });
+    // Jak w Outlooku: dwuklik w zakładkę zwija wstążkę.
+    tab.addEventListener("dblclick", () => setCollapsed(true));
+    tabs.append(tab);
+
+    const panel = html("div", "om-panel");
+    for (const [groupName, buttons] of groups) {
+      const group = html("div", "om-group");
+      const row = html("div", "om-buttons");
+      for (const [icon, label, action, color] of buttons) {
+        const el = button("om-button");
+        el.title = t(label);
+        el.dataset.action =
+          typeof action === "string"
+            ? action
+            : action.popup || action.click || action.call || action.value || "options";
+        if (color) {
+          el.dataset.color = color;
+        }
+        const img = html("img", "om-icon");
+        img.src = `resource://ribbonbird/icons/r-${icon}.svg`;
+        img.alt = "";
+        el.append(img, html("span", "om-label", t(label)));
+        el.addEventListener("click", event => run(action, el, event));
+        items.push([el, action]);
+        row.append(el);
+      }
+      group.append(row, html("div", "om-group-name", t(groupName)));
+      panel.append(group);
+    }
+    panels.append(panel);
+  });
+
+  body.parentNode.insertBefore(ribbon, body);
+  ribbon.classList.toggle("collapsed", Services.prefs.getBoolPref(COLLAPSED, false));
+  select(0);
+
+  const container = tabmail.tabContainer;
+  container.addEventListener("select", schedule);
+  win.addEventListener("commandstate", schedule);
+  win.addEventListener("focus", schedule, true);
+  win.addEventListener("click", schedule);
+  win.addEventListener("keyup", schedule);
+  schedule();
+
+  return {
+    update: schedule,
+    remove() {
+      win.clearTimeout(pending);
+      container.removeEventListener("select", schedule);
+      win.removeEventListener("commandstate", schedule);
+      win.removeEventListener("focus", schedule, true);
+      win.removeEventListener("click", schedule);
+      win.removeEventListener("keyup", schedule);
+      ribbon.remove();
+    },
+  };
+};

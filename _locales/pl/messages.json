@@ -1,0 +1,326 @@
+{
+  "extDescription": {
+    "message": "Ciemny motyw z klasyczną wstążką, kolorem przewodnim, avatarami i ikonami Fluent."
+  },
+  "optTitle": {
+    "message": "Ribbonbird: wygląd"
+  },
+  "optHeading": {
+    "message": "Wygląd"
+  },
+  "optSaved": {
+    "message": "Zmiany zapisują się i działają od razu."
+  },
+  "pvNew": {
+    "message": "Nowa wiadomość"
+  },
+  "pvInbox": {
+    "message": "Odebrane"
+  },
+  "pvDrafts": {
+    "message": "Wersje robocze"
+  },
+  "pvSent": {
+    "message": "Wysłane"
+  },
+  "pvSubject1": {
+    "message": "Plan na przyszły tydzień"
+  },
+  "pvSubject2": {
+    "message": "Faktura za grudzień"
+  },
+  "pvSubject3": {
+    "message": "Zdjęcia ze spotkania"
+  },
+  "pvYesterday": {
+    "message": "wczoraj"
+  },
+  "secAccent": {
+    "message": "Kolor przewodni"
+  },
+  "customColor": {
+    "message": "Własny kolor"
+  },
+  "secTone": {
+    "message": "Tło"
+  },
+  "secSize": {
+    "message": "Rozmiar tekstu"
+  },
+  "secList": {
+    "message": "Lista wiadomości"
+  },
+  "secLayout": {
+    "message": "Układ"
+  },
+  "compact": {
+    "message": "Kompaktowa lista"
+  },
+  "compactHint": {
+    "message": "Niższe karty, więcej wiadomości na ekranie."
+  },
+  "threadExpand": {
+    "message": "Wątek: kliknięcie rozwija"
+  },
+  "threadExpandHint": {
+    "message": "Jedno kliknięcie pokazuje odpowiedzi, dwa otwierają wiadomość."
+  },
+  "threadSingle": {
+    "message": "Wątek: zaznaczaj jedną wiadomość"
+  },
+  "threadSingleHint": {
+    "message": "Na zwiniętym wątku usuwanie dotyczy tylko jej."
+  },
+  "preview": {
+    "message": "Podgląd treści"
+  },
+  "previewHint": {
+    "message": "Początek wiadomości pod tematem. Tylko dla pobranych na dysk."
+  },
+  "avatars": {
+    "message": "Avatary"
+  },
+  "avatarsHint": {
+    "message": "Zdjęcie z książki adresowej, a bez niego inicjały."
+  },
+  "round": {
+    "message": "Okrągłe avatary"
+  },
+  "roundHint": {
+    "message": "Po wyłączeniu: zaokrąglone kwadraty."
+  },
+  "rounded": {
+    "message": "Zaokrąglone panele"
+  },
+  "roundedHint": {
+    "message": "Osobne płaszczyzny, kafelki i pigułki."
+  },
+  "ribbon": {
+    "message": "Klasyczna wstążka"
+  },
+  "ribbonHint": {
+    "message": "Zakładki i grupy dużych przycisków. Dwuklik w zakładkę ją zwija."
+  },
+  "commandBar": {
+    "message": "Pasek poleceń"
+  },
+  "commandBarHint": {
+    "message": "Gdy wstążka jest wyłączona: przyciski na górnym pasku."
+  },
+  "threePane": {
+    "message": "Trzy kolumny i karty"
+  },
+  "threePaneHint": {
+    "message": "Foldery, lista, treść. Po wyłączeniu wraca poprzedni układ."
+  },
+  "fluentIcons": {
+    "message": "Ikony Fluent"
+  },
+  "fluentIconsHint": {
+    "message": "Otwarty zestaw ikon Microsoftu."
+  },
+  "reset": {
+    "message": "Przywróć domyślne"
+  },
+  "color_blue": {
+    "message": "Niebieski"
+  },
+  "color_teal": {
+    "message": "Turkus"
+  },
+  "color_green": {
+    "message": "Zieleń"
+  },
+  "color_lime": {
+    "message": "Limonka"
+  },
+  "color_amber": {
+    "message": "Bursztyn"
+  },
+  "color_orange": {
+    "message": "Pomarańcz"
+  },
+  "color_red": {
+    "message": "Czerwień"
+  },
+  "color_pink": {
+    "message": "Róż"
+  },
+  "color_violet": {
+    "message": "Fiolet"
+  },
+  "color_indigo": {
+    "message": "Indygo"
+  },
+  "tone_graphite": {
+    "message": "Grafit"
+  },
+  "tone_midnight": {
+    "message": "Północ"
+  },
+  "tone_black": {
+    "message": "Czerń OLED"
+  },
+  "size_small": {
+    "message": "Mała"
+  },
+  "size_medium": {
+    "message": "Średnia"
+  },
+  "size_large": {
+    "message": "Duża"
+  },
+  "tabHome": {
+    "message": "Strona główna"
+  },
+  "tabSendReceive": {
+    "message": "Wyślij/odbierz"
+  },
+  "tabFolder": {
+    "message": "Folder"
+  },
+  "tabView": {
+    "message": "Widok"
+  },
+  "tabFile": {
+    "message": "Plik"
+  },
+  "grpNew": {
+    "message": "Nowe"
+  },
+  "lblDelete": {
+    "message": "Usuń"
+  },
+  "grpRespond": {
+    "message": "Odpowiadanie"
+  },
+  "grpMove": {
+    "message": "Przenieś"
+  },
+  "grpTags": {
+    "message": "Tagi"
+  },
+  "grpFind": {
+    "message": "Znajdź"
+  },
+  "lblPrint": {
+    "message": "Drukuj"
+  },
+  "lblUndo": {
+    "message": "Cofnij"
+  },
+  "grpSendReceive": {
+    "message": "Wyślij i odbierz"
+  },
+  "grpNewFolder": {
+    "message": "Nowy"
+  },
+  "grpCleanUp": {
+    "message": "Porządki"
+  },
+  "grpLayout": {
+    "message": "Układ"
+  },
+  "grpList": {
+    "message": "Lista"
+  },
+  "grpThreads": {
+    "message": "Wątki"
+  },
+  "grpFilter": {
+    "message": "Filtr"
+  },
+  "grpLook": {
+    "message": "Wygląd"
+  },
+  "btnNewMessage": {
+    "message": "Nowa wiadomość"
+  },
+  "btnNewEvent": {
+    "message": "Nowe wydarzenie"
+  },
+  "btnArchive": {
+    "message": "Archiwizuj"
+  },
+  "btnJunk": {
+    "message": "Niechciana"
+  },
+  "btnReply": {
+    "message": "Odpowiedz"
+  },
+  "btnReplyAll": {
+    "message": "Odpowiedz wszystkim"
+  },
+  "btnForward": {
+    "message": "Przekaż"
+  },
+  "btnMoveTo": {
+    "message": "Przenieś do"
+  },
+  "btnMarkRead": {
+    "message": "Oznacz jako przeczytane"
+  },
+  "btnMarkAllRead": {
+    "message": "Wszystkie przeczytane"
+  },
+  "btnTag": {
+    "message": "Etykieta"
+  },
+  "btnStar": {
+    "message": "Gwiazdka"
+  },
+  "btnAddressBook": {
+    "message": "Książka adresowa"
+  },
+  "btnAllAccounts": {
+    "message": "Wszystkie konta"
+  },
+  "btnThisAccount": {
+    "message": "Bieżące konto"
+  },
+  "btnSendUnsent": {
+    "message": "Wyślij niewysłane"
+  },
+  "btnStop": {
+    "message": "Zatrzymaj"
+  },
+  "btnNewFolder": {
+    "message": "Nowy folder"
+  },
+  "btnCompact": {
+    "message": "Kompaktuj folder"
+  },
+  "btnEmptyTrash": {
+    "message": "Opróżnij kosz"
+  },
+  "btnSearch": {
+    "message": "Szukaj w wiadomościach"
+  },
+  "btnColumns": {
+    "message": "Trzy kolumny"
+  },
+  "btnClassic": {
+    "message": "Klasyczny"
+  },
+  "btnCards": {
+    "message": "Karty"
+  },
+  "btnTable": {
+    "message": "Tabela"
+  },
+  "btnThreaded": {
+    "message": "Grupuj w wątki"
+  },
+  "btnExpandAll": {
+    "message": "Rozwiń wszystkie"
+  },
+  "btnCollapseAll": {
+    "message": "Zwiń wszystkie"
+  },
+  "btnQuickFilter": {
+    "message": "Szybkie filtrowanie"
+  },
+  "btnSettings": {
+    "message": "Ustawienia wyglądu"
+  }
+}

@@ -1,0 +1,275 @@
+/* Nowoczesny układ: osobne zaokrąglone panele, kafelki i pigułki.
+   Ładowany po outlook.css, gdy włączone są "Zaokrąglone panele". */
+
+@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+  .spaces-toolbar-button {
+    border-radius: 12px !important;
+  }
+
+  .spaces-toolbar-button.current {
+    box-shadow: none !important;
+  }
+
+  unified-toolbar,
+  #spacesToolbar {
+    border: none !important;
+  }
+
+  global-search-bar {
+    --search-bar-border-radius: 999px !important;
+  }
+
+  .unified-toolbar [item-id="write-message"] .unified-toolbar-button,
+  .unified-toolbar .unified-toolbar-button {
+    border-radius: 999px !important;
+  }
+
+  /* Karty jako pigułki */
+  .tabmail-tab .tab-background {
+    border-radius: 10px !important;
+    margin-block: 4px !important;
+    margin-inline: 2px !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .tabmail-tab .tab-line {
+    display: none !important;
+  }
+
+  .tabmail-tab[selected] .tab-background {
+    background-color: var(--om-raised) !important;
+  }
+
+  .tabmail-tab:not([selected]):hover .tab-background {
+    background-color: var(--om-base) !important;
+  }
+
+  #status-bar {
+    background-color: var(--om-deep) !important;
+    border: none !important;
+  }
+
+  /* Panel "Wydarzenia" */
+  #today-pane-panel {
+    margin: 6px 6px 6px 2px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: none !important;
+    background-color: var(--om-base) !important;
+  }
+
+  #today-pane-splitter {
+    opacity: 0 !important; /* nadal można go przeciągać */
+    appearance: none !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .agenda-date-header {
+    border: none !important;
+    background: transparent !important;
+    color: var(--om-accent) !important;
+    font-weight: 700 !important;
+    padding-block: 8px 2px !important;
+  }
+
+  .agenda-listitem {
+    border: none !important;
+  }
+
+  .agenda-listitem-details {
+    margin: 2px 8px !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+  }
+
+  #new-event-button,
+  #todaypane-new-event-button,
+  #calendar-add-event-button {
+    border-radius: 999px !important;
+  }
+
+  /* Kalendarz */
+  calendar-event-box,
+  calendar-month-day-box-item,
+  calendar-editable-item,
+  .calendar-color-box,
+  .calendar-item-container {
+    border-radius: 8px !important;
+  }
+}
+
+@-moz-document url("about:3pane") {
+  body {
+    background-color: var(--om-deep) !important;
+  }
+
+  #folderPane,
+  #threadPane,
+  #messagePane {
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: none !important;
+    margin-block: 6px !important;
+    background-color: var(--om-base) !important;
+  }
+
+  #folderPane {
+    margin-inline: 6px 2px !important;
+  }
+
+  #threadPane {
+    margin-inline: 2px !important;
+  }
+
+  #messagePane {
+    margin-inline: 2px 6px !important;
+  }
+
+  #folderTree,
+  #folderPaneHeaderBar {
+    background-color: var(--om-base) !important;
+  }
+
+  #folderPaneSplitter,
+  #messagePaneSplitter {
+    border: none !important;
+    background: transparent !important;
+  }
+
+  #threadPaneHeaderBar,
+  #quickFilterBarContainer,
+  #quick-filter-bar {
+    border: none !important;
+  }
+
+  /* Pigułki: filtry, wyszukiwanie, przyciski */
+  #quick-filter-bar .button,
+  #threadPaneQuickFilterButton {
+    --button-pressed-indicator-padding: 0px !important;
+    border-radius: 999px !important;
+    border-color: transparent !important;
+    background-color: var(--om-raised) !important;
+  }
+
+  #quick-filter-bar .check-button::before,
+  #threadPaneQuickFilterButton::before {
+    display: none !important;
+  }
+
+  #quick-filter-bar .button[aria-pressed="true"],
+  #threadPaneQuickFilterButton[aria-pressed="true"] {
+    background-color: color-mix(in srgb, var(--om-accent) 38%, var(--om-raised)) !important;
+    color: #fff !important;
+  }
+
+  #quick-filter-bar .button-group {
+    gap: 4px !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  #qfb-qs-textbox {
+    --search-bar-border-radius: 999px !important;
+    --search-bar-background: var(--om-raised) !important;
+    --search-bar-border: 1px solid transparent !important;
+    border-radius: 999px !important;
+  }
+
+  #threadPaneHeaderBar .button,
+  #folderPaneHeaderBar .button,
+  #folderPaneWriteMessage {
+    border-radius: 999px !important;
+  }
+
+  /* Foldery */
+  #folderTree li > .container {
+    border-radius: 10px !important;
+    margin-inline: 6px !important;
+  }
+
+  #folderTree li.selected > .container {
+    box-shadow: none !important;
+    background-color: color-mix(in srgb, var(--om-accent) 26%, transparent) !important;
+  }
+
+  #folderTree li ul::before {
+    opacity: 0.45;
+  }
+
+  /* Wiadomości jako kafelki. Pionowe 3 px są doliczane do wysokości wiersza
+     w api/implementation.js. */
+  #threadTree tr[is="thread-card"] > td {
+    padding: 3px 8px !important;
+  }
+
+  #threadTree tr[is="thread-card"] > td > .card-container {
+    border: none !important;
+    border-radius: 12px !important;
+    background-color: color-mix(in srgb, var(--om-raised) 55%, var(--om-base)) !important;
+    background-repeat: no-repeat !important;
+    background-position: 0 50% !important;
+    padding-inline-start: 7px !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+  }
+
+  #threadTree tr[is="thread-card"]:hover > td > .card-container {
+    background-color: var(--om-hover) !important;
+  }
+
+  #threadTree tr[is="thread-card"].selected > td > .card-container {
+    background-color: color-mix(in srgb, var(--om-accent) 20%, var(--om-raised)) !important;
+    box-shadow: inset 0 0 0 1.5px var(--om-accent) !important;
+  }
+
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) > td > .card-container {
+    background-color: color-mix(in srgb, var(--om-accent) 24%, var(--om-base)) !important;
+    /* krótki pasek przy lewej krawędzi */
+    background-image: linear-gradient(var(--om-accent), var(--om-accent)) !important;
+    background-size: 5px calc(100% - 22px) !important;
+    box-shadow: none !important;
+  }
+
+  #threadTree tr[is="thread-card"].selected:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) > td > .card-container {
+    background-color: color-mix(in srgb, var(--om-accent) 36%, var(--om-base)) !important;
+    box-shadow: inset 0 0 0 1.5px var(--om-accent) !important;
+  }
+
+  #threadTree.cards-row-compact tr[is="thread-card"] > td {
+    padding-block: 2px !important;
+  }
+
+  #threadTree.cards-row-compact tr[is="thread-card"] > td > .card-container {
+    border-radius: 9px !important;
+  }
+
+  /* Tabela */
+  #threadTree thead,
+  #threadTree th,
+  #threadTree th button {
+    background-color: var(--om-base) !important;
+    border-color: transparent !important;
+  }
+}
+
+@-moz-document url("about:message") {
+  body,
+  #messageHeader {
+    background-color: var(--om-base) !important;
+  }
+
+  #messageHeader {
+    background-color: var(--om-raised) !important;
+    border: none !important;
+    border-radius: 14px !important;
+  }
+
+  .message-header-view-button,
+  #messageHeader .toolbarbutton-1,
+  #messageHeader button {
+    border-radius: 999px !important;
+    border-color: transparent !important;
+  }
+}

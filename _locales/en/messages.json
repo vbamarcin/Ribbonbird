@@ -1,0 +1,326 @@
+{
+  "extDescription": {
+    "message": "Dark theme with a classic ribbon, accent colors, avatars and Fluent icons."
+  },
+  "optTitle": {
+    "message": "Ribbonbird: appearance"
+  },
+  "optHeading": {
+    "message": "Appearance"
+  },
+  "optSaved": {
+    "message": "Changes are saved and applied immediately."
+  },
+  "pvNew": {
+    "message": "New message"
+  },
+  "pvInbox": {
+    "message": "Inbox"
+  },
+  "pvDrafts": {
+    "message": "Drafts"
+  },
+  "pvSent": {
+    "message": "Sent"
+  },
+  "pvSubject1": {
+    "message": "Plan for next week"
+  },
+  "pvSubject2": {
+    "message": "December invoice"
+  },
+  "pvSubject3": {
+    "message": "Photos from the meetup"
+  },
+  "pvYesterday": {
+    "message": "yesterday"
+  },
+  "secAccent": {
+    "message": "Accent color"
+  },
+  "customColor": {
+    "message": "Custom color"
+  },
+  "secTone": {
+    "message": "Background"
+  },
+  "secSize": {
+    "message": "Text size"
+  },
+  "secList": {
+    "message": "Message list"
+  },
+  "secLayout": {
+    "message": "Layout"
+  },
+  "compact": {
+    "message": "Compact list"
+  },
+  "compactHint": {
+    "message": "Shorter cards, more messages on screen."
+  },
+  "threadExpand": {
+    "message": "Thread: click expands"
+  },
+  "threadExpandHint": {
+    "message": "One click shows the replies, a double click opens the message."
+  },
+  "threadSingle": {
+    "message": "Thread: select one message"
+  },
+  "threadSingleHint": {
+    "message": "On a collapsed thread, Delete affects only that message."
+  },
+  "preview": {
+    "message": "Message preview"
+  },
+  "previewHint": {
+    "message": "First line under the subject. Downloaded messages only."
+  },
+  "avatars": {
+    "message": "Avatars"
+  },
+  "avatarsHint": {
+    "message": "Address book photo, otherwise initials."
+  },
+  "round": {
+    "message": "Round avatars"
+  },
+  "roundHint": {
+    "message": "Off: rounded squares."
+  },
+  "rounded": {
+    "message": "Rounded panels"
+  },
+  "roundedHint": {
+    "message": "Separate panes, message tiles and pill buttons."
+  },
+  "ribbon": {
+    "message": "Classic ribbon"
+  },
+  "ribbonHint": {
+    "message": "Tabs with groups of large buttons. Double-click a tab to collapse."
+  },
+  "commandBar": {
+    "message": "Command bar"
+  },
+  "commandBarHint": {
+    "message": "Without the ribbon: buttons on the top toolbar."
+  },
+  "threePane": {
+    "message": "Three columns and cards"
+  },
+  "threePaneHint": {
+    "message": "Folders, list, message. Your previous layout returns when off."
+  },
+  "fluentIcons": {
+    "message": "Fluent icons"
+  },
+  "fluentIconsHint": {
+    "message": "Microsoft's open-source icon set."
+  },
+  "reset": {
+    "message": "Restore defaults"
+  },
+  "color_blue": {
+    "message": "Blue"
+  },
+  "color_teal": {
+    "message": "Teal"
+  },
+  "color_green": {
+    "message": "Green"
+  },
+  "color_lime": {
+    "message": "Lime"
+  },
+  "color_amber": {
+    "message": "Amber"
+  },
+  "color_orange": {
+    "message": "Orange"
+  },
+  "color_red": {
+    "message": "Red"
+  },
+  "color_pink": {
+    "message": "Pink"
+  },
+  "color_violet": {
+    "message": "Violet"
+  },
+  "color_indigo": {
+    "message": "Indigo"
+  },
+  "tone_graphite": {
+    "message": "Graphite"
+  },
+  "tone_midnight": {
+    "message": "Midnight"
+  },
+  "tone_black": {
+    "message": "OLED black"
+  },
+  "size_small": {
+    "message": "Small"
+  },
+  "size_medium": {
+    "message": "Medium"
+  },
+  "size_large": {
+    "message": "Large"
+  },
+  "tabHome": {
+    "message": "Home"
+  },
+  "tabSendReceive": {
+    "message": "Send / Receive"
+  },
+  "tabFolder": {
+    "message": "Folder"
+  },
+  "tabView": {
+    "message": "View"
+  },
+  "tabFile": {
+    "message": "File"
+  },
+  "grpNew": {
+    "message": "New"
+  },
+  "lblDelete": {
+    "message": "Delete"
+  },
+  "grpRespond": {
+    "message": "Respond"
+  },
+  "grpMove": {
+    "message": "Move"
+  },
+  "grpTags": {
+    "message": "Tags"
+  },
+  "grpFind": {
+    "message": "Find"
+  },
+  "lblPrint": {
+    "message": "Print"
+  },
+  "lblUndo": {
+    "message": "Undo"
+  },
+  "grpSendReceive": {
+    "message": "Send and receive"
+  },
+  "grpNewFolder": {
+    "message": "New"
+  },
+  "grpCleanUp": {
+    "message": "Clean up"
+  },
+  "grpLayout": {
+    "message": "Layout"
+  },
+  "grpList": {
+    "message": "List"
+  },
+  "grpThreads": {
+    "message": "Threads"
+  },
+  "grpFilter": {
+    "message": "Filter"
+  },
+  "grpLook": {
+    "message": "Appearance"
+  },
+  "btnNewMessage": {
+    "message": "New message"
+  },
+  "btnNewEvent": {
+    "message": "New event"
+  },
+  "btnArchive": {
+    "message": "Archive"
+  },
+  "btnJunk": {
+    "message": "Junk"
+  },
+  "btnReply": {
+    "message": "Reply"
+  },
+  "btnReplyAll": {
+    "message": "Reply all"
+  },
+  "btnForward": {
+    "message": "Forward"
+  },
+  "btnMoveTo": {
+    "message": "Move to"
+  },
+  "btnMarkRead": {
+    "message": "Mark as read"
+  },
+  "btnMarkAllRead": {
+    "message": "Mark all read"
+  },
+  "btnTag": {
+    "message": "Tag"
+  },
+  "btnStar": {
+    "message": "Star"
+  },
+  "btnAddressBook": {
+    "message": "Address book"
+  },
+  "btnAllAccounts": {
+    "message": "All accounts"
+  },
+  "btnThisAccount": {
+    "message": "This account"
+  },
+  "btnSendUnsent": {
+    "message": "Send unsent"
+  },
+  "btnStop": {
+    "message": "Stop"
+  },
+  "btnNewFolder": {
+    "message": "New folder"
+  },
+  "btnCompact": {
+    "message": "Compact folder"
+  },
+  "btnEmptyTrash": {
+    "message": "Empty trash"
+  },
+  "btnSearch": {
+    "message": "Search messages"
+  },
+  "btnColumns": {
+    "message": "Three columns"
+  },
+  "btnClassic": {
+    "message": "Classic"
+  },
+  "btnCards": {
+    "message": "Cards"
+  },
+  "btnTable": {
+    "message": "Table"
+  },
+  "btnThreaded": {
+    "message": "Threaded"
+  },
+  "btnExpandAll": {
+    "message": "Expand all"
+  },
+  "btnCollapseAll": {
+    "message": "Collapse all"
+  },
+  "btnQuickFilter": {
+    "message": "Quick filter"
+  },
+  "btnSettings": {
+    "message": "Settings"
+  }
+}

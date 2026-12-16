@@ -1,0 +1,75 @@
+# Ribbonbird
+
+**A dark theme with a classic ribbon for Thunderbird.**
+
+Ribbonbird gives Thunderbird a modern dark look and the ribbon layout many people miss when they move away from Outlook: tabs, groups of large buttons, avatars, message cards and your own accent color.
+
+![Ribbonbird with the classic ribbon](screenshots/ribbon.png)
+
+*All names, addresses and messages in the screenshots are made up.*
+
+## Features
+
+- **Classic ribbon** with File, Home, Send / Receive, Folder and View tabs. Buttons run Thunderbird's own commands. Double-click a tab to collapse it.
+- **Dark theme** with three backgrounds (Graphite, Midnight, OLED black), ten accent colors and a custom color picker.
+- **Avatars** in the message list and header: address book photo, otherwise colored initials.
+- **Message cards** with sender, subject and a one-line preview, in a compact or a roomier size.
+- **Unread mail that stands out**, including collapsed threads with unread replies.
+- **Tag colors** kept readable on dark backgrounds, even dark navy ones.
+- **Threads:** one click expands, double click opens.
+- **Fluent icons**, rounded panels and a folder tree with indent guides.
+- Every part can be switched off separately. English and Polish.
+
+| Midnight with a violet accent | Without the ribbon: command bar |
+| --- | --- |
+| ![Midnight theme](screenshots/midnight-violet.png) | ![Command bar](screenshots/command-bar.png) |
+
+![Settings](screenshots/settings.png)
+
+## Install
+
+1. Download [`dist/ribbonbird-1.0.0.xpi`](dist/ribbonbird-1.0.0.xpi) (use the **Download raw file** button).
+2. In Thunderbird open **Add-ons and Themes**.
+3. Click the gear icon, choose **Install Add-on From File…** and pick the `.xpi`.
+4. Restart Thunderbird.
+
+Settings are in **Add-ons and Themes → Ribbonbird → Options**, or **View → Settings** on the ribbon.
+
+## Compatibility
+
+Developed and tested on **Thunderbird 162 on Windows 11**. The manifest allows 140 and newer, but older versions, Linux and macOS have **not been tested**. Reports are welcome.
+
+## Read before installing
+
+- **Full access.** Thunderbird's standard extension API cannot restyle the main window, so Ribbonbird uses an [Experiment API](https://developer.thunderbird.net/add-ons/mailextensions/experiments). This gives it the same access as Thunderbird itself. The source is all here, so you can check it.
+- **Thunderbird updates** can break parts of the look. Thunderbird also has a setting that can block experiment add-ons (`extensions.experiments.suppressed`).
+- **It changes some preferences** (pane layout, card view, thread selection, top toolbar). The previous values are saved and restored when you turn an option off or disable the add-on.
+- **With the default "select one message" setting**, Delete on a collapsed thread removes only that message.
+
+## Privacy
+
+Ribbonbird sends nothing anywhere: no analytics, no external services, no downloaded avatars. Message previews are read only from mail already stored on your computer.
+
+## Build
+
+```sh
+python build.py        # creates dist/ribbonbird-<version>.xpi
+```
+
+The icons are generated from the npm package `@fluentui/svg-icons` with [`tools/gen_icons.py`](tools/gen_icons.py).
+
+| Path | What is inside |
+| --- | --- |
+| `api/implementation.js` | styling, avatars, previews, preferences |
+| `api/ribbon.js` | the ribbon |
+| `styles/` | the CSS, one file per optional part |
+| `options/` | settings page |
+| `_locales/` | translations |
+
+Some code comments are still in Polish. Pull requests with translations (of comments or the interface) are welcome.
+
+## License
+
+[MIT](LICENSE). The icons come from [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons), © Microsoft, [MIT](LICENSE-fluent.txt).
+
+Ribbonbird is an independent project. It is not affiliated with or endorsed by Microsoft, Mozilla or MZLA. Outlook is a trademark of Microsoft; Thunderbird is a trademark of the Mozilla Foundation.

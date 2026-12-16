@@ -1,0 +1,13 @@
+[
+  {
+    "namespace": "ribbonbird",
+    "functions": [
+      {
+        "name": "apply",
+        "type": "function",
+        "async": true,
+        "parameters": [{ "name": "settings", "type": "any" }]
+      }
+    ]
+  }
+]

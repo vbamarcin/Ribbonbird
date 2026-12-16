@@ -1,0 +1,572 @@
+/* Arkusz użytkownika: !important wygrywa ze stylami Thunderbirda.
+   Kolory --om-* wstrzykuje api/implementation.js. */
+@namespace html url("http://www.w3.org/1999/xhtml");
+
+@-moz-document regexp("(chrome://(messenger|calendar|chat|global|mozapps)/|about:(3pane|message|addressbook|accountsettings|preferences|addons)).*") {
+  :root {
+    color-scheme: dark !important;
+
+    --color-surface-base: var(--om-base) !important;
+    --color-surface-raised: var(--om-raised) !important;
+    --color-surface-subtle: var(--om-raised) !important;
+    --color-surface-lower: var(--om-deep) !important;
+    --color-surface-deep: var(--om-hover) !important;
+    --color-surface-border: var(--om-border) !important;
+    --color-surface-border-intense: var(--om-strong) !important;
+
+    --layout-background-0: var(--om-base) !important;
+    --layout-background-1: var(--om-base) !important;
+    --layout-background-2: var(--om-raised) !important;
+    --layout-background-3: var(--om-hover) !important;
+    --layout-background-4: var(--om-strong) !important;
+    --layout-color-0: #ffffff !important;
+    --layout-color-1: #f3f3f3 !important;
+    --layout-color-2: #c8c8c8 !important;
+    --layout-color-3: #9a9a9a !important;
+    --layout-border-0: var(--om-border) !important;
+    --layout-border-1: var(--om-border) !important;
+    --layout-border-2: var(--om-strong) !important;
+
+    --selected-item-color: var(--om-accent) !important;
+    --selected-item-text-color: var(--om-accent-text) !important;
+    --color-primary-default: var(--om-accent) !important;
+    --color-primary-soft: color-mix(in srgb, var(--om-accent) 18%, var(--om-base)) !important;
+    --color-text-brand: var(--om-accent) !important;
+    --color-text-highlight: var(--om-accent) !important;
+    --primary: var(--om-accent) !important;
+    --button-primary-background-color: var(--om-accent) !important;
+    --button-primary-hover-background-color: color-mix(in srgb, var(--om-accent) 85%, white) !important;
+    --button-primary-active-background-color: color-mix(in srgb, var(--om-accent) 80%, black) !important;
+    --button-primary-text-color: var(--om-accent-text) !important;
+    --button-primary-border-color: var(--om-accent) !important;
+    --button-border-radius: 6px !important;
+    --listbox-border-radius: 6px !important;
+    --toolbar-field-focus-border-color: var(--om-accent) !important;
+    --focus-outline-color: var(--om-accent) !important;
+
+    --new-folder-color: var(--om-accent) !important;
+    --new-color: var(--om-accent) !important;
+    --new-subject-color: var(--om-accent) !important;
+    --unread-color: var(--om-accent) !important;
+    --unread-indicator-fill: var(--om-accent) !important;
+    --unread-indicator-stroke: var(--om-accent) !important;
+
+    --sidebar-background: var(--om-deep) !important;
+    --spaces-bg-color: var(--om-deep) !important;
+    --spaces-bg-image: none !important;
+    --spaces-button-active-bg-color: color-mix(in srgb, var(--om-accent) 22%, transparent) !important;
+    --spaces-button-active-text-color: var(--om-accent) !important;
+
+    --in-content-page-background: var(--om-base) !important;
+    --in-content-box-background: var(--om-raised) !important;
+    --in-content-box-border-color: var(--om-border) !important;
+    --in-content-primary-button-background: var(--om-accent) !important;
+    --in-content-primary-button-text-color: var(--om-accent-text) !important;
+    --in-content-accent-color: var(--om-accent) !important;
+
+    scrollbar-color: var(--om-strong) transparent !important;
+  }
+
+  :root:not([uifontsize]) body {
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+  }
+
+  body,
+  #messengerWindow {
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+  }
+
+  /* Menu i panele */
+  menupopup,
+  panel {
+    --panel-border-radius: 10px !important;
+    --panel-background: var(--om-raised) !important;
+    --panel-border-color: var(--om-strong) !important;
+  }
+
+  menu,
+  menuitem {
+    border-radius: 6px !important;
+  }
+}
+
+/* ---- pasek przestrzeni i górny pasek ---------------------------------- */
+@-moz-document url-prefix("chrome://messenger/content/messenger.xhtml") {
+  #spacesToolbar {
+    border-inline-end: 1px solid var(--om-border) !important;
+  }
+
+  .spaces-toolbar-button {
+    border-radius: 8px !important;
+    transition: background-color 120ms ease, color 120ms ease !important;
+  }
+
+  .spaces-toolbar-button.current {
+    box-shadow: inset 3px 0 0 var(--om-accent) !important;
+  }
+
+  #tabs-toolbar,
+  #tabmail-tabs {
+    background-color: var(--om-deep) !important;
+  }
+
+  .tabmail-tab[selected] .tab-background {
+    background-color: var(--om-base) !important;
+  }
+
+  unified-toolbar {
+    background-color: var(--om-deep) !important;
+    border-block-end: 1px solid var(--om-border) !important;
+  }
+
+  /* "Nowa wiadomość" jako główny przycisk, jak w Outlooku */
+  .unified-toolbar [item-id="write-message"] .unified-toolbar-button {
+    background-color: var(--om-accent) !important;
+    border-color: var(--om-accent) !important;
+    color: var(--om-accent-text) !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+  }
+
+  .unified-toolbar [item-id="write-message"] .unified-toolbar-button:hover {
+    filter: brightness(1.12);
+  }
+
+  global-search-bar {
+    --search-bar-border-radius: 8px !important;
+    --search-bar-background: var(--om-raised) !important;
+    --search-bar-border: 1px solid var(--om-border) !important;
+  }
+}
+
+/* ---- panel folderów, lista wiadomości ---------------------------------- */
+@-moz-document url("about:3pane") {
+  #folderPane,
+  #folderTree,
+  #folderPaneHeaderBar {
+    background-color: var(--om-deep) !important;
+  }
+
+  #folderPaneWriteMessage {
+    background-color: var(--om-accent) !important;
+    color: var(--om-accent-text) !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+  }
+
+  #folderTree li > .container {
+    border-radius: 6px !important;
+    margin-inline: 4px !important;
+  }
+
+  #folderTree li.selected > .container {
+    background-color: color-mix(in srgb, var(--om-accent) 20%, transparent) !important;
+    color: #fff !important;
+    box-shadow: inset 3px 0 0 var(--om-accent) !important;
+    font-weight: 600 !important;
+    outline: none !important;
+  }
+
+  #folderTree li.selected > .container .name {
+    color: #fff !important;
+  }
+
+  #folderTree li > .container > .name {
+    color: inherit !important;
+  }
+
+  #folderTree li.selected > .container .icon {
+    --icon-color: var(--om-accent) !important;
+  }
+
+  #folderTree li > .container > .icon {
+    --icon-color: #b8b8b8 !important;
+  }
+
+  #folderTree li:is([data-folder-type="inbox"], [data-server-type]) > .container > .icon {
+    --icon-color: var(--om-accent) !important;
+  }
+
+  /* Bez "display": Thunderbird ukrywa puste liczniki atrybutem hidden. */
+  #folderTree .folder-count-badge.unread-count {
+    box-sizing: border-box !important;
+    min-inline-size: 20px !important;
+    block-size: 18px !important;
+    padding: 0 6px !important;
+    border: none !important;
+    border-radius: 999px !important;
+    background: var(--om-accent) !important;
+    color: var(--om-accent-text) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    line-height: 18px !important;
+    text-align: center !important;
+  }
+
+  #threadPane,
+  #threadTree {
+    background-color: var(--om-base) !important;
+  }
+
+  #threadPaneHeaderBar {
+    background-color: var(--om-base) !important;
+    border-block-end: 1px solid var(--om-border) !important;
+  }
+
+  #threadPaneFolderName {
+    font-weight: 700 !important;
+    font-size: 1.25rem !important;
+  }
+
+  /* Karty: płaskie wiersze z separatorem i paskiem zaznaczenia */
+  #threadTree tr[is="thread-card"] > td {
+    padding: 0 !important;
+  }
+
+  #threadTree tr[is="thread-card"] > td > .card-container {
+    border: none !important;
+    border-block-end: 1px solid var(--om-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background-color: var(--om-base) !important;
+    align-items: center;
+  }
+
+  #threadTree tr[is="thread-card"]:hover > td > .card-container {
+    background-color: var(--om-raised) !important;
+  }
+
+  #threadTree tr[is="thread-card"].selected > td > .card-container {
+    background-color: color-mix(in srgb, var(--om-accent) 20%, var(--om-base)) !important;
+    box-shadow: inset 3px 0 0 var(--om-accent) !important;
+  }
+
+  #threadTree .card-layout .date {
+    color: #a8a8a8 !important;
+  }
+
+  /* Przeczytane są przygaszone... */
+  #threadTree tr[is="thread-card"][data-properties~="read"]:not(.selected) .sender {
+    color: #c4c4c4 !important;
+    font-weight: 400 !important;
+  }
+
+  #threadTree tr[is="thread-card"][data-properties~="read"]:not(.selected) .subject {
+    color: #949494 !important;
+    font-weight: 400 !important;
+  }
+
+  #threadTree tr[is="thread-card"][data-properties~="read"]:not(.selected) .card-container::before {
+    opacity: 0.6;
+  }
+
+  /* ...a nowe (także zwinięte wątki z nowymi odpowiedziami) są jasne:
+     mocne tło, szeroki pasek, biały nadawca i plakietka daty. */
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) > td > .card-container {
+    background-color: color-mix(in srgb, var(--om-accent) 24%, var(--om-base)) !important;
+    box-shadow: inset 6px 0 0 var(--om-accent) !important;
+  }
+
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]):hover > td > .card-container {
+    background-color: color-mix(in srgb, var(--om-accent) 30%, var(--om-base)) !important;
+  }
+
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]).selected > td > .card-container {
+    background-color: color-mix(in srgb, var(--om-accent) 36%, var(--om-base)) !important;
+  }
+
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) .sender {
+    color: #fff !important;
+    font-weight: 800 !important;
+  }
+
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) .subject {
+    color: var(--om-tag-new, #fff) !important;
+    font-weight: 700 !important;
+  }
+
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) .card-container::before {
+    opacity: 1 !important;
+  }
+
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) .date {
+    padding: 0 7px !important;
+    border-radius: 999px !important;
+    background-color: var(--om-accent) !important;
+    color: var(--om-accent-text) !important;
+    font-weight: 700 !important;
+  }
+
+  /* Zaznaczenie ma ramkę, żeby nie myliło się z nową. */
+  #threadTree tr[is="thread-card"].selected > td > .card-container {
+    box-shadow: inset 0 0 0 2px var(--om-accent) !important;
+  }
+
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]).selected > td > .card-container {
+    box-shadow: inset 0 0 0 2px var(--om-accent), inset 6px 0 0 var(--om-accent) !important;
+  }
+
+  /* Widok tabeli */
+  #threadTree tr[is="thread-row"][data-properties~="read"]:not(.selected) {
+    color: #a0a0a0 !important;
+  }
+
+  #threadTree tr[is="thread-row"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]):not(.selected) {
+    background-color: color-mix(in srgb, var(--om-accent) 24%, var(--om-base)) !important;
+  }
+
+  #threadTree tr[is="thread-row"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) {
+    color: #fff !important;
+    font-weight: 700;
+  }
+
+  #threadTree tr[is="thread-row"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) > td:first-of-type {
+    box-shadow: inset 5px 0 0 var(--om-accent) !important;
+  }
+
+  /* Jeden rozmiar tekstu w drzewie folderów i na liście wiadomości */
+  #folderTree li > .container,
+  #folderTree li > .container > .name,
+  #threadTree .card-layout .sender,
+  #threadTree .card-layout .subject,
+  #threadTree tr[is="thread-row"] {
+    font-size: var(--om-font) !important;
+  }
+
+  #threadTree .card-layout .date {
+    font-size: var(--om-font-small) !important;
+  }
+
+  /* Kolory etykiet. Jasność jest wymuszona, więc czytelny jest też ciemny
+     granat; barwa zostaje taka jak w ustawieniach etykiety. */
+  #threadTree tr[data-properties~="tagged"] {
+    --om-tag: oklch(from var(--tag-color) 0.72 c h);
+    --om-tag-new: oklch(from var(--tag-color) 0.87 c h);
+  }
+
+  #threadTree tr[is="thread-card"][data-properties~="tagged"][data-properties][data-properties] :is(.sender, .subject),
+  #threadTree tr[is="thread-row"][data-properties~="tagged"][data-properties][data-properties] {
+    color: var(--om-tag) !important;
+  }
+
+  /* Nowa z etykietą: nadawca zostaje biały, etykietę niesie temat. */
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"])[data-properties~="tagged"][data-properties][data-properties] .sender {
+    color: #fff !important;
+  }
+
+  #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"])[data-properties~="tagged"][data-properties][data-properties] .subject {
+    color: var(--om-tag-new, #fff) !important;
+  }
+
+  #threadTree tr[is="thread-row"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"])[data-properties~="tagged"][data-properties][data-properties] {
+    color: #fff !important;
+  }
+
+  #threadTree tr[is="thread-row"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"])[data-properties~="tagged"][data-properties][data-properties] > td.subjectcol-column {
+    color: var(--om-tag-new, #fff) !important;
+  }
+
+  /* Ikonki etykiet na karcie (wewnątrz thread-card-tags) */
+  .tag-icon {
+    fill: oklch(from var(--tag-color, #9a9a9a) 0.45 c h) !important;
+    stroke: oklch(from var(--tag-color, #9a9a9a) 0.78 c h) !important;
+  }
+
+  /* Podgląd treści pod tematem */
+  #threadTree .thread-card-subject-container[data-om-preview] {
+    display: block !important;
+    min-inline-size: 0;
+  }
+
+  #threadTree .thread-card-subject-container[data-om-preview]::after {
+    content: attr(data-om-preview);
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #8f8f8f;
+    font-size: var(--om-font-small);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  #threadTree tr:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) .thread-card-subject-container[data-om-preview]::after {
+    color: #e4e4e4;
+  }
+
+  /* Kompaktowe karty (dwuwierszowy układ Thunderbirda) */
+  #threadTree.cards-row-compact .card-container[data-om-initials]::before {
+    inline-size: 28px;
+    block-size: 28px;
+    margin-inline: 1px 6px;
+    font-size: 11px;
+  }
+
+  #threadTree.cards-row-compact .thread-card-column {
+    gap: 0 !important;
+    padding-block: 0 !important;
+  }
+
+  /* Przycisk wątku po prawej: temat i podgląd stoją równo pod nadawcą. */
+  #threadTree.cards-row-compact .card-container .thread-card-dynamic-row {
+    grid-template:
+      "subject button info" max-content
+      / minmax(0, 1fr) auto auto !important;
+    gap: 0 6px !important;
+  }
+
+  #threadTree .card-layout .sender {
+    padding-inline-start: 0 !important;
+  }
+
+  #threadTree.cards-row-compact .thread-card-subject-container {
+    padding-inline-start: 0 !important;
+    margin-inline-start: 0 !important;
+  }
+
+  #threadTree.cards-row-compact .thread-card-row,
+  #threadTree.cards-row-compact .thread-card-subject-container[data-om-preview]::after {
+    line-height: 1.4;
+  }
+
+  /* W układzie dwuwierszowym Thunderbird chowa liczbę odpowiedzi, a to teraz
+     główny sposób rozwijania wątku, więc musi być widoczny i łatwy do trafienia. */
+  #threadTree.cards-row-compact .card-container button.twisty .thread-replies {
+    display: inline !important;
+  }
+
+  #threadTree.cards-row-compact .card-container button.twisty.thread-card-button {
+    padding: 0 7px !important;
+    border-color: var(--om-strong) !important;
+    border-radius: 999px !important;
+    white-space: nowrap;
+    opacity: 1 !important;
+  }
+
+  /* Odpowiedzi w rozwiniętym wątku: wcięcie i pionowa linia. */
+  #threadTree tr[is="thread-card"][data-properties~="thread-children"] > td {
+    padding-inline-start: 34px !important;
+    background: linear-gradient(var(--om-strong), var(--om-strong)) 20px 0 / 2px 100% no-repeat !important;
+  }
+
+  #threadTree tr[is="thread-card"][data-properties~="thread-children"] > td::before,
+  #threadTree tr[is="thread-card"][data-properties~="thread-children"] > td::after,
+  #threadTree tr[is="thread-card"][data-properties~="thread-children"] > td > .card-container::after {
+    display: none !important;
+  }
+
+  /* Linie wcięć w drzewie folderów, pod strzałką folderu nadrzędnego */
+  #folderTree li ul {
+    position: relative;
+  }
+
+  #folderTree li ul::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--indent) - 4px);
+    inline-size: 1px;
+    background-color: var(--om-strong);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Avatar na karcie */
+  .card-container[data-om-initials]::before {
+    content: attr(data-om-initials);
+    order: 0;
+    align-self: center;
+    display: grid;
+    place-items: center;
+    inline-size: 34px;
+    block-size: 34px;
+    margin-inline: 2px 8px;
+    border-radius: var(--om-avatar-radius);
+    background-color: var(--om-av-color);
+    background-image: var(--om-av-photo);
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  #threadTree .card-container[data-om-initials] {
+    grid-template-columns: auto auto 1fr !important;
+  }
+
+  .card-container[data-om-initials] > .read-status-column {
+    order: -1;
+  }
+
+  .card-container[data-om-initials] > .thread-card-column:not(.read-status-column) {
+    order: 1;
+    min-inline-size: 0;
+  }
+
+  /* Avatar w widoku tabeli */
+  td[data-om-initials]::before {
+    content: attr(data-om-initials);
+    display: inline-grid;
+    place-items: center;
+    text-indent: 0;
+    padding: 0;
+    inline-size: 17px;
+    block-size: 17px;
+    margin-inline-end: 6px;
+    vertical-align: middle;
+    border-radius: var(--om-avatar-radius);
+    background-color: var(--om-av-color);
+    background-image: var(--om-av-photo);
+    background-size: cover;
+    color: #fff;
+    font-size: 8.5px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  #threadTree tr[is="thread-row"].selected {
+    background-color: color-mix(in srgb, var(--om-accent) 24%, var(--om-base)) !important;
+    color: #fff !important;
+  }
+
+  #quickFilterBarContainer {
+    background-color: var(--om-base) !important;
+  }
+}
+
+/* ---- nagłówek wiadomości ----------------------------------------------- */
+@-moz-document url("about:message") {
+  #messageHeader {
+    background-color: var(--om-raised) !important;
+    border: 1px solid var(--om-border) !important;
+    border-radius: 10px !important;
+    margin: 8px !important;
+  }
+
+  #headerSubjectContainer,
+  #expandedsubjectBox {
+    font-weight: 700 !important;
+  }
+
+  .recipient-avatar {
+    border-radius: var(--om-avatar-radius) !important;
+    overflow: hidden !important;
+  }
+
+  .recipient-avatar[data-om-initials] {
+    background-color: var(--om-av-color) !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+  }
+
+  .recipient-avatar[data-om-initials] > span {
+    font-size: 0.8em !important;
+  }
+
+  .message-header-view-button,
+  #messageHeader .toolbarbutton-1 {
+    border-radius: 6px !important;
+  }
+}
