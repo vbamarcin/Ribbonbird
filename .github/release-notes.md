@@ -1,6 +1,6 @@
 ## What's new
 
-- **Unread** button on the ribbon: all unread mail from every account in one tab.
+- **All unread** row above the accounts and an **Unread** button on the ribbon: unread mail from every account in one place.
 
 ## Install
 

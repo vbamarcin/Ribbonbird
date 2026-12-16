@@ -47,6 +47,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.rowPatches = new Map(); // Document -> przywrócenie wysokości wierszy
     this.ribbons = new Map(); // okno główne -> wstążka
     this.listeners = new Set();
+    this.unreadRows = new Map(); // about:3pane -> wiersz nad drzewem folderów
     this.todayHeaders = new Map(); // okno główne -> nagłówek panelu Wydarzenia
     this.menus = new Map(); // Document -> przebudowane menu wiadomości
 
@@ -412,6 +413,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.documents.set(doc, () => {
       win.removeEventListener("unload", unload);
       this.syncContextMenu(doc, false);
+      this.unreadRows.get(doc)?.remove();
+      this.unreadRows.delete(doc);
       root.removeEventListener("click", expandThread);
       for (const name of events) {
         win.removeEventListener(name, selectionChanged, true);
@@ -449,8 +452,23 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
   }
 
+  syncUnreadRow(doc) {
+    if (doc.documentURI !== "about:3pane" || this.unreadRows.has(doc)) {
+      return;
+    }
+    const message = key => this.extension.localeData.localizeMessage(key);
+    const row = this.unreadScript.unreadTools.attach(
+      doc, message("unreadFolderName"), message("unreadFolderName")
+    );
+    if (row) {
+      this.unreadRows.set(doc, row);
+      doc.defaultView.addEventListener("unload", () => this.unreadRows.delete(doc), { once: true });
+    }
+  }
+
   refresh(doc) {
     try {
+      this.syncUnreadRow(doc);
       this.syncContextMenu(doc, !!this.settings?.contextMenu);
       if (doc.documentURI === "about:3pane") {
         this.decorateList(doc);

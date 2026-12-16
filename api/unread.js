@@ -53,6 +53,87 @@ this.unreadTools = {
     return folder;
   },
 
+  // Shows the saved search in the given about:3pane, refreshing it when it is
+  // already there.
+  show(pane, folderURI) {
+    if (pane.gFolder?.URI === folderURI) {
+      pane.gViewWrapper?.refresh();
+    } else {
+      pane.displayFolder(folderURI);
+    }
+  },
+
+  // A fixed "All unread" row above the accounts. It is not part of the folder
+  // tree, so Thunderbird's selection and keyboard handling stay untouched.
+  attach(doc, name, label) {
+    const tree = doc.getElementById("folderTree");
+    if (!tree) {
+      return null;
+    }
+    const pane = doc.defaultView;
+    const html = (tag, className) => {
+      const el = doc.createElementNS("http://www.w3.org/1999/xhtml", tag);
+      el.className = className;
+      return el;
+    };
+    const row = html("button", "om-unread-row");
+    row.id = "om-unread-row";
+    row.type = "button";
+    const icon = html("img", "om-unread-icon");
+    icon.src = "resource://ribbonbird/icons/unread.svg";
+    icon.alt = "";
+    const text = html("span", "om-unread-name");
+    text.textContent = label;
+    const badge = html("span", "om-unread-badge");
+    row.append(icon, text, badge);
+    tree.before(row);
+
+    const update = () => {
+      const count = this.count();
+      badge.textContent = count > 999 ? "999+" : count;
+      badge.hidden = !count;
+      const uri = Services.prefs.getStringPref(PREF, "");
+      row.classList.toggle("current", !!uri && pane.gFolder?.URI === uri);
+      // The same folder would otherwise be listed twice.
+      for (const li of tree.querySelectorAll("li")) {
+        li.toggleAttribute("data-om-duplicate", !!uri && li.uri === uri);
+      }
+    };
+    let pending = 0;
+    const schedule = () => {
+      pane.clearTimeout(pending);
+      pending = pane.setTimeout(update, 120);
+    };
+
+    row.addEventListener("click", () => {
+      this.show(pane, this.folder(name).URI);
+      schedule();
+    });
+    const listener = { onFolderIntPropertyChanged: schedule, onFolderAdded: schedule };
+    MailServices.mailSession.AddFolderListener(
+      listener,
+      Ci.nsIFolderListener.intPropertyChanged | Ci.nsIFolderListener.added
+    );
+    const observer = new pane.MutationObserver(schedule);
+    observer.observe(tree, { childList: true, subtree: true });
+    pane.addEventListener("folderURIChanged", schedule);
+    update();
+
+    const remove = () => {
+      pane.clearTimeout(pending);
+      MailServices.mailSession.RemoveFolderListener(listener);
+      observer.disconnect();
+      pane.removeEventListener("folderURIChanged", schedule);
+      pane.removeEventListener("unload", remove);
+      for (const li of tree.querySelectorAll("li[data-om-duplicate]")) {
+        li.removeAttribute("data-om-duplicate");
+      }
+      row.remove();
+    };
+    pane.addEventListener("unload", remove, { once: true });
+    return { remove };
+  },
+
   open(win, name) {
     const folderURI = this.folder(name).URI;
     const tabmail = win.document.getElementById("tabmail");
@@ -62,7 +143,7 @@ this.unreadTools = {
     if (existing) {
       // Opening the folder again refreshes the list.
       tabmail.switchToTab(existing);
-      existing.chromeBrowser.contentWindow.displayFolder(folderURI);
+      this.show(existing.chromeBrowser.contentWindow, folderURI);
     } else {
       tabmail.openTab("mail3PaneTab", { folderURI });
     }

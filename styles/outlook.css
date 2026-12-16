@@ -671,4 +671,65 @@
     margin-inline-end: 8px !important;
   }
 }
+
+/* ---- "Wszystkie nieprzeczytane" nad drzewem folderów ------------------- */
+@-moz-document url("about:3pane") {
+  #om-unread-row {
+    appearance: none !important;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 9px;
+    min-block-size: 30px !important;
+    margin: 4px 6px 6px !important;
+    padding: 0 8px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: var(--om-text) !important;
+    font: inherit;
+    font-size: var(--om-font) !important;
+    font-weight: 700 !important;
+    text-align: start;
+  }
+
+  #om-unread-row:hover {
+    background: var(--om-hover) !important;
+  }
+
+  #om-unread-row.current {
+    background: color-mix(in srgb, var(--om-accent) 24%, transparent) !important;
+    color: var(--om-text-strong) !important;
+  }
+
+  .om-unread-icon {
+    flex: none;
+    inline-size: 18px;
+    block-size: 18px;
+    -moz-context-properties: fill, stroke;
+    fill: color-mix(in srgb, var(--om-accent) 20%, transparent);
+    stroke: var(--om-accent);
+  }
+
+  .om-unread-name {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .om-unread-badge {
+    min-inline-size: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--om-accent);
+    color: var(--om-accent-text);
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  #folderTree li[data-om-duplicate] {
+    display: none !important;
+  }
 }
