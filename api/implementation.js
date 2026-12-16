@@ -47,6 +47,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.rowPatches = new Map(); // Document -> przywrócenie wysokości wierszy
     this.ribbons = new Map(); // okno główne -> wstążka
     this.listeners = new Set();
+    this.composeRibbons = new Map(); // okno pisania -> wstążka
     this.unreadRows = new Map(); // about:3pane -> wiersz nad drzewem folderów
     this.todayHeaders = new Map(); // okno główne -> nagłówek panelu Wydarzenia
     this.menus = new Map(); // Document -> przebudowane menu wiadomości
@@ -82,6 +83,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     Services.scriptloader.loadSubScript(
       `resource://ribbonbird/api/unread.js?v=${this.extension.version}`,
       this.unreadScript
+    );
+
+    this.composeScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/compose.js?v=${this.extension.version}`,
+      this.composeScript
     );
 
     this.ribbonScript = {};
@@ -278,7 +285,31 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
 
   // ---- avatary --------------------------------------------------------------
 
+  // Wstążka okna pisania; wspólny przełącznik z wstążką główną.
+  syncCompose(win) {
+    const existing = this.composeRibbons.get(win);
+    if (!this.settings?.ribbon) {
+      existing?.remove();
+      this.composeRibbons.delete(win);
+      return;
+    }
+    if (existing) {
+      existing.update();
+      return;
+    }
+    const ribbon = this.composeScript.createComposeRibbon(win, {
+      t: key => this.extension.localeData.localizeMessage(key),
+    });
+    if (ribbon) {
+      this.composeRibbons.set(win, ribbon);
+      win.addEventListener("unload", () => this.composeRibbons.delete(win), { once: true });
+    }
+  }
+
   syncRibbons() {
+    for (const win of Services.wm.getEnumerator("msgcompose")) {
+      this.syncCompose(win);
+    }
     for (const win of Services.wm.getEnumerator("mail:3pane")) {
       this.syncRibbon(win);
     }
@@ -338,6 +369,15 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
 
   watch(doc) {
     const url = doc?.documentURI;
+    if (url === "chrome://messenger/content/messengercompose/messengercompose.xhtml" && this.settings) {
+      const win = doc.defaultView;
+      if (doc.readyState === "complete") {
+        this.syncCompose(win);
+      } else {
+        win.addEventListener("load", () => this.syncCompose(win), { once: true });
+      }
+      return;
+    }
     // Nowe okno główne też dostaje wstążkę.
     if (url === "chrome://messenger/content/messenger.xhtml" && this.settings) {
       const win = doc.defaultView;
@@ -724,6 +764,10 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       cleanup();
     }
     this.documents.clear();
+    for (const ribbon of this.composeRibbons.values()) {
+      ribbon.remove();
+    }
+    this.composeRibbons.clear();
     for (const header of this.todayHeaders.values()) {
       header.remove();
     }

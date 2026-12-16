@@ -424,5 +424,95 @@
   },
   "unreadFolderName": {
     "message": "Wszystkie nieprzeczytane"
+  },
+  "tabMessage": {
+    "message": "Wiadomość"
+  },
+  "tabInsert": {
+    "message": "Wstawianie"
+  },
+  "tabOptions": {
+    "message": "Opcje"
+  },
+  "grpSend": {
+    "message": "Wysyłanie"
+  },
+  "grpClipboard": {
+    "message": "Schowek"
+  },
+  "grpNames": {
+    "message": "Nazwiska"
+  },
+  "grpInclude": {
+    "message": "Dołącz"
+  },
+  "grpOptions": {
+    "message": "Sprawdzanie"
+  },
+  "grpContent": {
+    "message": "Treść"
+  },
+  "grpSecurity": {
+    "message": "Zabezpieczenia"
+  },
+  "grpSave": {
+    "message": "Zapisywanie"
+  },
+  "btnSend": {
+    "message": "Wyślij"
+  },
+  "btnPaste": {
+    "message": "Wklej"
+  },
+  "btnCut": {
+    "message": "Wytnij"
+  },
+  "btnCopy": {
+    "message": "Kopiuj"
+  },
+  "btnContacts": {
+    "message": "Panel kontaktów"
+  },
+  "btnAttach": {
+    "message": "Załącz plik"
+  },
+  "btnImage": {
+    "message": "Obraz"
+  },
+  "btnLink": {
+    "message": "Odnośnik"
+  },
+  "btnSpelling": {
+    "message": "Pisownia"
+  },
+  "btnSaveDraft": {
+    "message": "Zapisz szkic"
+  },
+  "btnVcard": {
+    "message": "Moja wizytówka"
+  },
+  "btnLine": {
+    "message": "Linia pozioma"
+  },
+  "btnEmoji": {
+    "message": "Emotikona"
+  },
+  "btnSymbols": {
+    "message": "Symbol"
+  },
+  "btnSendLater": {
+    "message": "Wyślij później"
+  },
+  "btnEncrypt": {
+    "message": "Zaszyfruj"
+  },
+  "btnReceipt": {
+    "message": "Potwierdzenie odbioru"
+  },
+  "btnSaveTemplate": {
+    "message": "Zapisz jako szablon"
+  },
+  "btnFindReplace": {
+    "message": "Znajdź i zamień"
   }
 }

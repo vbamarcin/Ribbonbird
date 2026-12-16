@@ -424,5 +424,95 @@
   },
   "unreadFolderName": {
     "message": "All unread"
+  },
+  "tabMessage": {
+    "message": "Message"
+  },
+  "tabInsert": {
+    "message": "Insert"
+  },
+  "tabOptions": {
+    "message": "Options"
+  },
+  "grpSend": {
+    "message": "Send"
+  },
+  "grpClipboard": {
+    "message": "Clipboard"
+  },
+  "grpNames": {
+    "message": "Names"
+  },
+  "grpInclude": {
+    "message": "Include"
+  },
+  "grpOptions": {
+    "message": "Proofing"
+  },
+  "grpContent": {
+    "message": "Content"
+  },
+  "grpSecurity": {
+    "message": "Security"
+  },
+  "grpSave": {
+    "message": "Save"
+  },
+  "btnSend": {
+    "message": "Send"
+  },
+  "btnPaste": {
+    "message": "Paste"
+  },
+  "btnCut": {
+    "message": "Cut"
+  },
+  "btnCopy": {
+    "message": "Copy"
+  },
+  "btnContacts": {
+    "message": "Contacts pane"
+  },
+  "btnAttach": {
+    "message": "Attach file"
+  },
+  "btnImage": {
+    "message": "Picture"
+  },
+  "btnLink": {
+    "message": "Link"
+  },
+  "btnSpelling": {
+    "message": "Spelling"
+  },
+  "btnSaveDraft": {
+    "message": "Save draft"
+  },
+  "btnVcard": {
+    "message": "My vCard"
+  },
+  "btnLine": {
+    "message": "Horizontal line"
+  },
+  "btnEmoji": {
+    "message": "Smiley"
+  },
+  "btnSymbols": {
+    "message": "Symbol"
+  },
+  "btnSendLater": {
+    "message": "Send later"
+  },
+  "btnEncrypt": {
+    "message": "Encrypt"
+  },
+  "btnReceipt": {
+    "message": "Return receipt"
+  },
+  "btnSaveTemplate": {
+    "message": "Save as template"
+  },
+  "btnFindReplace": {
+    "message": "Find and replace"
   }
 }

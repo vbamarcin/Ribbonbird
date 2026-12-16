@@ -89,7 +89,7 @@
 
   /* Cokolwiek innego dostaje puste miejsce zamiast pustego kwadratu. Pozycje
      innych dodatków zachowują własne ikony. */
-  #mailContext.om-context > :is(menu, menuitem):not([image], [icon]) {
+  #mailContext.om-context > :is(menu, menuitem):not([image], [icon], [checked]) {
     --menuitem-icon: url("resource://ribbonbird/icons/blank.svg");
   }
 
@@ -107,7 +107,7 @@
     stroke: var(--om-menu-icon, var(--om-text-2));
   }
 
-  #folderPaneContext > :is(menu, menuitem):not([image], [icon]) {
+  #folderPaneContext > :is(menu, menuitem):not([image], [icon], [checked]) {
     --menuitem-icon: url("resource://ribbonbird/icons/blank.svg");
     padding-inline-start: 8px !important;
   }
@@ -139,4 +139,37 @@
   #folderPaneContext > #folderPaneContext-filters { --menuitem-icon: var(--icon-filter) !important; }
   #folderPaneContext > #folderPaneContext-manageTags { --menuitem-icon: var(--icon-tag) !important; --om-menu-icon: var(--om-orange); }
   #folderPaneContext > #folderPaneContext-resetSort { --menuitem-icon: var(--icon-sync) !important; }
+
+  /* -- menu w treści pisanej wiadomości ---------------------------------- */
+  #msgComposeContext > :is(menu, menuitem):not([checked]) > .menu-icon {
+    content: var(--menuitem-icon) !important;
+    visibility: visible !important;
+    display: flex !important;
+    appearance: none !important;
+    inline-size: 17px !important;
+    block-size: 17px !important;
+    margin-inline-end: 12px !important;
+    -moz-context-properties: fill, stroke;
+    fill: color-mix(in srgb, var(--om-text-2) 20%, transparent);
+    stroke: var(--om-text-2);
+  }
+
+  #msgComposeContext > :is(menu, menuitem):not(#om-none, [checked]) > .menu-icon:not([src]) {
+    background: none !important;
+    border: none !important;
+  }
+
+  #msgComposeContext > :is(menu, menuitem):not([checked]) {
+    --menuitem-icon: url("resource://ribbonbird/icons/blank.svg") !important;
+    padding-inline-start: 8px !important;
+  }
+
+  #msgComposeContext > menuitem[command="cmd_undo"] { --menuitem-icon: url("resource://ribbonbird/icons/r-undo.svg") !important; }
+  #msgComposeContext > menuitem[command="cmd_cut"] { --menuitem-icon: var(--icon-cut) !important; }
+  #msgComposeContext > menuitem[command="cmd_copy"] { --menuitem-icon: var(--icon-copy) !important; }
+  #msgComposeContext > menuitem[command="cmd_paste"] { --menuitem-icon: var(--icon-paste) !important; }
+  #msgComposeContext > menuitem[command="cmd_pasteNoFormatting"] { --menuitem-icon: var(--icon-paste) !important; }
+  #msgComposeContext > menuitem[command="cmd_pasteQuote"] { --menuitem-icon: var(--icon-paste) !important; }
+  #msgComposeContext > menuitem[command="cmd_delete"] { --menuitem-icon: var(--icon-trash) !important; }
+  #msgComposeContext > menuitem[command="cmd_selectAll"] { --menuitem-icon: url("resource://ribbonbird/icons/r-read-all.svg") !important; }
 }

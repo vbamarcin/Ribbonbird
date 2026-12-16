@@ -1,0 +1,252 @@
+/* global */
+"use strict";
+
+// The ribbon of the message composition window. Every button runs the same
+// command or function as Thunderbird's own menu. remove() restores the window.
+// Loaded by implementation.js (loadSubScript).
+
+// [icon, label key, action, color]. Action: a command name, { call, args } for
+// a function of the compose window, or { popup } for one of its menus.
+const TABS = [
+  ["tabMessage", [
+    ["grpSend", [["send", "btnSend", "cmd_sendButton", "blue"]]],
+    ["grpClipboard", [
+      ["paste", "btnPaste", "cmd_paste", "orange"],
+      ["cut", "btnCut", "cmd_cut"],
+      ["copy", "btnCopy", "cmd_copy"],
+      ["undo", "lblUndo", "cmd_undo"],
+    ]],
+    ["grpNames", [
+      ["book", "btnAddressBook", { call: "toAddressBook" }],
+      ["vcard", "btnContacts", { call: "toggleContactsSidebar" }],
+    ]],
+    ["grpInclude", [
+      ["attach", "btnAttach", "cmd_attachFile", "blue"],
+      ["image", "btnImage", "cmd_image", "green"],
+      ["link", "btnLink", "cmd_link"],
+    ]],
+    ["grpOptions", [
+      ["spell", "btnSpelling", "cmd_spelling", "green"],
+      ["save", "btnSaveDraft", "cmd_saveAsDraft", "purple"],
+    ]],
+  ]],
+  ["tabInsert", [
+    ["grpInclude", [
+      ["attach", "btnAttach", "cmd_attachFile", "blue"],
+      ["vcard", "btnVcard", "cmd_attachVCard"],
+    ]],
+    ["grpContent", [
+      ["image", "btnImage", "cmd_image", "green"],
+      ["link", "btnLink", "cmd_link", "blue"],
+      ["grid", "btnTable", "cmd_InsertTable"],
+      ["hline", "btnLine", "cmd_hline"],
+      ["emoji", "btnEmoji", "cmd_smiley", "orange"],
+      ["chars", "btnSymbols", "cmd_insertChars"],
+    ]],
+  ]],
+  ["tabOptions", [
+    ["grpSend", [
+      ["send", "btnSend", "cmd_sendButton", "blue"],
+      ["later", "btnSendLater", "cmd_sendLater"],
+    ]],
+    ["grpSecurity", [
+      ["lock", "btnEncrypt", { call: "toggleEncryptMessage" }, "green"],
+      ["receipt", "btnReceipt", "cmd_toggleReturnReceipt"],
+    ]],
+    ["grpSave", [
+      ["save", "btnSaveDraft", "cmd_saveAsDraft", "purple"],
+      ["template", "btnSaveTemplate", "cmd_saveAsTemplate"],
+    ]],
+    ["grpFind", [["search", "btnFindReplace", "cmd_findReplace", "blue"]]],
+    ["lblPrint", [["print", "lblPrint", "cmd_print"]]],
+  ]],
+];
+
+// Toolbar buttons the ribbon already offers. Buttons of other add-ons stay.
+const DUPLICATES = [
+  "button-send", "button-encryption", "button-encryption-options", "button-signing",
+  "button-address", "spellingButton", "button-save", "button-contacts", "button-attach",
+  "button-print", "button-returnReceipt",
+];
+
+this.createComposeRibbon = function (win, { t }) {
+  const doc = win.document;
+  const toolbox = doc.getElementById("compose-toolbox");
+  if (!toolbox) {
+    return null;
+  }
+  const html = (tag, className, text) => {
+    const el = doc.createElementNS("http://www.w3.org/1999/xhtml", tag);
+    el.className = className || "";
+    if (text) {
+      el.textContent = text;
+    }
+    return el;
+  };
+  const button = (className, label) => {
+    const el = html("button", className, label);
+    el.type = "button";
+    // The focus has to stay in the message, or commands have no target.
+    el.addEventListener("mousedown", event => event.preventDefault());
+    return el;
+  };
+
+  const controllerFor = command => {
+    try {
+      return win.getEnabledControllerForCommand(command);
+    } catch {
+      return null;
+    }
+  };
+  const isEnabled = action => {
+    if (typeof action !== "string") {
+      return true;
+    }
+    if (controllerFor(action)) {
+      return true;
+    }
+    const element = doc.getElementById(action);
+    return !!element?.hasAttribute("oncommand") && !element.hasAttribute("disabled");
+  };
+  const run = (action, event) => {
+    if (typeof action === "string") {
+      const controller = controllerFor(action);
+      if (controller) {
+        (controller.wrappedJSObject ?? controller).doCommand(action, event);
+      } else {
+        doc.getElementById(action)?.doCommand();
+      }
+    } else if (action.call) {
+      win[action.call](...(action.args || []));
+    }
+    schedule();
+  };
+
+  const ribbon = html("div", "om-ribbon");
+  ribbon.id = "om-ribbon";
+  const tabs = html("div", "om-tabs");
+  const panels = html("div", "om-panels");
+  ribbon.append(tabs, panels);
+  const items = [];
+
+  const file = button("om-file", t("tabFile"));
+  file.addEventListener("click", () =>
+    doc.getElementById("menu_FilePopup")?.openPopup(file, { position: "after_start" })
+  );
+  tabs.append(file);
+
+  const select = index => {
+    [...tabs.querySelectorAll(".om-tab")].forEach((tab, i) =>
+      tab.setAttribute("aria-selected", i === index)
+    );
+    [...panels.children].forEach((panel, i) => (panel.hidden = i !== index));
+    update();
+  };
+
+  // Okno pisania bywa wąskie: gdy przyciski się nie mieszczą, zostają ikony.
+  const fit = () => {
+    const panel = [...panels.children].find(p => !p.hidden);
+    if (!panel || !panel.clientWidth) {
+      return;
+    }
+    ribbon.classList.remove("narrow");
+    ribbon.classList.toggle("narrow", panel.scrollWidth > panel.clientWidth + 1);
+  };
+
+  let pending = 0;
+  const update = () => {
+    pending = 0;
+    fit();
+    for (const [el, action] of items) {
+      if (el.offsetParent) {
+        el.disabled = !isEnabled(action);
+      }
+    }
+  };
+  function schedule() {
+    win.clearTimeout(pending);
+    pending = win.setTimeout(update, 150);
+  }
+
+  TABS.forEach(([title, groups], index) => {
+    const tab = button("om-tab", t(title));
+    tab.addEventListener("click", () => {
+      ribbon.classList.remove("collapsed");
+      select(index);
+    });
+    tab.addEventListener("dblclick", () => ribbon.classList.add("collapsed"));
+    tabs.append(tab);
+
+    const panel = html("div", "om-panel");
+    for (const [groupName, buttons] of groups) {
+      const group = html("div", "om-group");
+      const row = html("div", "om-buttons");
+      for (const [icon, label, action, color] of buttons) {
+        const el = button("om-button");
+        el.title = t(label);
+        el.dataset.action = typeof action === "string" ? action : action.call;
+        if (color) {
+          el.dataset.color = color;
+        }
+        const img = html("img", "om-icon");
+        img.src = `resource://ribbonbird/icons/r-${icon}.svg`;
+        img.alt = "";
+        el.append(img, html("span", "om-label", t(label)));
+        el.addEventListener("click", event => run(action, event));
+        items.push([el, action]);
+        row.append(el);
+      }
+      group.append(row, html("div", "om-group-name", t(groupName)));
+      panel.append(group);
+    }
+    panels.append(panel);
+  });
+
+  toolbox.after(ribbon);
+  select(0);
+
+  const hidden = DUPLICATES.map(id => doc.getElementById(id)).filter(el => el && !el.hidden);
+  for (const el of hidden) {
+    el.hidden = true;
+  }
+  // Pasek bez żadnego widocznego przycisku tylko zajmuje miejsce.
+  const toolbar = doc.getElementById("composeToolbar2");
+  const hasButtons = [...(toolbar?.children || [])].some(
+    el => !el.hidden && /^toolbar(button|item)$/.test(el.localName)
+  );
+  if (toolbar && !hasButtons) {
+    hidden.push(toolbar);
+    toolbar.hidden = true;
+  }
+  // The classic menu bar is shown with Alt, as in Outlook.
+  const menubar = doc.getElementById("compose-toolbar-menubar2");
+  const autohide = menubar?.getAttribute("autohide");
+  menubar?.setAttribute("autohide", "true");
+
+  const events = ["focus", "keyup", "mouseup", "commandupdate", "resize"];
+  for (const name of events) {
+    win.addEventListener(name, schedule, true);
+  }
+  schedule();
+
+  return {
+    update: schedule,
+    remove() {
+      win.clearTimeout(pending);
+      for (const name of events) {
+        win.removeEventListener(name, schedule, true);
+      }
+      for (const el of hidden) {
+        el.hidden = false;
+      }
+      if (menubar) {
+        if (autohide === null) {
+          menubar.removeAttribute("autohide");
+        } else {
+          menubar.setAttribute("autohide", autohide);
+        }
+      }
+      ribbon.remove();
+    },
+  };
+};

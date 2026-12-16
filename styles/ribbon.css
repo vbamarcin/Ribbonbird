@@ -1,7 +1,7 @@
 /* Wstążka jak w klasycznym Outlooku (budowana przez api/ribbon.js). */
 @namespace html url("http://www.w3.org/1999/xhtml");
 
-@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+@-moz-document url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
   #om-ribbon {
     flex: none;
     margin: 0 6px 4px 4px;
@@ -160,7 +160,7 @@
 }
 
 /* Szybkie przełączniki: jasny/ciemny i kolor przewodni */
-@-moz-document url("chrome://messenger/content/messenger.xhtml") {
+@-moz-document url("chrome://messenger/content/messenger.xhtml"), url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
   #om-ribbon .om-quick {
     display: flex;
     align-items: center;
@@ -237,6 +237,28 @@
 
   #om-colors .om-more:hover {
     background: var(--om-hover) !important;
+  }
+}
+
+/* Wąskie okno pisania: same ikony, nazwy w podpowiedziach. */
+@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+  #om-ribbon.narrow .om-label {
+    display: none !important;
+  }
+
+  #om-ribbon.narrow .om-button {
+    min-inline-size: 36px !important;
+  }
+
+  #om-ribbon.narrow .om-group {
+    padding-inline: 3px;
+  }
+
+  #om-ribbon.narrow .om-group-name {
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    contain: inline-size;
   }
 }
 

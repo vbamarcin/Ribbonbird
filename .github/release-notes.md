@@ -1,6 +1,7 @@
 ## What's new
 
-- **All unread** row above the accounts and an **Unread** button on the ribbon: unread mail from every account in one place.
+- **Ribbon in the compose window** with Message, Insert and Options tabs, and icons in its right-click menu.
+- **All unread** row above the accounts and an **Unread** button on the ribbon.
 
 ## Install
 

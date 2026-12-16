@@ -20,6 +20,7 @@ Ribbonbird gives Thunderbird a modern look, light or dark, and the ribbon layout
 - **Quick switches** on the ribbon for light/dark and accent color.
 - **Right-click menus** with colored icons; the message menu is arranged like Outlook's.
 - **Performance section:** mail size, largest folders, one-click compacting, lightweight mode.
+- **Compose window ribbon** with Message, Insert and Options tabs. Buttons of other add-ons stay.
 - **All unread** in one tab: unread mail from every account, one click on the ribbon.
 - **Fluent icons**, rounded panels and a folder tree with indent guides.
 - Every part can be switched off separately. English and Polish.
