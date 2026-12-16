@@ -311,10 +311,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       request: patch => this.listeners.forEach(fire => fire.async(patch)),
       openOptions: w =>
         w.document.getElementById("tabmail").openTab("contentTab", {
-          url: new URL(
-            this.extension.manifest.options_ui.page,
-            this.extension.baseURI.spec
-          ).href,
+          // Uwaga: w tym zakresie nie ma obiektu URL.
+          url: this.extension.baseURI.resolve(this.extension.manifest.options_ui.page),
         }),
     });
     if (ribbon) {
