@@ -40,7 +40,6 @@ const TABS = [
     ["lblPrint", [["print", "lblPrint", "cmd_print"]]],
     ["lblUndo", [["undo", "lblUndo", "cmd_undo"]]],
     ["grpNotify", [["bell", "btnWatch", { watch: true }, "orange"]]],
-    ["grpAddons", [["update", "btnUpdates", { updates: true }, "green"]]],
   ]],
   ["tabSendReceive", [
     ["grpSendReceive", [
@@ -69,6 +68,7 @@ const TABS = [
       ["export-folder", "btnExportFolder", { tool: "exportFolder" }, "blue"],
     ]],
     ["grpSnippets", [["snippet", "btnSnippets", { options: true }, "purple"]]],
+    ["grpAddons", [["update", "btnUpdates", { updates: true }, "green"]]],
   ]],
   ["tabView", [
     ["grpLayout", [
