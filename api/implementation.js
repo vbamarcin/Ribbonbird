@@ -520,10 +520,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
           w
         ),
       request: patch => this.listeners.forEach(fire => fire.async(patch)),
-      openOptions: w =>
+      openOptions: (w, section) =>
         w.document.getElementById("tabmail").openTab("contentTab", {
-          // Uwaga: w tym zakresie nie ma obiektu URL.
-          url: this.extension.baseURI.resolve(this.extension.manifest.options_ui.page),
+          // Uwaga: w tym zakresie nie ma obiektu URL. #sekcja przewija do wybranego miejsca.
+          url:
+            this.extension.baseURI.resolve(this.extension.manifest.options_ui.page) +
+            (section ? "#" + section : ""),
         }),
     });
     if (ribbon) {

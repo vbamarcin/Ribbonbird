@@ -297,7 +297,7 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
       const row = html("div", "om-buttons");
       for (const [icon, label, action, color] of buttons) {
         const el = button("om-button");
-        el.title = t(label);
+        el.title = action.snippets ? t(label) + "\n" + t("tip_composeSnippets") : t(label);
         el.dataset.action = typeof action === "string" ? action : action.call || action.toggle || "snippets";
         if (color) {
           el.dataset.color = color;

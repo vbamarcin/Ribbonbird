@@ -53,11 +53,21 @@
   "secLayout": {
     "message": "Layout"
   },
-  "density": { "message": "List density" },
-  "densityHint": { "message": "Compact: two lines per message. Single line: everything in one row, with a preview after the subject." },
-  "density_comfortable": { "message": "Comfortable" },
-  "density_compact": { "message": "Compact" },
-  "density_dense": { "message": "Single line" },
+  "density": {
+    "message": "List density"
+  },
+  "densityHint": {
+    "message": "Compact: two lines per message. Single line: everything in one row, with a preview after the subject."
+  },
+  "density_comfortable": {
+    "message": "Comfortable"
+  },
+  "density_compact": {
+    "message": "Compact"
+  },
+  "density_dense": {
+    "message": "Single line"
+  },
   "compact": {
     "message": "Compact list"
   },
@@ -331,8 +341,12 @@
   "secMode": {
     "message": "Theme"
   },
-  "mode_auto": { "message": "Automatic" },
-  "modeHint": { "message": "Automatic follows the light or dark setting of your system." },
+  "mode_auto": {
+    "message": "Automatic"
+  },
+  "modeHint": {
+    "message": "Automatic follows the light or dark setting of your system."
+  },
   "mode_dark": {
     "message": "Dark"
   },
@@ -429,81 +443,231 @@
   "tabUnread": {
     "message": "Unread"
   },
-  "tabTools": { "message": "Tools" },
-  "grpCleanup": { "message": "Clean up" },
-  "grpExport": { "message": "Export" },
-  "grpSnippets": { "message": "Snippets" },
-  "btnDedupe": { "message": "Duplicates in this folder" },
-  "btnDedupeAll": { "message": "Duplicates everywhere" },
-  "btnExportSelected": { "message": "Save selected as…" },
-  "btnExportFolder": { "message": "Save folder as…" },
-  "btnSnippets": { "message": "Snippets" },
-  "btnSnippetsManage": { "message": "Edit snippets…" },
-  "snippetsNone": { "message": "No snippets yet" },
-  "toolsPickFolder": { "message": "Select a regular mail folder first." },
-  "toolsNoDupes": { "message": "No duplicate messages found. Messages are compared by their Message-ID header, inside one folder." },
-  "toolsDupConfirm": { "message": "Found {n} duplicate message(s) in {f} folder(s).\n\nMove them to Trash? One copy of each message is kept (the one with a star or tag, otherwise the oldest)." },
-  "toolsDupDone": { "message": "Moved {n} duplicate message(s) to Trash." },
-  "toolsNoTrash": { "message": "The account {account} has no Trash folder, so nothing was moved." },
-  "toolsReviewTitle": { "message": "Duplicates: check before removing" },
-  "toolsReviewHint": { "message": "The first copy of each group stays. Tick the copies to move to Trash. \"Content match\" compares the whole text of a copy, attachments included, with the copy that stays: 100% means identical character for character. Headers can differ even then (every copy has its own Received lines), and the last column names them. Copies with a match below 100% are not ticked for you." },
-  "toolsComparing": { "message": "Comparing the content of messages… {done} of {total}" },
-  "toolsCancel": { "message": "Cancel" },
-  "toolsKeep": { "message": "Stays" },
-  "toolsIdentical": { "message": "Identical (100%)" },
-  "toolsDiffers": { "message": "Content differs" },
-  "toolsUnknown": { "message": "Could not compare" },
-  "toolsCopies": { "message": "copies: {n}" },
-  "toolsNoSubject": { "message": "(no subject)" },
-  "toolsColFrom": { "message": "From" },
-  "toolsColDate": { "message": "Date" },
-  "toolsColSize": { "message": "Size" },
-  "toolsColMarks": { "message": "Marks" },
-  "toolsMoveSelected": { "message": "Move selected to Trash ({n})" },
-  "toolsSelectIdentical": { "message": "Select only identical" },
-  "toolsSelectNone": { "message": "Select none" },
-  "toolsBodySame": { "message": "Content 100% identical" },
-  "toolsBodyDiffers": { "message": "Content match {p}" },
-  "toolsColMatch": { "message": "Content match" },
-  "toolsColHeaders": { "message": "Headers" },
-  "toolsHeadersSame": { "message": "same" },
-  "toolsHeadersDiffer": { "message": "differ: {names}" },
-  "toolsFmt_eml": { "message": "EML: whole messages (.eml)" },
-  "toolsFmt_html": { "message": "HTML: readable pages (.html)" },
-  "toolsFmt_pdf": { "message": "PDF: documents (.pdf)" },
-  "toolsFmt_csv": { "message": "CSV: list for Excel (.csv)" },
-  "toolsExporting": { "message": "Saving messages… {done} of {total}" },
-  "toolsHdrFrom": { "message": "From" },
-  "toolsHdrTo": { "message": "To" },
-  "toolsHdrCc": { "message": "Cc" },
-  "toolsHdrDate": { "message": "Date" },
-  "toolsHdrAttachments": { "message": "Attachments" },
-  "toolsCsvFolder": { "message": "Folder" },
-  "toolsCsvDate": { "message": "Date" },
-  "toolsCsvFrom": { "message": "From" },
-  "toolsCsvTo": { "message": "To" },
-  "toolsCsvCc": { "message": "Cc" },
-  "toolsCsvSubject": { "message": "Subject" },
-  "toolsCsvSize": { "message": "Size (bytes)" },
-  "toolsCsvRead": { "message": "Read" },
-  "toolsCsvStarred": { "message": "Starred" },
-  "toolsCsvTags": { "message": "Tags" },
-  "toolsCsvAttachments": { "message": "Attachments" },
-  "toolsYes": { "message": "yes" },
-  "toolsNo": { "message": "no" },
-  "toolsCsvFileName": { "message": "messages" },
-  "toolsNothingToExport": { "message": "There are no messages to save." },
-  "toolsExportPick": { "message": "Choose a folder for {n} message file(s)" },
-  "toolsExportDone": { "message": "Saved {n} message(s) as {fmt} in:\n{dir}" },
-  "toolsError": { "message": "Something went wrong: {error}" },
-  "secSnippets": { "message": "Snippets" },
-  "snippetsHint": { "message": "Short texts you can insert into a message from the Snippets button in the compose window. Variables: {date}, {time}, {subject}, {to} (first recipient), {firstname} (their first name), {me} (your name), {email} (your address)." },
-  "snippetName": { "message": "Name" },
-  "snippetText": { "message": "Text" },
-  "snippetAdd": { "message": "Add a snippet" },
-  "snippetRemove": { "message": "Remove" },
-  "unreadMailbox": { "message": "Mailbox:" },
-  "unreadAllMailboxes": { "message": "All mailboxes" },
+  "tabTools": {
+    "message": "Tools"
+  },
+  "grpCleanup": {
+    "message": "Clean up"
+  },
+  "grpExport": {
+    "message": "Export"
+  },
+  "grpSnippets": {
+    "message": "Snippets"
+  },
+  "btnDedupe": {
+    "message": "Duplicates in this folder"
+  },
+  "btnDedupeAll": {
+    "message": "Duplicates everywhere"
+  },
+  "btnExportSelected": {
+    "message": "Save selected as…"
+  },
+  "btnExportFolder": {
+    "message": "Save folder as…"
+  },
+  "btnSnippets": {
+    "message": "Snippets"
+  },
+  "btnSnippetsManage": {
+    "message": "Edit snippets…"
+  },
+  "snippetsNone": {
+    "message": "No snippets yet"
+  },
+  "toolsPickFolder": {
+    "message": "Select a regular mail folder first."
+  },
+  "toolsNoDupes": {
+    "message": "No duplicate messages found. Messages are compared by their Message-ID header, inside one folder."
+  },
+  "toolsDupConfirm": {
+    "message": "Found {n} duplicate message(s) in {f} folder(s).\n\nMove them to Trash? One copy of each message is kept (the one with a star or tag, otherwise the oldest)."
+  },
+  "toolsDupDone": {
+    "message": "Moved {n} duplicate message(s) to Trash."
+  },
+  "toolsNoTrash": {
+    "message": "The account {account} has no Trash folder, so nothing was moved."
+  },
+  "toolsReviewTitle": {
+    "message": "Duplicates: check before removing"
+  },
+  "toolsReviewHint": {
+    "message": "The first copy of each group stays. Tick the copies to move to Trash. \"Content match\" compares the whole text of a copy, attachments included, with the copy that stays: 100% means identical character for character. Headers can differ even then (every copy has its own Received lines), and the last column names them. Copies with a match below 100% are not ticked for you."
+  },
+  "toolsComparing": {
+    "message": "Comparing the content of messages… {done} of {total}"
+  },
+  "toolsCancel": {
+    "message": "Cancel"
+  },
+  "toolsKeep": {
+    "message": "Stays"
+  },
+  "toolsIdentical": {
+    "message": "Identical (100%)"
+  },
+  "toolsDiffers": {
+    "message": "Content differs"
+  },
+  "toolsUnknown": {
+    "message": "Could not compare"
+  },
+  "toolsCopies": {
+    "message": "copies: {n}"
+  },
+  "toolsNoSubject": {
+    "message": "(no subject)"
+  },
+  "toolsColFrom": {
+    "message": "From"
+  },
+  "toolsColDate": {
+    "message": "Date"
+  },
+  "toolsColSize": {
+    "message": "Size"
+  },
+  "toolsColMarks": {
+    "message": "Marks"
+  },
+  "toolsMoveSelected": {
+    "message": "Move selected to Trash ({n})"
+  },
+  "toolsSelectIdentical": {
+    "message": "Select only identical"
+  },
+  "toolsSelectNone": {
+    "message": "Select none"
+  },
+  "toolsBodySame": {
+    "message": "Content 100% identical"
+  },
+  "toolsBodyDiffers": {
+    "message": "Content match {p}"
+  },
+  "toolsColMatch": {
+    "message": "Content match"
+  },
+  "toolsColHeaders": {
+    "message": "Headers"
+  },
+  "toolsHeadersSame": {
+    "message": "same"
+  },
+  "toolsHeadersDiffer": {
+    "message": "differ: {names}"
+  },
+  "toolsFmt_eml": {
+    "message": "EML: whole messages (.eml)"
+  },
+  "toolsFmt_html": {
+    "message": "HTML: readable pages (.html)"
+  },
+  "toolsFmt_pdf": {
+    "message": "PDF: documents (.pdf)"
+  },
+  "toolsFmt_csv": {
+    "message": "CSV: list for Excel (.csv)"
+  },
+  "toolsExporting": {
+    "message": "Saving messages… {done} of {total}"
+  },
+  "toolsHdrFrom": {
+    "message": "From"
+  },
+  "toolsHdrTo": {
+    "message": "To"
+  },
+  "toolsHdrCc": {
+    "message": "Cc"
+  },
+  "toolsHdrDate": {
+    "message": "Date"
+  },
+  "toolsHdrAttachments": {
+    "message": "Attachments"
+  },
+  "toolsCsvFolder": {
+    "message": "Folder"
+  },
+  "toolsCsvDate": {
+    "message": "Date"
+  },
+  "toolsCsvFrom": {
+    "message": "From"
+  },
+  "toolsCsvTo": {
+    "message": "To"
+  },
+  "toolsCsvCc": {
+    "message": "Cc"
+  },
+  "toolsCsvSubject": {
+    "message": "Subject"
+  },
+  "toolsCsvSize": {
+    "message": "Size (bytes)"
+  },
+  "toolsCsvRead": {
+    "message": "Read"
+  },
+  "toolsCsvStarred": {
+    "message": "Starred"
+  },
+  "toolsCsvTags": {
+    "message": "Tags"
+  },
+  "toolsCsvAttachments": {
+    "message": "Attachments"
+  },
+  "toolsYes": {
+    "message": "yes"
+  },
+  "toolsNo": {
+    "message": "no"
+  },
+  "toolsCsvFileName": {
+    "message": "messages"
+  },
+  "toolsNothingToExport": {
+    "message": "There are no messages to save."
+  },
+  "toolsExportPick": {
+    "message": "Choose a folder for {n} message file(s)"
+  },
+  "toolsExportDone": {
+    "message": "Saved {n} message(s) as {fmt} in:\n{dir}"
+  },
+  "toolsError": {
+    "message": "Something went wrong: {error}"
+  },
+  "secSnippets": {
+    "message": "Snippets"
+  },
+  "snippetsHint": {
+    "message": "Short texts you can insert into a message from the Snippets button in the compose window. Variables: {date}, {time}, {subject}, {to} (first recipient), {firstname} (their first name), {me} (your name), {email} (your address)."
+  },
+  "snippetName": {
+    "message": "Name"
+  },
+  "snippetText": {
+    "message": "Text"
+  },
+  "snippetAdd": {
+    "message": "Add a snippet"
+  },
+  "snippetRemove": {
+    "message": "Remove"
+  },
+  "unreadMailbox": {
+    "message": "Mailbox:"
+  },
+  "unreadAllMailboxes": {
+    "message": "All mailboxes"
+  },
   "unreadFolderName": {
     "message": "All unread"
   },
@@ -741,62 +905,226 @@
   "btnSaveAs": {
     "message": "Save as"
   },
-  "storageTitle": { "message": "Mailbox storage" },
-  "storageOf": { "message": "{used} of {limit}" },
-  "storageDisk": { "message": "{size} on disk" },
-  "storageDiskImap": { "message": "{size} on disk · limit unknown" },
-  "storageTipQuota": { "message": "Free: {free}. Limit reported by the mail server; local copy on disk: {disk}. Click to show the largest folders." },
-  "storageTipNoQuota": { "message": "This server does not report a quota, so this is the size of the local copy on disk, not of the whole mailbox. Click to show the largest folders." },
-  "storageTipDisk": { "message": "Size of the mail files on disk. Click to show the largest folders." },
-  "storageWidget": { "message": "Mailbox storage widget" },
-  "storageWidgetHint": { "message": "Shows used space under the folder tree: the quota from the server when it reports one, otherwise the size on disk." },
-  "btnLargest": { "message": "Largest messages" },
-  "btnCleanup": { "message": "Clean up threads" },
-  "btnQuickSteps": { "message": "Quick steps" },
-  "toolsLargestTitle": { "message": "Largest messages" },
-  "toolsLargestHint": { "message": "The heaviest messages in all accounts (without Trash and Junk). Tick the ones you no longer need. You can save them as files first." },
-  "toolsLargestTotal": { "message": "{n} messages checked, the {top} largest add up to {size}." },
-  "toolsScanning": { "message": "Scanning folders…" },
-  "toolsScanningFolder": { "message": "{folder}\n{n} messages checked" },
-  "toolsNothingFound": { "message": "No messages found." },
-  "toolsColSubject": { "message": "Subject" },
-  "toolsColFolder": { "message": "Folder" },
-  "toolsColAtt": { "message": "Att." },
-  "toolsColContained": { "message": "Contained in" },
-  "toolsSelectAll": { "message": "Select all" },
-  "toolsSaveEml": { "message": "Save selected as EML…" },
-  "toolsTrashSelected": { "message": "Move selected to Trash ({n}, {size})" },
-  "toolsTrashConfirm": { "message": "Click again: move {n} ({size}) to Trash" },
-  "toolsClose": { "message": "Close" },
-  "toolsMovedDone": { "message": "Moved {n} message(s) to Trash." },
-  "toolsSavedDone": { "message": "Saved {n} file(s) in {dir}" },
-  "toolsCleanupTitle": { "message": "Clean up threads" },
-  "toolsCleanupHint": { "message": "These messages are quoted in full in a newer reply of the same thread, so removing them loses no text. Starred or tagged messages are not ticked. Nothing is deleted for good: they go to Trash." },
-  "toolsCleanupThread": { "message": "Selected thread" },
-  "toolsCleanupFolder": { "message": "Whole folder" },
-  "toolsCleanupReading": { "message": "Reading messages… {done} of {total}" },
-  "toolsCleanupNone": { "message": "Nothing to clean up: no message is fully contained in a newer reply." },
-  "toolsCleanupContained": { "message": "the reply of {date}" },
-  "toolsCleanupCapped": { "message": "Only the first {n} messages of threads were read, the rest of the folder was skipped." },
-  "toolsPickMessage": { "message": "Select a message in the thread first." },
-  "quickEmpty": { "message": "No quick steps yet" },
-  "quickSettings": { "message": "Quick steps settings…" },
-  "quickNoSelection": { "message": "Select at least one message first." },
-  "quickNoFolder": { "message": "The target folder of this quick step no longer exists." },
-  "quickDone": { "message": "{n} message(s)" },
-  "secQuick": { "message": "Quick steps" },
-  "quickHint": { "message": "One click on the Home tab runs several actions on the selected messages: mark as read, star, tag and move." },
-  "quickName": { "message": "Name" },
-  "quickRead": { "message": "Mark as read" },
-  "quickFlag": { "message": "Star" },
-  "quickTag": { "message": "Tag" },
-  "quickMove": { "message": "Move to" },
-  "quickNone": { "message": "(none)" },
-  "quickTrash": { "message": "Trash" },
-  "quickAdd": { "message": "Add a quick step" },
-  "storageAlert": { "message": "Warn when a mailbox is almost full" },
-  "storageAlertHint": { "message": "A popup appears when a mailbox passes 90% of its quota. Click it to find the largest messages." },
-  "storageAlertTitle": { "message": "Mailbox almost full" },
-  "storageAlertText": { "message": "{account}: {p}% used, {free} free.\nClick to find the largest messages." },
-  "toolsInThread": { "message": "{n} in thread" }
+  "storageTitle": {
+    "message": "Mailbox storage"
+  },
+  "storageOf": {
+    "message": "{used} of {limit}"
+  },
+  "storageDisk": {
+    "message": "{size} on disk"
+  },
+  "storageDiskImap": {
+    "message": "{size} on disk · limit unknown"
+  },
+  "storageTipQuota": {
+    "message": "Free: {free}. Limit reported by the mail server; local copy on disk: {disk}. Click to show the largest folders."
+  },
+  "storageTipNoQuota": {
+    "message": "This server does not report a quota, so this is the size of the local copy on disk, not of the whole mailbox. Click to show the largest folders."
+  },
+  "storageTipDisk": {
+    "message": "Size of the mail files on disk. Click to show the largest folders."
+  },
+  "storageWidget": {
+    "message": "Mailbox storage widget"
+  },
+  "storageWidgetHint": {
+    "message": "Shows used space under the folder tree: the quota from the server when it reports one, otherwise the size on disk."
+  },
+  "btnLargest": {
+    "message": "Largest messages"
+  },
+  "btnCleanup": {
+    "message": "Clean up threads"
+  },
+  "btnQuickSteps": {
+    "message": "Quick steps"
+  },
+  "toolsLargestTitle": {
+    "message": "Largest messages"
+  },
+  "toolsLargestHint": {
+    "message": "The heaviest messages in all accounts (without Trash and Junk). Tick the ones you no longer need. You can save them as files first."
+  },
+  "toolsLargestTotal": {
+    "message": "{n} messages checked, the {top} largest add up to {size}."
+  },
+  "toolsScanning": {
+    "message": "Scanning folders…"
+  },
+  "toolsScanningFolder": {
+    "message": "{folder}\n{n} messages checked"
+  },
+  "toolsNothingFound": {
+    "message": "No messages found."
+  },
+  "toolsColSubject": {
+    "message": "Subject"
+  },
+  "toolsColFolder": {
+    "message": "Folder"
+  },
+  "toolsColAtt": {
+    "message": "Att."
+  },
+  "toolsColContained": {
+    "message": "Contained in"
+  },
+  "toolsSelectAll": {
+    "message": "Select all"
+  },
+  "toolsSaveEml": {
+    "message": "Save selected as EML…"
+  },
+  "toolsTrashSelected": {
+    "message": "Move selected to Trash ({n}, {size})"
+  },
+  "toolsTrashConfirm": {
+    "message": "Click again: move {n} ({size}) to Trash"
+  },
+  "toolsClose": {
+    "message": "Close"
+  },
+  "toolsMovedDone": {
+    "message": "Moved {n} message(s) to Trash."
+  },
+  "toolsSavedDone": {
+    "message": "Saved {n} file(s) in {dir}"
+  },
+  "toolsCleanupTitle": {
+    "message": "Clean up threads"
+  },
+  "toolsCleanupHint": {
+    "message": "These messages are quoted in full in a newer reply of the same thread, so removing them loses no text. Starred or tagged messages are not ticked. Nothing is deleted for good: they go to Trash."
+  },
+  "toolsCleanupThread": {
+    "message": "Selected thread"
+  },
+  "toolsCleanupFolder": {
+    "message": "Whole folder"
+  },
+  "toolsCleanupReading": {
+    "message": "Reading messages… {done} of {total}"
+  },
+  "toolsCleanupNone": {
+    "message": "Nothing to clean up: no message is fully contained in a newer reply."
+  },
+  "toolsCleanupContained": {
+    "message": "the reply of {date}"
+  },
+  "toolsCleanupCapped": {
+    "message": "Only the first {n} messages of threads were read, the rest of the folder was skipped."
+  },
+  "toolsPickMessage": {
+    "message": "Select a message in the thread first."
+  },
+  "quickEmpty": {
+    "message": "No quick steps yet"
+  },
+  "quickSettings": {
+    "message": "Quick steps settings…"
+  },
+  "quickNoSelection": {
+    "message": "Select at least one message first."
+  },
+  "quickNoFolder": {
+    "message": "The target folder of this quick step no longer exists."
+  },
+  "quickDone": {
+    "message": "{n} message(s)"
+  },
+  "secQuick": {
+    "message": "Quick steps"
+  },
+  "quickHint": {
+    "message": "One click on the Home tab runs several actions on the selected messages: mark as read, star, tag and move."
+  },
+  "quickName": {
+    "message": "Name"
+  },
+  "quickRead": {
+    "message": "Mark as read"
+  },
+  "quickFlag": {
+    "message": "Star"
+  },
+  "quickTag": {
+    "message": "Tag"
+  },
+  "quickMove": {
+    "message": "Move to"
+  },
+  "quickNone": {
+    "message": "(none)"
+  },
+  "quickTrash": {
+    "message": "Trash"
+  },
+  "quickAdd": {
+    "message": "Add a quick step"
+  },
+  "storageAlert": {
+    "message": "Warn when a mailbox is almost full"
+  },
+  "storageAlertHint": {
+    "message": "A popup appears when a mailbox passes 90% of its quota. Click it to find the largest messages."
+  },
+  "storageAlertTitle": {
+    "message": "Mailbox almost full"
+  },
+  "storageAlertText": {
+    "message": "{account}: {p}% used, {free} free.\nClick to find the largest messages."
+  },
+  "toolsInThread": {
+    "message": "{n} in thread"
+  },
+  "tip_btnDedupe": {
+    "message": "Finds copies of the same message in this folder (same Message-ID) and lets you review them before anything goes to the Trash."
+  },
+  "tip_btnDedupeAll": {
+    "message": "The same duplicate check, run over every folder of every account."
+  },
+  "tip_btnLargest": {
+    "message": "Lists the heaviest messages of all accounts, so you can save them as EML and move them to the Trash to free space."
+  },
+  "tip_btnCleanup": {
+    "message": "Offers older messages of a thread whose whole text is already quoted in a newer reply. The newest message always stays."
+  },
+  "tip_btnExportSelected": {
+    "message": "Saves the selected messages to a folder you choose, as EML, HTML, PDF or a CSV list for Excel."
+  },
+  "tip_btnExportFolder": {
+    "message": "Saves every message of the current folder, as EML, HTML, PDF or a CSV list for Excel."
+  },
+  "tip_btnSnippets": {
+    "message": "Opens the settings where you write your ready-made texts. You insert them from the Snippets button in the compose window."
+  },
+  "tip_btnWatch": {
+    "message": "Pick folders that should show a pop-up when a new message arrives in them. They get a bell in the folder tree."
+  },
+  "tip_btnUpdates": {
+    "message": "Checks all your add-ons for new versions and updates them in one click. The number shows how many are waiting."
+  },
+  "tip_btnQuickSteps": {
+    "message": "Runs your own set of actions on the selected messages in one click: mark as read, star, tag, move. Create them in the settings."
+  },
+  "tip_btnLightBody": {
+    "message": "Shows the message text on a light page even in the dark theme, for mail written with dark text."
+  },
+  "tip_btnCompact": {
+    "message": "Rewrites the folder file without deleted messages, which frees disk space."
+  },
+  "tip_tipMode": {
+    "message": "Dark, light, or Automatic, which follows the system setting. Click to switch."
+  },
+  "tip_tipDensity": {
+    "message": "How tightly the message list is packed: Comfortable, Compact or Single line. Click to switch."
+  },
+  "tip_tipAccent": {
+    "message": "Pick the accent color of the whole interface."
+  },
+  "tip_composeSnippets": {
+    "message": "Inserts a ready-made text at the cursor. Variables such as {date} or {firstname} are filled in. Write your snippets in the settings."
+  }
 }

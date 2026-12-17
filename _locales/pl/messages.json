@@ -53,11 +53,21 @@
   "secLayout": {
     "message": "Układ"
   },
-  "density": { "message": "Gęstość listy" },
-  "densityHint": { "message": "Kompaktowa: dwa wiersze na wiadomość. Jeden wiersz: wszystko w jednej linii, z podglądem po temacie." },
-  "density_comfortable": { "message": "Wygodna" },
-  "density_compact": { "message": "Kompaktowa" },
-  "density_dense": { "message": "Jeden wiersz" },
+  "density": {
+    "message": "Gęstość listy"
+  },
+  "densityHint": {
+    "message": "Kompaktowa: dwa wiersze na wiadomość. Jeden wiersz: wszystko w jednej linii, z podglądem po temacie."
+  },
+  "density_comfortable": {
+    "message": "Wygodna"
+  },
+  "density_compact": {
+    "message": "Kompaktowa"
+  },
+  "density_dense": {
+    "message": "Jeden wiersz"
+  },
   "compact": {
     "message": "Kompaktowa lista"
   },
@@ -331,8 +341,12 @@
   "secMode": {
     "message": "Motyw"
   },
-  "mode_auto": { "message": "Automatyczny" },
-  "modeHint": { "message": "Automatyczny podąża za jasnym lub ciemnym ustawieniem systemu." },
+  "mode_auto": {
+    "message": "Automatyczny"
+  },
+  "modeHint": {
+    "message": "Automatyczny podąża za jasnym lub ciemnym ustawieniem systemu."
+  },
   "mode_dark": {
     "message": "Ciemny"
   },
@@ -429,81 +443,231 @@
   "tabUnread": {
     "message": "Nieprzeczytane"
   },
-  "tabTools": { "message": "Narzędzia" },
-  "grpCleanup": { "message": "Porządkowanie" },
-  "grpExport": { "message": "Eksport" },
-  "grpSnippets": { "message": "Fragmenty" },
-  "btnDedupe": { "message": "Duplikaty w folderze" },
-  "btnDedupeAll": { "message": "Duplikaty wszędzie" },
-  "btnExportSelected": { "message": "Zapisz zaznaczone jako…" },
-  "btnExportFolder": { "message": "Zapisz folder jako…" },
-  "btnSnippets": { "message": "Fragmenty" },
-  "btnSnippetsManage": { "message": "Edytuj fragmenty…" },
-  "snippetsNone": { "message": "Nie ma jeszcze fragmentów" },
-  "toolsPickFolder": { "message": "Najpierw wybierz zwykły folder poczty." },
-  "toolsNoDupes": { "message": "Nie znaleziono duplikatów. Wiadomości porównujemy po nagłówku Message-ID, w obrębie jednego folderu." },
-  "toolsDupConfirm": { "message": "Znaleziono duplikatów: {n}, w liczbie folderów: {f}.\n\nPrzenieść je do Kosza? Z każdej wiadomości zostaje jedna kopia (ta z gwiazdką lub etykietą, a poza tym najstarsza)." },
-  "toolsDupDone": { "message": "Przeniesiono do Kosza duplikatów: {n}." },
-  "toolsNoTrash": { "message": "Konto {account} nie ma folderu Kosz, więc nic nie przeniesiono." },
-  "toolsReviewTitle": { "message": "Duplikaty: sprawdź przed usunięciem" },
-  "toolsReviewHint": { "message": "Pierwsza kopia z każdej grupy zostaje. Zaznacz kopie do przeniesienia do Kosza. „Zgodność treści” porównuje cały tekst kopii, razem z załącznikami, z kopią, która zostaje: 100% oznacza identyczną treść znak w znak. Nagłówki mogą się różnić nawet wtedy (każda kopia ma własne linie Received), a ostatnia kolumna je wymienia. Kopie ze zgodnością poniżej 100% nie są zaznaczane za Ciebie." },
-  "toolsComparing": { "message": "Porównuję treść wiadomości… {done} z {total}" },
-  "toolsCancel": { "message": "Anuluj" },
-  "toolsKeep": { "message": "Zostaje" },
-  "toolsIdentical": { "message": "Identyczne (100%)" },
-  "toolsDiffers": { "message": "Treść się różni" },
-  "toolsUnknown": { "message": "Nie udało się porównać" },
-  "toolsCopies": { "message": "kopii: {n}" },
-  "toolsNoSubject": { "message": "(bez tematu)" },
-  "toolsColFrom": { "message": "Od" },
-  "toolsColDate": { "message": "Data" },
-  "toolsColSize": { "message": "Rozmiar" },
-  "toolsColMarks": { "message": "Oznaczenia" },
-  "toolsMoveSelected": { "message": "Przenieś zaznaczone do Kosza ({n})" },
-  "toolsSelectIdentical": { "message": "Zaznacz tylko identyczne" },
-  "toolsSelectNone": { "message": "Odznacz wszystko" },
-  "toolsBodySame": { "message": "Treść identyczna w 100%" },
-  "toolsBodyDiffers": { "message": "Zgodność treści {p}" },
-  "toolsColMatch": { "message": "Zgodność treści" },
-  "toolsColHeaders": { "message": "Nagłówki" },
-  "toolsHeadersSame": { "message": "takie same" },
-  "toolsHeadersDiffer": { "message": "różne: {names}" },
-  "toolsFmt_eml": { "message": "EML: całe wiadomości (.eml)" },
-  "toolsFmt_html": { "message": "HTML: czytelne strony (.html)" },
-  "toolsFmt_pdf": { "message": "PDF: dokumenty (.pdf)" },
-  "toolsFmt_csv": { "message": "CSV: lista dla Excela (.csv)" },
-  "toolsExporting": { "message": "Zapisuję wiadomości… {done} z {total}" },
-  "toolsHdrFrom": { "message": "Od" },
-  "toolsHdrTo": { "message": "Do" },
-  "toolsHdrCc": { "message": "DW" },
-  "toolsHdrDate": { "message": "Data" },
-  "toolsHdrAttachments": { "message": "Załączniki" },
-  "toolsCsvFolder": { "message": "Folder" },
-  "toolsCsvDate": { "message": "Data" },
-  "toolsCsvFrom": { "message": "Od" },
-  "toolsCsvTo": { "message": "Do" },
-  "toolsCsvCc": { "message": "DW" },
-  "toolsCsvSubject": { "message": "Temat" },
-  "toolsCsvSize": { "message": "Rozmiar (bajty)" },
-  "toolsCsvRead": { "message": "Przeczytana" },
-  "toolsCsvStarred": { "message": "Z gwiazdką" },
-  "toolsCsvTags": { "message": "Etykiety" },
-  "toolsCsvAttachments": { "message": "Załączniki" },
-  "toolsYes": { "message": "tak" },
-  "toolsNo": { "message": "nie" },
-  "toolsCsvFileName": { "message": "wiadomosci" },
-  "toolsNothingToExport": { "message": "Nie ma wiadomości do zapisania." },
-  "toolsExportPick": { "message": "Wybierz folder na pliki wiadomości ({n})" },
-  "toolsExportDone": { "message": "Zapisano wiadomości ({fmt}): {n}\nKatalog:\n{dir}" },
-  "toolsError": { "message": "Coś poszło nie tak: {error}" },
-  "secSnippets": { "message": "Fragmenty tekstu" },
-  "snippetsHint": { "message": "Krótkie teksty wstawiane do wiadomości przyciskiem Fragmenty w oknie pisania. Zmienne: {date} (data), {time} (godzina), {subject} (temat), {to} (pierwszy adresat), {firstname} (jego imię), {me} (Twoje imię i nazwisko), {email} (Twój adres)." },
-  "snippetName": { "message": "Nazwa" },
-  "snippetText": { "message": "Treść" },
-  "snippetAdd": { "message": "Dodaj fragment" },
-  "snippetRemove": { "message": "Usuń" },
-  "unreadMailbox": { "message": "Skrzynka:" },
-  "unreadAllMailboxes": { "message": "Wszystkie skrzynki" },
+  "tabTools": {
+    "message": "Narzędzia"
+  },
+  "grpCleanup": {
+    "message": "Porządkowanie"
+  },
+  "grpExport": {
+    "message": "Eksport"
+  },
+  "grpSnippets": {
+    "message": "Fragmenty"
+  },
+  "btnDedupe": {
+    "message": "Duplikaty w folderze"
+  },
+  "btnDedupeAll": {
+    "message": "Duplikaty wszędzie"
+  },
+  "btnExportSelected": {
+    "message": "Zapisz zaznaczone jako…"
+  },
+  "btnExportFolder": {
+    "message": "Zapisz folder jako…"
+  },
+  "btnSnippets": {
+    "message": "Fragmenty"
+  },
+  "btnSnippetsManage": {
+    "message": "Edytuj fragmenty…"
+  },
+  "snippetsNone": {
+    "message": "Nie ma jeszcze fragmentów"
+  },
+  "toolsPickFolder": {
+    "message": "Najpierw wybierz zwykły folder poczty."
+  },
+  "toolsNoDupes": {
+    "message": "Nie znaleziono duplikatów. Wiadomości porównujemy po nagłówku Message-ID, w obrębie jednego folderu."
+  },
+  "toolsDupConfirm": {
+    "message": "Znaleziono duplikatów: {n}, w liczbie folderów: {f}.\n\nPrzenieść je do Kosza? Z każdej wiadomości zostaje jedna kopia (ta z gwiazdką lub etykietą, a poza tym najstarsza)."
+  },
+  "toolsDupDone": {
+    "message": "Przeniesiono do Kosza duplikatów: {n}."
+  },
+  "toolsNoTrash": {
+    "message": "Konto {account} nie ma folderu Kosz, więc nic nie przeniesiono."
+  },
+  "toolsReviewTitle": {
+    "message": "Duplikaty: sprawdź przed usunięciem"
+  },
+  "toolsReviewHint": {
+    "message": "Pierwsza kopia z każdej grupy zostaje. Zaznacz kopie do przeniesienia do Kosza. „Zgodność treści” porównuje cały tekst kopii, razem z załącznikami, z kopią, która zostaje: 100% oznacza identyczną treść znak w znak. Nagłówki mogą się różnić nawet wtedy (każda kopia ma własne linie Received), a ostatnia kolumna je wymienia. Kopie ze zgodnością poniżej 100% nie są zaznaczane za Ciebie."
+  },
+  "toolsComparing": {
+    "message": "Porównuję treść wiadomości… {done} z {total}"
+  },
+  "toolsCancel": {
+    "message": "Anuluj"
+  },
+  "toolsKeep": {
+    "message": "Zostaje"
+  },
+  "toolsIdentical": {
+    "message": "Identyczne (100%)"
+  },
+  "toolsDiffers": {
+    "message": "Treść się różni"
+  },
+  "toolsUnknown": {
+    "message": "Nie udało się porównać"
+  },
+  "toolsCopies": {
+    "message": "kopii: {n}"
+  },
+  "toolsNoSubject": {
+    "message": "(bez tematu)"
+  },
+  "toolsColFrom": {
+    "message": "Od"
+  },
+  "toolsColDate": {
+    "message": "Data"
+  },
+  "toolsColSize": {
+    "message": "Rozmiar"
+  },
+  "toolsColMarks": {
+    "message": "Oznaczenia"
+  },
+  "toolsMoveSelected": {
+    "message": "Przenieś zaznaczone do Kosza ({n})"
+  },
+  "toolsSelectIdentical": {
+    "message": "Zaznacz tylko identyczne"
+  },
+  "toolsSelectNone": {
+    "message": "Odznacz wszystko"
+  },
+  "toolsBodySame": {
+    "message": "Treść identyczna w 100%"
+  },
+  "toolsBodyDiffers": {
+    "message": "Zgodność treści {p}"
+  },
+  "toolsColMatch": {
+    "message": "Zgodność treści"
+  },
+  "toolsColHeaders": {
+    "message": "Nagłówki"
+  },
+  "toolsHeadersSame": {
+    "message": "takie same"
+  },
+  "toolsHeadersDiffer": {
+    "message": "różne: {names}"
+  },
+  "toolsFmt_eml": {
+    "message": "EML: całe wiadomości (.eml)"
+  },
+  "toolsFmt_html": {
+    "message": "HTML: czytelne strony (.html)"
+  },
+  "toolsFmt_pdf": {
+    "message": "PDF: dokumenty (.pdf)"
+  },
+  "toolsFmt_csv": {
+    "message": "CSV: lista dla Excela (.csv)"
+  },
+  "toolsExporting": {
+    "message": "Zapisuję wiadomości… {done} z {total}"
+  },
+  "toolsHdrFrom": {
+    "message": "Od"
+  },
+  "toolsHdrTo": {
+    "message": "Do"
+  },
+  "toolsHdrCc": {
+    "message": "DW"
+  },
+  "toolsHdrDate": {
+    "message": "Data"
+  },
+  "toolsHdrAttachments": {
+    "message": "Załączniki"
+  },
+  "toolsCsvFolder": {
+    "message": "Folder"
+  },
+  "toolsCsvDate": {
+    "message": "Data"
+  },
+  "toolsCsvFrom": {
+    "message": "Od"
+  },
+  "toolsCsvTo": {
+    "message": "Do"
+  },
+  "toolsCsvCc": {
+    "message": "DW"
+  },
+  "toolsCsvSubject": {
+    "message": "Temat"
+  },
+  "toolsCsvSize": {
+    "message": "Rozmiar (bajty)"
+  },
+  "toolsCsvRead": {
+    "message": "Przeczytana"
+  },
+  "toolsCsvStarred": {
+    "message": "Z gwiazdką"
+  },
+  "toolsCsvTags": {
+    "message": "Etykiety"
+  },
+  "toolsCsvAttachments": {
+    "message": "Załączniki"
+  },
+  "toolsYes": {
+    "message": "tak"
+  },
+  "toolsNo": {
+    "message": "nie"
+  },
+  "toolsCsvFileName": {
+    "message": "wiadomosci"
+  },
+  "toolsNothingToExport": {
+    "message": "Nie ma wiadomości do zapisania."
+  },
+  "toolsExportPick": {
+    "message": "Wybierz folder na pliki wiadomości ({n})"
+  },
+  "toolsExportDone": {
+    "message": "Zapisano wiadomości ({fmt}): {n}\nKatalog:\n{dir}"
+  },
+  "toolsError": {
+    "message": "Coś poszło nie tak: {error}"
+  },
+  "secSnippets": {
+    "message": "Fragmenty tekstu"
+  },
+  "snippetsHint": {
+    "message": "Krótkie teksty wstawiane do wiadomości przyciskiem Fragmenty w oknie pisania. Zmienne: {date} (data), {time} (godzina), {subject} (temat), {to} (pierwszy adresat), {firstname} (jego imię), {me} (Twoje imię i nazwisko), {email} (Twój adres)."
+  },
+  "snippetName": {
+    "message": "Nazwa"
+  },
+  "snippetText": {
+    "message": "Treść"
+  },
+  "snippetAdd": {
+    "message": "Dodaj fragment"
+  },
+  "snippetRemove": {
+    "message": "Usuń"
+  },
+  "unreadMailbox": {
+    "message": "Skrzynka:"
+  },
+  "unreadAllMailboxes": {
+    "message": "Wszystkie skrzynki"
+  },
   "unreadFolderName": {
     "message": "Wszystkie nieprzeczytane"
   },
@@ -741,62 +905,226 @@
   "btnSaveAs": {
     "message": "Zapisz jako"
   },
-  "storageTitle": { "message": "Zajętość poczty" },
-  "storageOf": { "message": "{used} z {limit}" },
-  "storageDisk": { "message": "{size} na dysku" },
-  "storageDiskImap": { "message": "{size} na dysku · limit nieznany" },
-  "storageTipQuota": { "message": "Wolne: {free}. Limit podany przez serwer poczty; lokalna kopia na dysku: {disk}. Kliknij, aby zobaczyć największe foldery." },
-  "storageTipNoQuota": { "message": "Ten serwer nie podaje kwoty, więc to rozmiar lokalnej kopii na dysku, a nie całej skrzynki. Kliknij, aby zobaczyć największe foldery." },
-  "storageTipDisk": { "message": "Rozmiar plików poczty na dysku. Kliknij, aby zobaczyć największe foldery." },
-  "storageWidget": { "message": "Widget zajętości poczty" },
-  "storageWidgetHint": { "message": "Pokazuje zajęte miejsce pod drzewem folderów: kwotę z serwera, jeśli ją podaje, a w przeciwnym razie rozmiar na dysku." },
-  "btnLargest": { "message": "Największe wiadomości" },
-  "btnCleanup": { "message": "Czyszczenie wątków" },
-  "btnQuickSteps": { "message": "Szybkie kroki" },
-  "toolsLargestTitle": { "message": "Największe wiadomości" },
-  "toolsLargestHint": { "message": "Najcięższe wiadomości ze wszystkich kont (bez Kosza i Spamu). Zaznacz te, których już nie potrzebujesz. Wcześniej możesz zapisać je jako pliki." },
-  "toolsLargestTotal": { "message": "Sprawdzono {n} wiadomości, {top} największych zajmuje razem {size}." },
-  "toolsScanning": { "message": "Przeglądam foldery…" },
-  "toolsScanningFolder": { "message": "{folder}\nSprawdzono wiadomości: {n}" },
-  "toolsNothingFound": { "message": "Nie znaleziono wiadomości." },
-  "toolsColSubject": { "message": "Temat" },
-  "toolsColFolder": { "message": "Folder" },
-  "toolsColAtt": { "message": "Zał." },
-  "toolsColContained": { "message": "Zawarta w" },
-  "toolsSelectAll": { "message": "Zaznacz wszystkie" },
-  "toolsSaveEml": { "message": "Zapisz zaznaczone jako EML…" },
-  "toolsTrashSelected": { "message": "Przenieś zaznaczone do Kosza ({n}, {size})" },
-  "toolsTrashConfirm": { "message": "Kliknij ponownie: przenieś {n} ({size}) do Kosza" },
-  "toolsClose": { "message": "Zamknij" },
-  "toolsMovedDone": { "message": "Przeniesiono do Kosza wiadomości: {n}." },
-  "toolsSavedDone": { "message": "Zapisano plików: {n} w {dir}" },
-  "toolsCleanupTitle": { "message": "Czyszczenie wątków" },
-  "toolsCleanupHint": { "message": "Te wiadomości są w całości zacytowane w nowszej odpowiedzi z tego samego wątku, więc ich usunięcie nie gubi tekstu. Oflagowane lub otagowane nie są zaznaczone. Nic nie jest kasowane na stałe: trafiają do Kosza." },
-  "toolsCleanupThread": { "message": "Zaznaczony wątek" },
-  "toolsCleanupFolder": { "message": "Cały folder" },
-  "toolsCleanupReading": { "message": "Czytam wiadomości… {done} z {total}" },
-  "toolsCleanupNone": { "message": "Nie ma czego czyścić: żadna wiadomość nie jest w całości zawarta w nowszej odpowiedzi." },
-  "toolsCleanupContained": { "message": "odpowiedzi z {date}" },
-  "toolsCleanupCapped": { "message": "Przeczytano tylko pierwsze {n} wiadomości z wątków, resztę folderu pominięto." },
-  "toolsPickMessage": { "message": "Najpierw zaznacz wiadomość z wątku." },
-  "quickEmpty": { "message": "Brak szybkich kroków" },
-  "quickSettings": { "message": "Ustawienia szybkich kroków…" },
-  "quickNoSelection": { "message": "Najpierw zaznacz co najmniej jedną wiadomość." },
-  "quickNoFolder": { "message": "Folder docelowy tego szybkiego kroku już nie istnieje." },
-  "quickDone": { "message": "Wiadomości: {n}" },
-  "secQuick": { "message": "Szybkie kroki" },
-  "quickHint": { "message": "Jedno kliknięcie na karcie Narzędzia główne wykonuje kilka akcji na zaznaczonych wiadomościach: oznacza jako przeczytane, daje gwiazdkę, etykietę i przenosi." },
-  "quickName": { "message": "Nazwa" },
-  "quickRead": { "message": "Oznacz jako przeczytane" },
-  "quickFlag": { "message": "Gwiazdka" },
-  "quickTag": { "message": "Etykieta" },
-  "quickMove": { "message": "Przenieś do" },
-  "quickNone": { "message": "(brak)" },
-  "quickTrash": { "message": "Kosz" },
-  "quickAdd": { "message": "Dodaj szybki krok" },
-  "storageAlert": { "message": "Ostrzegaj, gdy skrzynka jest prawie pełna" },
-  "storageAlertHint": { "message": "Dymek pojawia się, gdy skrzynka przekroczy 90% kwoty. Kliknij go, aby znaleźć największe wiadomości." },
-  "storageAlertTitle": { "message": "Skrzynka prawie pełna" },
-  "storageAlertText": { "message": "{account}: zajęte {p}%, wolne {free}.\nKliknij, aby znaleźć największe wiadomości." },
-  "toolsInThread": { "message": "{n} w wątku" }
+  "storageTitle": {
+    "message": "Zajętość poczty"
+  },
+  "storageOf": {
+    "message": "{used} z {limit}"
+  },
+  "storageDisk": {
+    "message": "{size} na dysku"
+  },
+  "storageDiskImap": {
+    "message": "{size} na dysku · limit nieznany"
+  },
+  "storageTipQuota": {
+    "message": "Wolne: {free}. Limit podany przez serwer poczty; lokalna kopia na dysku: {disk}. Kliknij, aby zobaczyć największe foldery."
+  },
+  "storageTipNoQuota": {
+    "message": "Ten serwer nie podaje kwoty, więc to rozmiar lokalnej kopii na dysku, a nie całej skrzynki. Kliknij, aby zobaczyć największe foldery."
+  },
+  "storageTipDisk": {
+    "message": "Rozmiar plików poczty na dysku. Kliknij, aby zobaczyć największe foldery."
+  },
+  "storageWidget": {
+    "message": "Widget zajętości poczty"
+  },
+  "storageWidgetHint": {
+    "message": "Pokazuje zajęte miejsce pod drzewem folderów: kwotę z serwera, jeśli ją podaje, a w przeciwnym razie rozmiar na dysku."
+  },
+  "btnLargest": {
+    "message": "Największe wiadomości"
+  },
+  "btnCleanup": {
+    "message": "Czyszczenie wątków"
+  },
+  "btnQuickSteps": {
+    "message": "Szybkie kroki"
+  },
+  "toolsLargestTitle": {
+    "message": "Największe wiadomości"
+  },
+  "toolsLargestHint": {
+    "message": "Najcięższe wiadomości ze wszystkich kont (bez Kosza i Spamu). Zaznacz te, których już nie potrzebujesz. Wcześniej możesz zapisać je jako pliki."
+  },
+  "toolsLargestTotal": {
+    "message": "Sprawdzono {n} wiadomości, {top} największych zajmuje razem {size}."
+  },
+  "toolsScanning": {
+    "message": "Przeglądam foldery…"
+  },
+  "toolsScanningFolder": {
+    "message": "{folder}\nSprawdzono wiadomości: {n}"
+  },
+  "toolsNothingFound": {
+    "message": "Nie znaleziono wiadomości."
+  },
+  "toolsColSubject": {
+    "message": "Temat"
+  },
+  "toolsColFolder": {
+    "message": "Folder"
+  },
+  "toolsColAtt": {
+    "message": "Zał."
+  },
+  "toolsColContained": {
+    "message": "Zawarta w"
+  },
+  "toolsSelectAll": {
+    "message": "Zaznacz wszystkie"
+  },
+  "toolsSaveEml": {
+    "message": "Zapisz zaznaczone jako EML…"
+  },
+  "toolsTrashSelected": {
+    "message": "Przenieś zaznaczone do Kosza ({n}, {size})"
+  },
+  "toolsTrashConfirm": {
+    "message": "Kliknij ponownie: przenieś {n} ({size}) do Kosza"
+  },
+  "toolsClose": {
+    "message": "Zamknij"
+  },
+  "toolsMovedDone": {
+    "message": "Przeniesiono do Kosza wiadomości: {n}."
+  },
+  "toolsSavedDone": {
+    "message": "Zapisano plików: {n} w {dir}"
+  },
+  "toolsCleanupTitle": {
+    "message": "Czyszczenie wątków"
+  },
+  "toolsCleanupHint": {
+    "message": "Te wiadomości są w całości zacytowane w nowszej odpowiedzi z tego samego wątku, więc ich usunięcie nie gubi tekstu. Oflagowane lub otagowane nie są zaznaczone. Nic nie jest kasowane na stałe: trafiają do Kosza."
+  },
+  "toolsCleanupThread": {
+    "message": "Zaznaczony wątek"
+  },
+  "toolsCleanupFolder": {
+    "message": "Cały folder"
+  },
+  "toolsCleanupReading": {
+    "message": "Czytam wiadomości… {done} z {total}"
+  },
+  "toolsCleanupNone": {
+    "message": "Nie ma czego czyścić: żadna wiadomość nie jest w całości zawarta w nowszej odpowiedzi."
+  },
+  "toolsCleanupContained": {
+    "message": "odpowiedzi z {date}"
+  },
+  "toolsCleanupCapped": {
+    "message": "Przeczytano tylko pierwsze {n} wiadomości z wątków, resztę folderu pominięto."
+  },
+  "toolsPickMessage": {
+    "message": "Najpierw zaznacz wiadomość z wątku."
+  },
+  "quickEmpty": {
+    "message": "Brak szybkich kroków"
+  },
+  "quickSettings": {
+    "message": "Ustawienia szybkich kroków…"
+  },
+  "quickNoSelection": {
+    "message": "Najpierw zaznacz co najmniej jedną wiadomość."
+  },
+  "quickNoFolder": {
+    "message": "Folder docelowy tego szybkiego kroku już nie istnieje."
+  },
+  "quickDone": {
+    "message": "Wiadomości: {n}"
+  },
+  "secQuick": {
+    "message": "Szybkie kroki"
+  },
+  "quickHint": {
+    "message": "Jedno kliknięcie na karcie Narzędzia główne wykonuje kilka akcji na zaznaczonych wiadomościach: oznacza jako przeczytane, daje gwiazdkę, etykietę i przenosi."
+  },
+  "quickName": {
+    "message": "Nazwa"
+  },
+  "quickRead": {
+    "message": "Oznacz jako przeczytane"
+  },
+  "quickFlag": {
+    "message": "Gwiazdka"
+  },
+  "quickTag": {
+    "message": "Etykieta"
+  },
+  "quickMove": {
+    "message": "Przenieś do"
+  },
+  "quickNone": {
+    "message": "(brak)"
+  },
+  "quickTrash": {
+    "message": "Kosz"
+  },
+  "quickAdd": {
+    "message": "Dodaj szybki krok"
+  },
+  "storageAlert": {
+    "message": "Ostrzegaj, gdy skrzynka jest prawie pełna"
+  },
+  "storageAlertHint": {
+    "message": "Dymek pojawia się, gdy skrzynka przekroczy 90% kwoty. Kliknij go, aby znaleźć największe wiadomości."
+  },
+  "storageAlertTitle": {
+    "message": "Skrzynka prawie pełna"
+  },
+  "storageAlertText": {
+    "message": "{account}: zajęte {p}%, wolne {free}.\nKliknij, aby znaleźć największe wiadomości."
+  },
+  "toolsInThread": {
+    "message": "{n} w wątku"
+  },
+  "tip_btnDedupe": {
+    "message": "Szuka kopii tej samej wiadomości w tym folderze (ten sam Message-ID) i pozwala je przejrzeć, zanim cokolwiek trafi do Kosza."
+  },
+  "tip_btnDedupeAll": {
+    "message": "To samo wyszukiwanie duplikatów, ale we wszystkich folderach wszystkich kont."
+  },
+  "tip_btnLargest": {
+    "message": "Pokazuje najcięższe wiadomości ze wszystkich kont. Możesz je zapisać jako EML i przenieść do Kosza, żeby zwolnić miejsce."
+  },
+  "tip_btnCleanup": {
+    "message": "Proponuje starsze wiadomości z wątku, których cały tekst jest już zacytowany w nowszej odpowiedzi. Najnowsza zawsze zostaje."
+  },
+  "tip_btnExportSelected": {
+    "message": "Zapisuje zaznaczone wiadomości do wybranego katalogu jako EML, HTML, PDF albo listę CSV do Excela."
+  },
+  "tip_btnExportFolder": {
+    "message": "Zapisuje wszystkie wiadomości z bieżącego folderu jako EML, HTML, PDF albo listę CSV do Excela."
+  },
+  "tip_btnSnippets": {
+    "message": "Otwiera ustawienia, w których tworzysz gotowe teksty. Wstawiasz je przyciskiem Fragmenty w oknie pisania wiadomości."
+  },
+  "tip_btnWatch": {
+    "message": "Wybierasz foldery, które mają pokazywać dymek po nadejściu nowej wiadomości. W drzewie folderów dostają dzwoneczek."
+  },
+  "tip_btnUpdates": {
+    "message": "Sprawdza wszystkie dodatki pod kątem nowych wersji i aktualizuje je jednym kliknięciem. Liczba pokazuje, ile czeka."
+  },
+  "tip_btnQuickSteps": {
+    "message": "Wykonuje Twój zestaw akcji na zaznaczonych wiadomościach jednym kliknięciem: przeczytane, gwiazdka, etykieta, przeniesienie. Tworzysz je w ustawieniach."
+  },
+  "tip_btnLightBody": {
+    "message": "Pokazuje treść wiadomości na jasnym tle także w ciemnym motywie, dla maili pisanych ciemnym tekstem."
+  },
+  "tip_btnCompact": {
+    "message": "Przepisuje plik folderu bez usuniętych wiadomości, co zwalnia miejsce na dysku."
+  },
+  "tip_tipMode": {
+    "message": "Ciemny, jasny albo Automatyczny, który idzie za ustawieniem systemu. Kliknij, by przełączyć."
+  },
+  "tip_tipDensity": {
+    "message": "Jak gęsta jest lista wiadomości: Wygodna, Kompaktowa albo Jeden wiersz. Kliknij, by przełączyć."
+  },
+  "tip_tipAccent": {
+    "message": "Wybierz kolor przewodni całego interfejsu."
+  },
+  "tip_composeSnippets": {
+    "message": "Wstawia gotowy tekst w miejscu kursora. Zmienne, takie jak {data} czy {imie}, są uzupełniane. Fragmenty tworzysz w ustawieniach."
+  }
 }

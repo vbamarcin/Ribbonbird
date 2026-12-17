@@ -69,7 +69,7 @@ const TABS = [
       ["export", "btnExportSelected", { menu: "selected" }, "blue"],
       ["export-folder", "btnExportFolder", { menu: "folder" }, "blue"],
     ]],
-    ["grpSnippets", [["snippet", "btnSnippets", { options: true }, "purple"]]],
+    ["grpSnippets", [["snippet", "btnSnippets", { options: "snippetsSection" }, "purple"]]],
     ["grpNotify", [["bell", "btnWatch", { watch: true }, "orange"]]],
     ["grpAddons", [["update", "btnUpdates", { updates: true }, "green"]]],
   ]],
@@ -95,9 +95,13 @@ const TABS = [
   ]],
 ];
 
+// Przyciski z dłuższym opisem w podpowiedzi (klucz tip_<etykieta> w tłumaczeniach).
+const TIPPED = new Set(["btnDedupe", "btnDedupeAll", "btnLargest", "btnCleanup", "btnExportSelected", "btnExportFolder", "btnSnippets", "btnWatch", "btnUpdates", "btnQuickSteps", "btnLightBody", "btnCompact"]);
+
 this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates, watch, tools }) {
   const doc = win.document;
   const body = doc.getElementById("tabmail-container");
+  const tip = (title, key) => (title ? title + "\n" : "") + t("tip_" + key);
   const tabmail = doc.getElementById("tabmail");
   if (!body || !tabmail) {
     return null;
@@ -167,7 +171,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     } else if (action.watch) {
       showWatch(anchor);
     } else if (action.quick) {
-      tools.showQuickMenu(win, anchor, t, getSettings().quickSteps || [], () => openOptions(win), (name, text) =>
+      tools.showQuickMenu(win, anchor, t, getSettings().quickSteps || [], () => openOptions(win, "quickSection"), (name, text) =>
         watch.alert(name, text)
       );
     } else if (action.cleanup) {
@@ -181,7 +185,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     } else if (action.toggle) {
       request({ [action.toggle]: !getSettings()[action.toggle] });
     } else if (action.options) {
-      openOptions(win);
+      openOptions(win, action.options === true ? "" : action.options);
     }
     schedule();
   };
@@ -266,7 +270,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       const row = html("div", "om-buttons");
       for (const [icon, label, action, color] of buttons) {
         const el = button("om-button");
-        el.title = t(label);
+        el.title = TIPPED.has(label) ? tip(t(label), label) : t(label);
         el.dataset.action =
           typeof action === "string"
             ? action
@@ -557,7 +561,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     updateBadge.textContent = count > 99 ? "99+" : count;
     updateBadge.hidden = !count;
     const button = updateBadge.parentElement;
-    button.title = count ? `${t("btnUpdates")}: ${count}` : t("btnUpdates");
+    button.title = tip(count ? `${t("btnUpdates")}: ${count}` : t("btnUpdates"), "btnUpdates");
   };
   syncUpdates();
 
@@ -566,11 +570,12 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     const settings = getSettings();
     const chosen = settings.modeSetting || settings.mode;
     mode.replaceChildren(icon({ auto: "auto", light: "sun", dark: "moon" }[chosen]));
-    mode.title = `${t("secMode")}: ${t(`mode_${chosen}`)}`;
+    mode.title = tip(`${t("secMode")}: ${t(`mode_${chosen}`)}`, "tipMode");
     mode.setAttribute("aria-label", mode.title);
     density.replaceChildren(icon(`density-${settings.density}`));
-    density.title = `${t("density")}: ${t(`density_${settings.density}`)}`;
+    density.title = tip(`${t("density")}: ${t(`density_${settings.density}`)}`, "tipDensity");
     density.setAttribute("aria-label", density.title);
+    palette.title = tip(t("secAccent"), "tipAccent");
     palette.setAttribute("aria-label", palette.title);
     for (const swatch of swatches.children) {
       swatch.setAttribute("aria-checked", swatch.dataset.color === settings.chosenAccent);
