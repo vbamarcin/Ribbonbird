@@ -1,6 +1,12 @@
 ## What's new
 
-- The add-on updates button moved from the Home tab to the **Tools** tab, which also leaves more room on Home.
+- **Export mail in four formats.** On the Tools tab, "Save selected as…" and "Save folder as…" now open a menu:
+  - **EML:** the whole messages, as before.
+  - **HTML:** one readable page per message, with sender, recipients, date and the list of attachments. Scripts and remote content are switched off, so the file loads nothing from the internet.
+  - **PDF:** one document per message (A4, no browser header and footer).
+  - **CSV:** one list for Excel with folder, date, sender, recipients, subject, size, read, starred, tags and attachments. UTF-8, so Polish letters open correctly; cells that would be read as a formula are made safe.
+  A progress box with a Cancel button shows while it saves.
+- Images embedded in a message are not included in HTML and PDF, and the HTML/PDF body is the HTML (or plain text) part of the message.
 
 ## Install
 

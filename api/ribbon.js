@@ -64,8 +64,8 @@ const TABS = [
       ["dedupe-all", "btnDedupeAll", { tool: "dupAll" }, "orange"],
     ]],
     ["grpExport", [
-      ["export", "btnExportSelected", { tool: "exportSelected" }, "blue"],
-      ["export-folder", "btnExportFolder", { tool: "exportFolder" }, "blue"],
+      ["export", "btnExportSelected", { menu: "selected" }, "blue"],
+      ["export-folder", "btnExportFolder", { menu: "folder" }, "blue"],
     ]],
     ["grpSnippets", [["snippet", "btnSnippets", { options: true }, "purple"]]],
     ["grpAddons", [["update", "btnUpdates", { updates: true }, "green"]]],
@@ -163,6 +163,8 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       doc.getElementById(action.click)?.click();
     } else if (action.watch) {
       showWatch(anchor);
+    } else if (action.menu) {
+      tools.showFormatMenu(win, anchor, t, action.menu);
     } else if (action.tool) {
       tools.run(action.tool, win, t);
     } else if (action.updates) {
@@ -258,7 +260,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
         el.dataset.action =
           typeof action === "string"
             ? action
-            : action.popup || action.click || action.call || action.value || action.toggle || action.tool || (action.updates ? "updates" : action.watch ? "watch" : "options");
+            : action.popup || action.click || action.call || action.value || action.toggle || action.tool || (action.menu ? "export-" + action.menu : "") || (action.updates ? "updates" : action.watch ? "watch" : "options");
         if (color) {
           el.dataset.color = color;
         }

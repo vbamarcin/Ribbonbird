@@ -199,25 +199,340 @@ this.toolsTools = {
     return { body, headers };
   },
 
+  // Nazwa pliku: "data temat", z numerem przy powtórzeniach.
+  fileBase(hdr, used) {
+    const date = new Date(hdr.date / 1000);
+    const day = isNaN(date) ? "0000-00-00" : date.toISOString().slice(0, 10);
+    const base = `${day} ${this.safeName(hdr.mime2DecodedSubject) || "(bez tematu)"}`;
+    let name = base;
+    for (let n = 2; used.has(name.toLowerCase()); n++) {
+      name = `${base} (${n})`;
+    }
+    used.add(name.toLowerCase());
+    return name;
+  },
+
   // Zapisuje wiadomości jako pliki .eml w katalogu dir (ścieżka). Zwraca
-  // liczbę zapisanych plików.
+  // liczbę zapisanych.
   async exportMessages(hdrs, dir, msgWindow) {
     await IOUtils.makeDirectory(dir, { ignoreExisting: true });
     const used = new Set();
     let saved = 0;
     for (const hdr of hdrs) {
-      const date = new Date(hdr.date / 1000);
-      const day = isNaN(date) ? "0000-00-00" : date.toISOString().slice(0, 10);
-      const base = `${day} ${this.safeName(hdr.mime2DecodedSubject) || "(bez tematu)"}`;
-      let name = base;
-      for (let n = 2; used.has(name.toLowerCase()); n++) {
-        name = `${base} (${n})`;
-      }
-      used.add(name.toLowerCase());
-      await this.saveTo(hdr, PathUtils.join(dir, name + ".eml"), msgWindow);
+      await this.saveTo(hdr, PathUtils.join(dir, this.fileBase(hdr, used) + ".eml"), msgWindow);
       saved++;
     }
     return saved;
+  },
+
+  // ---- eksport do HTML, PDF i CSV --------------------------------------------
+
+  escapeHtml(text) {
+    return String(text ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  },
+
+  mimeOf(hdr) {
+    const { MsgHdrToMimeMessage } = ChromeUtils.importESModule(
+      "resource:///modules/gloda/MimeMessage.sys.mjs"
+    );
+    return new Promise((resolve, reject) => {
+      try {
+        MsgHdrToMimeMessage(hdr, null, (h, mime) => (mime ? resolve(mime) : reject(new Error("mime"))), true, {
+          saneBodySize: true,
+        });
+      } catch (e) {
+        reject(e);
+      }
+    });
+  },
+
+  // Treść (HTML albo zwykły tekst) i nazwy załączników z drzewa MIME.
+  bodyAndAttachments(mime) {
+    let html = null;
+    let text = null;
+    const attachments = [];
+    const walk = part => {
+      const type = (part.contentType || "").toLowerCase();
+      const disposition = part.headers?.["content-disposition"]?.[0] || "";
+      const named = part.name || /filename\*?=/i.test(disposition);
+      if (/^attachment/i.test(disposition) || (named && !part.parts?.length && !/^multipart/.test(type) && type !== "message/rfc822")) {
+        attachments.push(part.name || (disposition.match(/filename\*?=\s*"?([^";]+)/i) || [])[1] || type);
+        return;
+      }
+      if (type === "text/html" && html === null && part.body) {
+        html = part.body;
+      } else if (type === "text/plain" && text === null && part.body) {
+        text = part.body;
+      }
+      for (const child of part.parts || []) {
+        walk(child);
+      }
+    };
+    walk(mime);
+    return { html, text, attachments };
+  },
+
+  // Samodzielna strona HTML z jednej wiadomości. Skrypty i zdalna zawartość
+  // są wyłączone (nagłówek CSP), więc plik nic nie ładuje z internetu.
+  async buildHtml(hdr, t) {
+    const mime = await this.mimeOf(hdr);
+    const { html, text, attachments } = this.bodyAndAttachments(mime);
+    const esc = v => this.escapeHtml(v);
+    let body;
+    if (html) {
+      body = html
+        .replace(/<(script|iframe|object|embed|base)\b[\s\S]*?(<\/\1\s*>|$)/gi, "")
+        .replace(/<(script|iframe|object|embed|base)\b[^>]*>/gi, "")
+        .replace(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh[^>]*>/gi, "");
+    } else {
+      body = `<pre style="white-space:pre-wrap;font:inherit">${esc(text || "")}</pre>`;
+    }
+    const date = new Date(hdr.date / 1000);
+    const row = (key, value) => (value ? `<div><span class="k">${esc(t(key))}</span>${esc(value)}</div>` : "");
+    const cc = this.decoded(hdr.ccList);
+    return `<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<title>${esc(hdr.mime2DecodedSubject)}</title>
+<style>body{font:14px/1.45 "Segoe UI",Arial,sans-serif;margin:24px;color:#111}
+.hdr{border-bottom:1px solid #bbb;padding-bottom:10px;margin-bottom:16px}
+.hdr h2{margin:0 0 8px;font-size:1.3em}.k{display:inline-block;min-width:90px;color:#666}
+img{max-width:100%}</style></head><body>
+<div class="hdr"><h2>${esc(hdr.mime2DecodedSubject)}</h2>
+${row("toolsHdrFrom", hdr.mime2DecodedAuthor)}${row("toolsHdrTo", hdr.mime2DecodedRecipients)}${row("toolsHdrCc", cc)}${row("toolsHdrDate", isNaN(date) ? "" : date.toLocaleString())}${row("toolsHdrAttachments", attachments.join(", "))}
+</div>
+<div class="body">${body}</div>
+</body></html>`;
+  },
+
+  decoded(value) {
+    if (!value) {
+      return "";
+    }
+    try {
+      return MailServices.mimeConverter.decodeMimeHeader(value, null, false, true);
+    } catch (e) {
+      return value;
+    }
+  },
+
+  tagNames(hdr) {
+    const keys = hdr.getStringProperty("keywords").split(/\s+/).filter(Boolean);
+    const all = new Map(MailServices.tags.getAllTags().map(tag => [tag.key, tag.tag]));
+    return keys.map(key => all.get(key)).filter(Boolean).join(", ");
+  },
+
+  // CSV, który Excel otwiera od razu (UTF-8 z BOM, średnik w polskim Excelu).
+  buildCsv(hdrs, t) {
+    const english = Services.locale.appLocaleAsBCP47.startsWith("en");
+    const sep = english ? "," : ";";
+    const cell = value => {
+      let text = String(value ?? "");
+      // Komórka zaczynająca się od = + - @ byłaby w Excelu formułą.
+      if (/^[=+\-@\t\r]/.test(text)) {
+        text = "'" + text;
+      }
+      return /["\r\n;,]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    };
+    const yes = v => t(v ? "toolsYes" : "toolsNo");
+    const stamp = d =>
+      isNaN(d)
+        ? ""
+        : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ` +
+          `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    const lines = [
+      ["toolsCsvFolder", "toolsCsvDate", "toolsCsvFrom", "toolsCsvTo", "toolsCsvCc", "toolsCsvSubject", "toolsCsvSize",
+        "toolsCsvRead", "toolsCsvStarred", "toolsCsvTags", "toolsCsvAttachments"].map(key => cell(t(key))).join(sep),
+    ];
+    for (const hdr of hdrs) {
+      lines.push(
+        [
+          hdr.folder.localizedName || hdr.folder.name,
+          stamp(new Date(hdr.date / 1000)),
+          hdr.mime2DecodedAuthor,
+          hdr.mime2DecodedRecipients,
+          this.decoded(hdr.ccList),
+          hdr.mime2DecodedSubject,
+          hdr.messageSize,
+          yes(hdr.isRead),
+          yes(hdr.isFlagged),
+          this.tagNames(hdr),
+          yes(hdr.flags & Ci.nsMsgMessageFlags.Attachment),
+        ].map(cell).join(sep)
+      );
+    }
+    return "﻿" + lines.join("\r\n") + "\r\n";
+  },
+
+  // Tło karty, z której drukujemy do PDF (Thunderbird nie ma innego sposobu
+  // na wydruk do pliku bez okna dialogowego). Karta nie przejmuje fokusu.
+  async openPrinter(win) {
+    const tabmail = win.document.getElementById("tabmail");
+    const tab = tabmail.openTab("contentTab", { url: "about:blank", background: true });
+    await new Promise(resolve => win.setTimeout(resolve, 1200));
+    return { win, tabmail, tab, browser: tab.browser };
+  },
+
+  async printPdf(printer, html, path) {
+    const spec = "data:text/html;charset=utf-8," + encodeURIComponent(html);
+    const { browser, win } = printer;
+    // Czekamy, aż strona się naprawdę załaduje (z zabezpieczeniem na brak sygnału).
+    await new Promise(resolve => {
+      let timer = null;
+      const listener = {
+        QueryInterface: ChromeUtils.generateQI(["nsIWebProgressListener", "nsISupportsWeakReference"]),
+        onStateChange(progress, request, flags) {
+          const done = Ci.nsIWebProgressListener.STATE_STOP | Ci.nsIWebProgressListener.STATE_IS_WINDOW;
+          if ((flags & done) === done) {
+            finish();
+          }
+        },
+      };
+      const finish = () => {
+        win.clearTimeout(timer);
+        try {
+          browser.removeProgressListener(listener);
+        } catch (e) {
+          // już zdjęty
+        }
+        resolve();
+      };
+      browser.addProgressListener(listener, Ci.nsIWebProgress.NOTIFY_STATE_WINDOW);
+      timer = win.setTimeout(finish, 20000);
+      browser.fixupAndLoadURIString(spec, {
+        triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal(),
+      });
+    });
+    await new Promise(resolve => win.setTimeout(resolve, 250));
+    const settings = Cc["@mozilla.org/gfx/printsettings-service;1"]
+      .getService(Ci.nsIPrintSettingsService)
+      .createNewPrintSettings();
+    const set = (key, value) => {
+      try {
+        settings[key] = value;
+      } catch (e) {
+        // ustawienie nieznane w tej wersji Thunderbirda
+      }
+    };
+    set("outputDestination", Ci.nsIPrintSettings.kOutputDestinationFile);
+    set("toFileName", path);
+    set("outputFormat", Ci.nsIPrintSettings.kOutputFormatPDF);
+    set("printSilent", true);
+    set("paperSizeUnit", Ci.nsIPrintSettings.kPaperSizeInches);
+    set("paperWidth", 8.27);
+    set("paperHeight", 11.69);
+    for (const key of ["headerStrLeft", "headerStrCenter", "headerStrRight", "footerStrLeft", "footerStrCenter", "footerStrRight"]) {
+      set(key, ""); // bez adresu strony, daty i numerów w nagłówku i stopce
+    }
+    set("printBGColors", true);
+    set("printBGImages", true);
+    await browser.browsingContext.print(settings);
+  },
+
+  closePrinter(printer) {
+    try {
+      printer.tabmail.closeTab(printer.tab);
+    } catch (e) {
+      // karta już zamknięta
+    }
+  },
+
+  // Pasek postępu z przyciskiem Anuluj. Zwraca { update(text), cancelled, close() }.
+  progress(win, title, text, cancelLabel) {
+    const doc = win.document;
+    const html = (tag, className, content) => {
+      const el = doc.createElementNS("http://www.w3.org/1999/xhtml", tag);
+      el.className = className || "";
+      if (content !== undefined) {
+        el.textContent = content;
+      }
+      return el;
+    };
+    const overlay = html("div", "om-review");
+    const style = html("style");
+    style.textContent = `.om-review { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: rgb(0 0 0 / .55); font: message-box; }
+      .om-review-box { width: min(520px, 92vw); border-radius: 10px; background: Canvas; color: CanvasText; padding: 16px 18px; box-shadow: 0 20px 60px rgb(0 0 0 / .5); border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); }
+      .om-review-box h2 { margin: 0 0 6px; font-size: 1.2em; } .om-review-box p { margin: 0 0 12px; opacity: .8; overflow-wrap: anywhere; }
+      .om-review-box button { padding: 6px 14px; border-radius: 6px; border: 1px solid color-mix(in srgb, CanvasText 30%, transparent); background: color-mix(in srgb, CanvasText 8%, Canvas); color: inherit; font: inherit; cursor: pointer; float: right; }`;
+    const line = html("p", "", text);
+    const box = html("div", "om-review-box");
+    const stop = html("button", "", cancelLabel);
+    const state = { cancelled: false };
+    stop.addEventListener("click", () => (state.cancelled = true));
+    box.append(html("h2", "", title), line, stop, html("div", "", ""));
+    overlay.append(style, box);
+    doc.documentElement.append(overlay);
+    return {
+      state,
+      update: value => (line.textContent = value),
+      close: () => overlay.remove(),
+    };
+  },
+
+  // Zapisuje wiadomości w wybranym formacie. Zwraca liczbę zapisanych.
+  async exportAs(format, hdrs, dir, ctx) {
+    const { win, t } = ctx;
+    await IOUtils.makeDirectory(dir, { ignoreExisting: true });
+    const bar = this.progress(
+      win, t("tabTools"), fill(t("toolsExporting"), { done: 0, total: hdrs.length }), t("toolsCancel")
+    );
+    let printer = null;
+    let saved = 0;
+    try {
+      if (format === "csv") {
+        const folderName = this.safeName(hdrs[0].folder.localizedName || hdrs[0].folder.name) || "messages";
+        const same = hdrs.every(h => h.folder === hdrs[0].folder);
+        const name = same ? folderName : t("toolsCsvFileName");
+        await IOUtils.writeUTF8(PathUtils.join(dir, name + ".csv"), this.buildCsv(hdrs, t));
+        return hdrs.length;
+      }
+      if (format === "pdf") {
+        printer = await this.openPrinter(win);
+      }
+      const used = new Set();
+      for (const hdr of hdrs) {
+        if (bar.state.cancelled) {
+          break;
+        }
+        const base = this.fileBase(hdr, used);
+        if (format === "eml") {
+          await this.saveTo(hdr, PathUtils.join(dir, base + ".eml"), win.msgWindow);
+        } else if (format === "html") {
+          await IOUtils.writeUTF8(PathUtils.join(dir, base + ".html"), await this.buildHtml(hdr, t));
+        } else if (format === "pdf") {
+          await this.printPdf(printer, await this.buildHtml(hdr, t), PathUtils.join(dir, base + ".pdf"));
+        }
+        saved++;
+        bar.update(fill(t("toolsExporting"), { done: saved, total: hdrs.length }));
+      }
+      return saved;
+    } finally {
+      if (printer) {
+        this.closePrinter(printer);
+      }
+      bar.close();
+    }
+  },
+
+  // Menu wyboru formatu pod przyciskiem na wstążce.
+  showFormatMenu(win, anchor, t, scope) {
+    const doc = win.document;
+    doc.getElementById("om-export-menu")?.remove();
+    const popup = doc.createXULElement("menupopup");
+    popup.id = "om-export-menu";
+    for (const format of ["eml", "html", "pdf", "csv"]) {
+      const item = doc.createXULElement("menuitem");
+      item.setAttribute("label", t("toolsFmt_" + format));
+      item.dataset.format = format;
+      item.addEventListener("command", () => this.run("export", win, t, { scope, format }));
+      popup.append(item);
+    }
+    (doc.getElementById("mainPopupSet") || doc.documentElement).append(popup);
+    popup.openPopup(anchor, { position: "after_start" });
   },
 
   pickFolder(win, title) {
@@ -499,7 +814,7 @@ this.toolsTools = {
     return win.document.getElementById("tabmail").currentAbout3Pane;
   },
 
-  async run(name, win, t) {
+  async run(name, win, t, extra = {}) {
     const title = t("tabTools");
     try {
       if (name === "dupFolder" || name === "dupAll") {
@@ -525,11 +840,12 @@ this.toolsTools = {
           const moved = await this.trash(chosen, win.msgWindow);
           await this.inform(win, title, fill(t("toolsDupDone"), { n: moved }));
         }
-      } else if (name === "exportSelected" || name === "exportFolder") {
+      } else if (name === "export") {
+        const { scope, format } = extra;
         const pane = this.currentPane(win);
         let hdrs;
         let subdir = "";
-        if (name === "exportSelected") {
+        if (scope === "selected") {
           hdrs = pane?.gDBView?.getSelectedMsgHdrs?.() || [];
         } else {
           const folder = pane?.gFolder;
@@ -549,8 +865,8 @@ this.toolsTools = {
           return;
         }
         const dir = subdir ? PathUtils.join(chosen, subdir) : chosen;
-        const saved = await this.exportMessages(hdrs, dir, win.msgWindow);
-        await this.inform(win, title, fill(t("toolsExportDone"), { n: saved, dir }));
+        const saved = await this.exportAs(format, hdrs, dir, { win, t });
+        await this.inform(win, title, fill(t("toolsExportDone"), { n: saved, dir, fmt: format.toUpperCase() }));
       }
     } catch (e) {
       console.error("ribbonbird tools:", e);
