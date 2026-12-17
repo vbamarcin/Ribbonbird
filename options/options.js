@@ -159,12 +159,117 @@ function build() {
     document.querySelector("#snippetList .snippet:last-child input")?.focus();
   });
 
+  setupAi();
+
   document.getElementById("quickAdd").addEventListener("click", () => {
     save({ quickSteps: [...settings.quickSteps, { name: "", markRead: false, flag: false, tag: "", moveTo: "" }] });
     buildQuick();
   });
 
   document.getElementById("reset").addEventListener("click", () => save({ ...DEFAULTS }));
+}
+
+// Asystent AI: dostawca, model, klucz (w menedżerze haseł) i style przepisywania.
+let aiProviders = [];
+async function setupAi() {
+  const $ = id => document.getElementById(id);
+  aiProviders = await browser.ribbonbird.aiProviders().catch(() => []);
+  for (const p of aiProviders) {
+    const option = document.createElement("option");
+    option.value = p.id;
+    option.textContent = p.name;
+    $("aiProvider").append(option);
+  }
+  $("aiProvider").addEventListener("change", () => {
+    save({ aiProvider: $("aiProvider").value });
+    showProvider();
+  });
+  $("aiModel").addEventListener("change", () =>
+    save({ aiModels: { ...settings.aiModels, [settings.aiProvider]: $("aiModel").value } })
+  );
+  $("aiUrl").addEventListener("change", () => save({ aiOllamaUrl: $("aiUrl").value }));
+  $("aiKeySave").addEventListener("click", async () => {
+    if ($("aiKey").value.trim()) {
+      await browser.ribbonbird.aiSetKey(settings.aiProvider, $("aiKey").value);
+      $("aiKey").value = "";
+      showProvider();
+    }
+  });
+  $("aiKeyRemove").addEventListener("click", async () => {
+    await browser.ribbonbird.aiSetKey(settings.aiProvider, "");
+    showProvider();
+  });
+  $("aiTest").addEventListener("click", async () => {
+    $("aiTestResult").textContent = msg("aiWorking");
+    const error = await browser.ribbonbird.aiTest(settings.aiProvider, $("aiModel").value, settings.aiOllamaUrl);
+    $("aiTestResult").textContent = error ? `${msg("aiError")} ${error}` : msg("aiTestOk");
+  });
+  $("aiStyleAdd").addEventListener("click", () => {
+    save({ aiStyles: [...aiStyles(), { name: "", prompt: "" }] });
+    buildAiStyles();
+  });
+  showProvider();
+  buildAiStyles();
+}
+
+async function showProvider() {
+  const $ = id => document.getElementById(id);
+  const p = aiProviders.find(item => item.id === settings.aiProvider) || aiProviders[0];
+  if (!p) {
+    return;
+  }
+  $("aiProvider").value = p.id;
+  $("aiModel").value = settings.aiModels[p.id] || "";
+  $("aiModel").placeholder = p.model;
+  $("aiUrl").value = settings.aiOllamaUrl;
+  $("aiUrlRow").hidden = p.id !== "ollama";
+  $("aiKeyRow").hidden = $("aiKeySave").hidden = $("aiKeyRemove").hidden = p.noKey;
+  $("aiTestResult").textContent = "";
+  const saved = !p.noKey && (await browser.ribbonbird.aiHasKey(p.id));
+  $("aiKeyState").textContent = msg(saved ? "aiKeySaved" : "aiKeyMissing");
+}
+
+// Własne style zastępują domyślne dopiero po pierwszej zmianie.
+const aiStyles = () =>
+  settings.aiStyles.length
+    ? settings.aiStyles
+    : ["Formal", "Short", "Casual", "Fix"].map(key => ({ name: msg("aiStyle" + key), prompt: msg("aiPrompt" + key) }));
+
+function buildAiStyles() {
+  const list = document.getElementById("aiStyleList");
+  list.replaceChildren();
+  const collect = () =>
+    save({
+      aiStyles: [...list.querySelectorAll(".snippet")].map(row => ({
+        name: row.querySelector("input").value,
+        prompt: row.querySelector("textarea").value,
+      })),
+    });
+  aiStyles().forEach((style, index) => {
+    const row = document.createElement("div");
+    row.className = "snippet";
+    const name = document.createElement("input");
+    name.type = "text";
+    name.value = style.name;
+    name.placeholder = msg("aiStyleName");
+    name.setAttribute("aria-label", msg("aiStyleName"));
+    const prompt = document.createElement("textarea");
+    prompt.rows = 2;
+    prompt.value = style.prompt;
+    prompt.placeholder = msg("aiStylePrompt");
+    prompt.setAttribute("aria-label", msg("aiStylePrompt"));
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = msg("snippetRemove");
+    remove.addEventListener("click", () => {
+      save({ aiStyles: aiStyles().filter((_, i) => i !== index) });
+      buildAiStyles();
+    });
+    name.addEventListener("change", collect);
+    prompt.addEventListener("change", collect);
+    row.append(name, prompt, remove);
+    list.append(row);
+  });
 }
 
 // Fragmenty tekstu: lista wierszy (nazwa + treść), zapisywana przy każdej zmianie.

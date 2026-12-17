@@ -25,6 +25,11 @@ const DEFAULTS = {
   snippets: [],
   quickSteps: [],
   storageAlert: true,
+  aiEnabled: false,
+  aiProvider: "openai",
+  aiModels: {},
+  aiOllamaUrl: "http://localhost:11434/v1",
+  aiStyles: [],
 };
 
 const ACCENTS = {
@@ -128,6 +133,22 @@ function normalizeSettings(stored) {
       tag: typeof item.tag === "string" ? item.tag.slice(0, 100) : "",
       moveTo: typeof item.moveTo === "string" ? item.moveTo.slice(0, 2000) : "",
     }));
+  // Asystent AI: domyślnie wyłączony; klucze są w menedżerze haseł, nie tutaj.
+  if (typeof s.aiProvider !== "string" || !/^[a-z]{2,20}$/.test(s.aiProvider)) {
+    s.aiProvider = DEFAULTS.aiProvider;
+  }
+  s.aiModels = Object.fromEntries(
+    Object.entries(s.aiModels && typeof s.aiModels === "object" ? s.aiModels : {})
+      .filter(([, model]) => typeof model === "string")
+      .map(([provider, model]) => [provider, model.trim().slice(0, 100)])
+  );
+  if (typeof s.aiOllamaUrl !== "string" || !/^https?:\/\//i.test(s.aiOllamaUrl)) {
+    s.aiOllamaUrl = DEFAULTS.aiOllamaUrl;
+  }
+  s.aiStyles = (Array.isArray(s.aiStyles) ? s.aiStyles : [])
+    .filter(item => item && typeof item.name === "string" && typeof item.prompt === "string")
+    .slice(0, 20)
+    .map(item => ({ name: item.name.slice(0, 60), prompt: item.prompt.slice(0, 2000) }));
   s.compact = s.density !== "comfortable";
   s.dense = s.density === "dense";
   if (!TEXT_SIZES[s.textSize]) {

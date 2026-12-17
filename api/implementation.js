@@ -32,6 +32,26 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
         compactFolders: async () => this.performance().compactAll(),
         listFolders: async () => this.toolsScript.toolsTools.listFolders(),
         listTags: async () => this.toolsScript.toolsTools.listTags(),
+        aiProviders: async () =>
+          Object.entries(this.aiScript.aiTools.providers).map(([id, p]) => ({ id, name: p.name, model: p.model, noKey: !!p.noKey })),
+        aiHasKey: async provider => !!(await this.aiScript.aiTools.getKey(provider)),
+        aiSetKey: async (provider, key) => this.aiScript.aiTools.setKey(provider, key.trim()),
+        aiTest: async (provider, model, ollamaUrl) => {
+          const message = key => this.extension.localeData.localizeMessage(key);
+          try {
+            await this.aiScript.aiTools.complete({
+              win: Services.wm.getMostRecentWindow("mail:3pane"),
+              provider, model, ollamaUrl,
+              system: "Answer with the single word OK.",
+              text: "OK?",
+              noKeyText: message("aiNoKey"),
+              emptyText: message("aiEmpty"),
+            });
+            return "";
+          } catch (e) {
+            return e.message || String(e);
+          }
+        },
         setPerformanceOption: async (name, value) => this.performance().setOption(name, value),
       },
     };
@@ -151,6 +171,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     Services.scriptloader.loadSubScript(
       `resource://ribbonbird/api/compose.js?v=${this.extension.version}`,
       this.composeScript
+    );
+
+    this.aiScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/ai.js?v=${this.extension.version}`,
+      this.aiScript
     );
 
     this.updateScript = {};
@@ -391,6 +417,16 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       return;
     }
     const ribbon = this.composeScript.createComposeRibbon(win, {
+      ai: this.aiScript.aiTools,
+      openSettings: () => {
+        const main = Services.wm.getMostRecentWindow("mail:3pane");
+        if (main) {
+          main.document.getElementById("tabmail").openTab("contentTab", {
+            url: this.extension.baseURI.resolve(this.extension.manifest.options_ui.page) + "#aiSection",
+          });
+          main.focus();
+        }
+      },
       t: key => this.extension.localeData.localizeMessage(key),
       getSettings: () => this.settings,
       request: patch => this.listeners.forEach(fire => fire.async(patch)),

@@ -1126,5 +1126,173 @@
   },
   "tip_composeSnippets": {
     "message": "Wstawia gotowy tekst w miejscu kursora. Zmienne, takie jak {data} czy {imie}, są uzupełniane. Fragmenty tworzysz w ustawieniach."
+  },
+  "secAi": {
+    "message": "Asystent AI"
+  },
+  "grpAi": {
+    "message": "AI"
+  },
+  "aiEnable": {
+    "message": "Przyciski AI w oknie pisania"
+  },
+  "aiEnableHint": {
+    "message": "Domyślnie wyłączone. Do wybranego niżej dostawcy trafia tylko zaznaczony tekst: bez tematu, cytowanego wątku i adresów."
+  },
+  "aiProvider": {
+    "message": "Dostawca"
+  },
+  "aiModel": {
+    "message": "Model"
+  },
+  "aiUrl": {
+    "message": "Adres Ollama"
+  },
+  "aiKey": {
+    "message": "Klucz API"
+  },
+  "aiKeySave": {
+    "message": "Zapisz klucz"
+  },
+  "aiKeyRemove": {
+    "message": "Usuń klucz"
+  },
+  "aiKeySaved": {
+    "message": "Klucz jest zapisany w menedżerze haseł Thunderbirda."
+  },
+  "aiKeyMissing": {
+    "message": "Brak zapisanego klucza."
+  },
+  "aiTest": {
+    "message": "Sprawdź połączenie"
+  },
+  "aiTestOk": {
+    "message": "Działa."
+  },
+  "aiStyles": {
+    "message": "Style przepisywania"
+  },
+  "aiStyleAdd": {
+    "message": "Dodaj styl"
+  },
+  "aiStyleName": {
+    "message": "Nazwa stylu"
+  },
+  "aiStylePrompt": {
+    "message": "Instrukcja dla AI"
+  },
+  "aiStyleFormal": {
+    "message": "Oficjalnie"
+  },
+  "aiPromptFormal": {
+    "message": "Formalny, profesjonalny i uprzejmy ton, z formami grzecznościowymi."
+  },
+  "aiStyleShort": {
+    "message": "Krócej"
+  },
+  "aiPromptShort": {
+    "message": "Krócej i jaśniej, bez gubienia żadnej informacji."
+  },
+  "aiStyleCasual": {
+    "message": "Na luzie"
+  },
+  "aiPromptCasual": {
+    "message": "Przyjazny, nieformalny i naturalny ton."
+  },
+  "aiStyleFix": {
+    "message": "Popraw błędy"
+  },
+  "aiPromptFix": {
+    "message": "Popraw tylko pisownię, gramatykę i interpunkcję. Niczego więcej nie zmieniaj."
+  },
+  "btnAiRewrite": {
+    "message": "Przepisz"
+  },
+  "btnAiTranslate": {
+    "message": "Tłumacz"
+  },
+  "btnAiWrite": {
+    "message": "Napisz"
+  },
+  "btnAiSubject": {
+    "message": "Temat"
+  },
+  "tip_btnAiRewrite": {
+    "message": "Przepisuje zaznaczony tekst w wybranym stylu. Wysyłane jest tylko zaznaczenie."
+  },
+  "tip_btnAiTranslate": {
+    "message": "Tłumaczy zaznaczony tekst. Wysyłane jest tylko zaznaczenie."
+  },
+  "tip_btnAiWrite": {
+    "message": "Pisze wiadomość z Twoich notatek: zaznaczonego tekstu albo tego, co wpiszesz w polu."
+  },
+  "tip_btnAiSubject": {
+    "message": "Proponuje tematy na podstawie zaznaczonego tekstu."
+  },
+  "aiWillSend": {
+    "message": "Tylko ten tekst zostanie wysłany do:"
+  },
+  "aiSelectFirst": {
+    "message": "Nic nie jest zaznaczone. Zamknij, zaznacz tekst w wiadomości i spróbuj ponownie."
+  },
+  "aiNotes": {
+    "message": "Napisz w kilku słowach, co ma być w wiadomości."
+  },
+  "aiSend": {
+    "message": "Wyślij do AI"
+  },
+  "aiAgain": {
+    "message": "Spróbuj ponownie"
+  },
+  "aiReplace": {
+    "message": "Zastąp zaznaczenie"
+  },
+  "aiInsert": {
+    "message": "Wstaw"
+  },
+  "aiCopy": {
+    "message": "Kopiuj"
+  },
+  "aiSettings": {
+    "message": "Ustawienia"
+  },
+  "aiClose": {
+    "message": "Zamknij"
+  },
+  "aiWorking": {
+    "message": "Pracuję…"
+  },
+  "aiError": {
+    "message": "Błąd:"
+  },
+  "aiTimeout": {
+    "message": "brak odpowiedzi przez 90 sekund."
+  },
+  "aiNoKey": {
+    "message": "Brak klucza API. Dodaj go w ustawieniach."
+  },
+  "aiEmpty": {
+    "message": "Dostawca zwrócił pustą odpowiedź."
+  },
+  "aiChanged": {
+    "message": "Zaznaczony tekst się zmienił. Skopiuj wynik i wklej go samodzielnie."
+  },
+  "aiLang_pl": {
+    "message": "polski"
+  },
+  "aiLang_en": {
+    "message": "angielski"
+  },
+  "aiLang_de": {
+    "message": "niemiecki"
+  },
+  "aiLang_fr": {
+    "message": "francuski"
+  },
+  "aiLang_es": {
+    "message": "hiszpański"
+  },
+  "aiLang_uk": {
+    "message": "ukraiński"
   }
 }

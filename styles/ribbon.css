@@ -579,3 +579,60 @@
     contain: inline-size;
   }
 }
+
+/* Asystent AI: okienko pod przyciskiem w oknie pisania. */
+@-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+  #om-ai .om-ai-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    inline-size: 440px;
+    padding: 12px 14px;
+    color: var(--om-text);
+    font: var(--om-font) "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  }
+
+  #om-ai p { margin: 0; }
+  #om-ai p:empty { display: none; }
+  #om-ai .om-ai-title { font-weight: 700; }
+  #om-ai .om-ai-note { opacity: 0.75; }
+
+  #om-ai textarea {
+    box-sizing: border-box;
+    inline-size: 100%;
+    padding: 6px 8px;
+    border: 1px solid color-mix(in srgb, var(--om-text) 25%, transparent);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--om-text) 6%, transparent);
+    color: var(--om-text);
+    font: inherit;
+    resize: vertical;
+  }
+
+  #om-ai [hidden] { display: none; }
+
+  #om-ai .om-ai-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  #om-ai button {
+    appearance: none;
+    margin: 0;
+    padding: 6px 12px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    background: color-mix(in srgb, var(--om-text) 10%, transparent) !important;
+    color: var(--om-text);
+    font: inherit;
+  }
+
+  #om-ai button.om-ai-primary {
+    background: var(--om-accent) !important;
+    color: var(--om-accent-text);
+    font-weight: 600;
+  }
+
+  #om-ai button:disabled { opacity: 0.45; }
+
+  #om-ai .om-ai-subjects { display: flex; flex-direction: column; gap: 4px; }
+  #om-ai .om-ai-subjects:empty { display: none; }
+  #om-ai .om-ai-subject { text-align: start; }
+}

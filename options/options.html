@@ -105,6 +105,30 @@
       <div class="actions"><button type="button" id="snippetAdd" data-i18n="snippetAdd">Add a snippet</button></div>
     </section>
 
+    <section id="aiSection">
+      <h2 data-i18n="secAi">AI assistant</h2>
+      <label class="row">
+        <span><span data-i18n="aiEnable">AI buttons in the compose window</span><small data-i18n="aiEnableHint">Off by default. Only the text you select is sent to the provider you choose below.</small></span>
+        <input type="checkbox" role="switch" data-key="aiEnabled">
+      </label>
+      <label class="row"><span data-i18n="aiProvider">Provider</span><select id="aiProvider"></select></label>
+      <label class="row"><span data-i18n="aiModel">Model</span><input type="text" id="aiModel" spellcheck="false"></label>
+      <label class="row" id="aiUrlRow"><span data-i18n="aiUrl">Ollama address</span><input type="text" id="aiUrl" spellcheck="false"></label>
+      <label class="row" id="aiKeyRow">
+        <span><span data-i18n="aiKey">API key</span><small id="aiKeyState"></small></span>
+        <input type="password" id="aiKey" autocomplete="off">
+      </label>
+      <div class="actions">
+        <button type="button" id="aiKeySave" data-i18n="aiKeySave">Save key</button>
+        <button type="button" id="aiKeyRemove" data-i18n="aiKeyRemove">Remove key</button>
+        <button type="button" id="aiTest" data-i18n="aiTest">Test connection</button>
+      </div>
+      <small id="aiTestResult" role="status"></small>
+      <h2 data-i18n="aiStyles">Rewrite styles</h2>
+      <div id="aiStyleList"></div>
+      <div class="actions"><button type="button" id="aiStyleAdd" data-i18n="aiStyleAdd">Add a style</button></div>
+    </section>
+
     <section id="quickSection">
       <h2 data-i18n="secQuick">Quick steps</h2>
       <small data-i18n="quickHint">One click on the Home tab runs several actions on the selected messages: mark as read, star, tag and move.</small>

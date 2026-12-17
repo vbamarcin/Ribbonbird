@@ -130,3 +130,6 @@ section > small { display: block; color: var(--text-muted); }
 .quick label { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
 .quick .q-name, .quick select { font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
 .quick select { flex: 1; min-width: 0; }
+
+#aiProvider, #aiModel, #aiUrl, #aiKey { font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; min-width: 260px; }
+#aiSection [hidden] { display: none; }

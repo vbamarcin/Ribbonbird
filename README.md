@@ -107,6 +107,14 @@ A message opened in its own window gets a ribbon too: delete, reply, move and co
 
 ![Compose window with ribbon and light page](screenshots/compose.png)
 
+### AI assistant (optional, off by default)
+
+Switch it on in the settings and the compose window gets an **AI** group: **Rewrite** the selected text in one of your styles, **Translate** it, **Write** a message from a few notes, or suggest a **Subject**.
+
+**Only what you select is sent.** The box in the panel shows exactly the text that will leave your computer: no subject, no quoted thread, no addresses, nothing else from the message. Nothing is sent until you press Send.
+
+Bring your own key for OpenAI, Anthropic, Google Gemini, xAI, Groq or OpenRouter, or run a local model with **Ollama**, in which case the text does not leave your computer. Keys are kept in Thunderbird's password manager. The provider may charge you and handles the text under its own terms; with work mail, check first that you are allowed to use it.
+
 ### Right-click menus that make sense
 
 <img src="screenshots/menu.png" alt="Right-click menu with main actions on top and colored icons" width="220" align="right">
@@ -182,7 +190,7 @@ Developed on **Thunderbird 162 on Windows 11** and checked on **153 ESR and 140 
 
 ## Privacy
 
-Ribbonbird sends no data about you or your mail: no analytics, no downloaded avatars. The only network request is Thunderbird asking GitHub whether a newer version exists (and downloading it). Message previews are read only from mail already stored on your computer, and the storage widget only reads the quota the server already reports to Thunderbird. Duplicate checks and exports work locally: copies are compared on your computer, temporary files are removed right away, and exported files go only to the folder you choose.
+Ribbonbird collects nothing about you or your mail: no analytics, no downloaded avatars. Out of the box the only network request is Thunderbird asking GitHub whether a newer version exists (and downloading it). The one exception is the **AI assistant**, which you have to switch on yourself: when you press Send there, the text shown in its box goes to the provider you chose. Message previews are read only from mail already stored on your computer, and the storage widget only reads the quota the server already reports to Thunderbird. Duplicate checks and exports work locally: copies are compared on your computer, temporary files are removed right away, and exported files go only to the folder you choose.
 
 ## Help it grow
 
@@ -198,7 +206,7 @@ The icons are generated from the npm package `@fluentui/svg-icons` with [`tools/
 
 | Path | What is inside |
 | --- | --- |
-| `api/` | the ribbon, compose window, menus, unread view, avatars, performance tools, the Tools tab (duplicates, export, largest messages, thread cleanup, quick steps), the storage widget |
+| `api/` | the optional AI assistant, the ribbon, compose window, menus, unread view, avatars, performance tools, the Tools tab (duplicates, export, largest messages, thread cleanup, quick steps), the storage widget |
 | `styles/` | the CSS, one file per optional part |
 | `options/` | settings page |
 | `_locales/` | translations |

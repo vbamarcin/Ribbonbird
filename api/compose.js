@@ -32,6 +32,12 @@ const TABS = [
       ["link", "btnLink", "cmd_link"],
     ]],
     ["grpSnippets", [["snippet", "btnSnippets", { snippets: true }, "purple"]]],
+    ["grpAi", [
+      ["sparkle", "btnAiRewrite", { ai: "rewrite" }, "purple"],
+      ["translate", "btnAiTranslate", { ai: "translate" }, "green"],
+      ["signature", "btnAiWrite", { ai: "write" }, "blue"],
+      ["tag", "btnAiSubject", { ai: "subject" }, "orange"],
+    ]],
     ["grpView", [["sun", "btnLightBody", { toggle: "bodyLight" }, "orange"]]],
     ["grpOptions", [
       ["spell", "btnSpelling", "cmd_spelling", "green"],
@@ -87,7 +93,7 @@ const ADDON_ICONS = [
   [/encrypt|szyfr|pgp/i, "lock", "green"],
 ];
 
-this.createComposeRibbon = function (win, { t, getSettings, request }) {
+this.createComposeRibbon = function (win, { t, getSettings, request, ai, openSettings }) {
   const restyle = el => {
     const name = `${el.getAttribute("label")} ${el.id}`;
     const match = getSettings().icons && ADDON_ICONS.find(([pattern]) => pattern.test(name));
@@ -227,6 +233,8 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
       win[action.call](...(action.args || []));
     } else if (action.snippets) {
       showSnippets(anchor);
+    } else if (action.ai) {
+      ai.show(win, anchor, action.ai, t, getSettings(), openSettings);
     } else if (action.toggle) {
       request({ [action.toggle]: !getSettings()[action.toggle] });
     }
@@ -264,9 +272,14 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
     ribbon.classList.toggle("narrow", panel.scrollWidth > panel.clientWidth + 1);
   };
 
+  let aiGroup = null;
   let pending = 0;
   const update = () => {
     pending = 0;
+    // Grupa AI jest widoczna tylko po włączeniu w ustawieniach.
+    if (aiGroup) {
+      aiGroup.hidden = !getSettings().aiEnabled;
+    }
     fit();
     for (const [el, action] of items) {
       if (action.toggle) {
@@ -297,8 +310,8 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
       const row = html("div", "om-buttons");
       for (const [icon, label, action, color] of buttons) {
         const el = button("om-button");
-        el.title = action.snippets ? t(label) + "\n" + t("tip_composeSnippets") : t(label);
-        el.dataset.action = typeof action === "string" ? action : action.call || action.toggle || "snippets";
+        el.title = action.snippets ? t(label) + "\n" + t("tip_composeSnippets") : action.ai ? t(label) + "\n" + t("tip_" + label) : t(label);
+        el.dataset.action = typeof action === "string" ? action : action.call || action.toggle || (action.ai ? "ai-" + action.ai : "snippets");
         if (color) {
           el.dataset.color = color;
         }
@@ -311,6 +324,10 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
         row.append(el);
       }
       group.append(row, html("div", "om-group-name", t(groupName)));
+      if (groupName === "grpAi") {
+        aiGroup = group;
+        group.hidden = !getSettings().aiEnabled;
+      }
       panel.append(group);
     }
     panels.append(panel);
@@ -399,6 +416,8 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
         }
       }
       doc.getElementById("om-snippets")?.remove();
+      doc.getElementById("om-ai")?.remove();
+      doc.getElementById("om-ai-menu")?.remove();
       ribbon.remove();
     },
   };

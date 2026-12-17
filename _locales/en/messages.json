@@ -1126,5 +1126,173 @@
   },
   "tip_composeSnippets": {
     "message": "Inserts a ready-made text at the cursor. Variables such as {date} or {firstname} are filled in. Write your snippets in the settings."
+  },
+  "secAi": {
+    "message": "AI assistant"
+  },
+  "grpAi": {
+    "message": "AI"
+  },
+  "aiEnable": {
+    "message": "AI buttons in the compose window"
+  },
+  "aiEnableHint": {
+    "message": "Off by default. Only the text you select is sent to the provider you choose below: no subject, no quoted thread, no addresses."
+  },
+  "aiProvider": {
+    "message": "Provider"
+  },
+  "aiModel": {
+    "message": "Model"
+  },
+  "aiUrl": {
+    "message": "Ollama address"
+  },
+  "aiKey": {
+    "message": "API key"
+  },
+  "aiKeySave": {
+    "message": "Save key"
+  },
+  "aiKeyRemove": {
+    "message": "Remove key"
+  },
+  "aiKeySaved": {
+    "message": "A key is saved in Thunderbird's password manager."
+  },
+  "aiKeyMissing": {
+    "message": "No key saved."
+  },
+  "aiTest": {
+    "message": "Test connection"
+  },
+  "aiTestOk": {
+    "message": "It works."
+  },
+  "aiStyles": {
+    "message": "Rewrite styles"
+  },
+  "aiStyleAdd": {
+    "message": "Add a style"
+  },
+  "aiStyleName": {
+    "message": "Style name"
+  },
+  "aiStylePrompt": {
+    "message": "Instruction for the AI"
+  },
+  "aiStyleFormal": {
+    "message": "Formal"
+  },
+  "aiPromptFormal": {
+    "message": "Formal, professional and polite tone."
+  },
+  "aiStyleShort": {
+    "message": "Shorter"
+  },
+  "aiPromptShort": {
+    "message": "Shorter and clearer, keeping every fact."
+  },
+  "aiStyleCasual": {
+    "message": "Casual"
+  },
+  "aiPromptCasual": {
+    "message": "Friendly, informal and natural tone."
+  },
+  "aiStyleFix": {
+    "message": "Fix mistakes"
+  },
+  "aiPromptFix": {
+    "message": "Fix spelling, grammar and punctuation only. Change nothing else."
+  },
+  "btnAiRewrite": {
+    "message": "Rewrite"
+  },
+  "btnAiTranslate": {
+    "message": "Translate"
+  },
+  "btnAiWrite": {
+    "message": "Write"
+  },
+  "btnAiSubject": {
+    "message": "Subject"
+  },
+  "tip_btnAiRewrite": {
+    "message": "Rewrites the selected text in a chosen style. Only the selection is sent."
+  },
+  "tip_btnAiTranslate": {
+    "message": "Translates the selected text. Only the selection is sent."
+  },
+  "tip_btnAiWrite": {
+    "message": "Writes a message from your notes: the selected text or what you type in the box."
+  },
+  "tip_btnAiSubject": {
+    "message": "Suggests subject lines from the selected text."
+  },
+  "aiWillSend": {
+    "message": "Only this text will be sent to"
+  },
+  "aiSelectFirst": {
+    "message": "Nothing is selected. Close this, select text in the message and try again."
+  },
+  "aiNotes": {
+    "message": "Write in a few words what the message should say."
+  },
+  "aiSend": {
+    "message": "Send"
+  },
+  "aiAgain": {
+    "message": "Try again"
+  },
+  "aiReplace": {
+    "message": "Replace selection"
+  },
+  "aiInsert": {
+    "message": "Insert"
+  },
+  "aiCopy": {
+    "message": "Copy"
+  },
+  "aiSettings": {
+    "message": "Settings"
+  },
+  "aiClose": {
+    "message": "Close"
+  },
+  "aiWorking": {
+    "message": "Working…"
+  },
+  "aiError": {
+    "message": "Error:"
+  },
+  "aiTimeout": {
+    "message": "no answer within 90 seconds."
+  },
+  "aiNoKey": {
+    "message": "No API key. Add it in the settings."
+  },
+  "aiEmpty": {
+    "message": "The provider returned an empty answer."
+  },
+  "aiChanged": {
+    "message": "The selected text has changed. Copy the result and paste it yourself."
+  },
+  "aiLang_pl": {
+    "message": "Polish"
+  },
+  "aiLang_en": {
+    "message": "English"
+  },
+  "aiLang_de": {
+    "message": "German"
+  },
+  "aiLang_fr": {
+    "message": "French"
+  },
+  "aiLang_es": {
+    "message": "Spanish"
+  },
+  "aiLang_uk": {
+    "message": "Ukrainian"
   }
 }
