@@ -23,6 +23,8 @@ const DEFAULTS = {
   threePane: true,
   icons: true,
   snippets: [],
+  quickSteps: [],
+  storageAlert: true,
 };
 
 const ACCENTS = {
@@ -114,6 +116,18 @@ function normalizeSettings(stored) {
     .filter(item => item && typeof item.name === "string" && typeof item.text === "string")
     .slice(0, 100)
     .map(item => ({ name: item.name.slice(0, 80), text: item.text.slice(0, 20000) }));
+  // Szybkie kroki: kilka akcji jednym kliknięciem na zaznaczonych wiadomościach.
+  // moveTo: "" (bez przenoszenia), "trash" albo adres folderu.
+  s.quickSteps = (Array.isArray(s.quickSteps) ? s.quickSteps : [])
+    .filter(item => item && typeof item.name === "string")
+    .slice(0, 12)
+    .map(item => ({
+      name: item.name.slice(0, 60),
+      markRead: !!item.markRead,
+      flag: !!item.flag,
+      tag: typeof item.tag === "string" ? item.tag.slice(0, 100) : "",
+      moveTo: typeof item.moveTo === "string" ? item.moveTo.slice(0, 2000) : "",
+    }));
   s.compact = s.density !== "comfortable";
   s.dense = s.density === "dense";
   if (!TEXT_SIZES[s.textSize]) {

@@ -123,3 +123,10 @@ section > small { display: block; color: var(--text-muted); }
 .snippet textarea { grid-column: 1 / -1; resize: vertical; min-height: 64px; }
 .snippet button { grid-column: 2; grid-row: 1; }
 .snippet input[type="text"], .snippet textarea { font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+#quickList { display: grid; gap: 12px; margin: 12px 0; }
+.quick { display: grid; grid-template-columns: 1fr auto; gap: 8px 14px; align-items: center; padding: 12px; background: var(--raised); border: 1px solid var(--border); border-radius: 10px; }
+.quick .q-name { grid-column: 1; }
+.quick button { grid-column: 2; grid-row: 1; }
+.quick label { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+.quick .q-name, .quick select { font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
+.quick select { flex: 1; min-width: 0; }

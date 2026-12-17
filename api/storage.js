@@ -16,6 +16,10 @@ const SKIP_TYPES = ["rss", "nntp", "movemail"];
 const TOP = 5;
 const REFRESH_MS = 4000;
 const DISK_MS = 120000;
+// Ostrzeżenie o pełnej skrzynce: od 90% kwoty, ponownie dopiero po spadku poniżej 85%.
+const ALERTED = "extensions.ribbonbird.storageAlerted";
+const ALERT_AT = 0.9;
+const ALERT_OFF = 0.85;
 
 const fill = (text, values) =>
   String(text).replace(/\{(\w+)\}/g, (all, key) => (key in values ? values[key] : all));
@@ -96,6 +100,40 @@ const diskUsage = () => {
 };
 
 this.storageTools = {
+  format: formatBytes,
+
+  // Konta z kwotą powyżej progu, o których jeszcze nie ostrzegaliśmy.
+  due() {
+    let seen = {};
+    try {
+      seen = JSON.parse(Services.prefs.getStringPref(ALERTED, "{}"));
+    } catch (e) {
+      seen = {};
+    }
+    const servers = new Map();
+    for (const folder of MailServices.accounts.allFolders) {
+      if (folder.server?.type === "imap") {
+        servers.set(folder.server.key, folder.server);
+      }
+    }
+    const out = [];
+    for (const [key, server] of servers) {
+      const quota = quotaOf(server);
+      if (!quota) {
+        continue;
+      }
+      const ratio = quota.used / quota.limit;
+      if (ratio >= ALERT_AT && !seen[key]) {
+        seen[key] = true;
+        out.push({ name: server.prettyName, ratio, free: Math.max(0, quota.limit - quota.used) });
+      } else if (ratio < ALERT_OFF && seen[key]) {
+        delete seen[key];
+      }
+    }
+    Services.prefs.setStringPref(ALERTED, JSON.stringify(seen));
+    return out;
+  },
+
   // Stan do wyświetlenia: [{key, name, used, limit, disk, imap, folders}].
   collect(cache) {
     return cache.map(entry => {
@@ -145,6 +183,7 @@ this.storageTools = {
     let cache = [];
     let cacheAt = 0;
     let shown = "";
+    let accountCount = MailServices.accounts.accounts.length;
 
     const render = () => {
       const infos = this.collect(cache);
@@ -214,7 +253,10 @@ this.storageTools = {
 
     const update = force => {
       const now = Date.now();
-      if (force || now - cacheAt > DISK_MS) {
+      // Nowe lub usunięte konto widać od razu, rozmiary odświeżamy rzadziej.
+      const count = MailServices.accounts.accounts.length;
+      if (force || count !== accountCount || now - cacheAt > DISK_MS) {
+        accountCount = count;
         try {
           cache = diskUsage();
         } catch (e) {

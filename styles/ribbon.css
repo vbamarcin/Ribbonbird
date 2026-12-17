@@ -152,6 +152,26 @@
     stroke: var(--om-icon, var(--om-ribbon-icon));
   }
 
+  .om-button[data-action="updates"] { position: relative; }
+
+  .om-update-badge {
+    position: absolute;
+    inset-block-start: 1px;
+    inset-inline-start: calc(50% + 6px);
+    min-inline-size: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--om-red, #e5484d);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .om-update-badge[hidden] { display: none; }
+
   .om-button[data-color="green"] { --om-icon: var(--om-green); }
   .om-button[data-color="blue"] { --om-icon: var(--om-blue); }
   .om-button[data-color="purple"] { --om-icon: var(--om-purple); }

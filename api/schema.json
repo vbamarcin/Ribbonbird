@@ -15,6 +15,8 @@
       { "name": "installUpdate", "type": "function", "async": true, "parameters": [] },
       { "name": "diagnostics", "type": "function", "async": true, "parameters": [] },
       { "name": "compactFolders", "type": "function", "async": true, "parameters": [] },
+      { "name": "listFolders", "type": "function", "async": true, "parameters": [] },
+      { "name": "listTags", "type": "function", "async": true, "parameters": [] },
       {
         "name": "setPerformanceOption",
         "type": "function",

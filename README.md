@@ -13,7 +13,7 @@ A modern light and dark look for Thunderbird, with a classic ribbon, one place f
 
 ### [⬇ Download the latest version](https://github.com/vbamarcin/Ribbonbird/releases/latest)
 
-![Ribbonbird in action: the ribbon, all unread mail, threads, themes, notification popup and message window](screenshots/demo.gif)
+![Ribbonbird in action: the ribbon, all unread mail, threads, themes, notification popup, the Tools tab, largest messages, the storage widget and the message window](screenshots/demo.gif)
 
 </div>
 
@@ -37,6 +37,7 @@ Thunderbird is powerful, private and yours. But if you came from Outlook, you ma
 | No quick look at how full your mailbox is | 📏 **A storage widget** under the folder tree: used and free space per account, as a card with a ring that turns orange and red as it fills |
 | No overview of what takes up space | 📊 **Performance section:** mail size, largest folders, compacting in one click |
 | Duplicate cleanup, saving mail as files and text snippets need separate add-ons | 🧰 **A Tools tab:** remove duplicates after a side-by-side check (to Trash, never for good), save messages or a whole folder as EML, HTML, PDF or an Excel-ready CSV, insert your own snippets in the compose window |
+| Moving, flagging and tagging mail takes several clicks every time | ⚡ **Quick steps:** one button runs a chain such as "mark as read, star, move to Archive"; **Largest messages** and **Clean up threads** help when a mailbox fills up |
 | Light and dark themes | 🎨 **An automatic mode that follows your system,** ten accent colors or your own**, three backgrounds and three text sizes, switched from the ribbon |
 
 <sub>Compared with a default Thunderbird 162. Some of this may be available through other add-ons.</sub>
@@ -76,9 +77,25 @@ A **Tools** tab collects things Thunderbird has no button for.
 
 Files are named by date and subject. A progress box with a Cancel button shows while it works. Images embedded in a message are not included in HTML and PDF.
 
-**Snippets.** Keep your own ready-made texts (replies, signatures, a standard answer) in the settings and insert them from the **Snippets** button in the compose window. Plain text and HTML messages both work.
+**Find what fills your mailbox.** "Largest messages" scans every account (without Trash and Junk) and lists the heaviest messages with size, sender, subject, date and folder:
 
-The **Watched folders** button (folder notifications) and **Add-on updates** live on this tab too.
+![Largest messages: the heaviest mail of every account](screenshots/largest.png)
+
+Tick the ones you no longer need. You can save them as EML files first; moving them to Trash takes two clicks (the button asks "Click again"), so nothing goes by accident. If the storage widget warns that a mailbox is almost full, click the popup to land here.
+
+**Clean up threads.** Like Outlook's "Clean Up": a message is offered for removal only when its **whole text is quoted in a newer reply of the same thread**, so removing it loses no words. Run it on the selected thread or on a whole folder.
+
+![Clean up threads: older messages that a newer reply already quotes in full](screenshots/cleanup.png)
+
+The newest message always stays. Messages with a star or a tag are shown but not ticked, very short messages and ones with an attachment the newer reply lacks are never offered, and everything goes to **Trash**, never deleted for good.
+
+**Quick steps.** One click on the **Quick steps** button (Home tab, next to Move to) runs several actions on the selected messages: mark as read, star, add a tag and move to a folder or to Trash. Build them in the settings:
+
+![Quick steps in the settings](screenshots/quick-steps.png)
+
+**Snippets.** Keep your own ready-made texts (replies, signatures, a standard answer) in the settings and insert them from the **Snippets** button in the compose window. Plain text and HTML messages both work. Snippets can contain **variables** that are filled in when you insert them: `{date}`, `{time}`, `{subject}`, `{to}` (first recipient), `{firstname}` (their first name), `{me}` (your name) and `{email}` (your address). Polish names work too (`{data}`, `{temat}`, `{imie}`...).
+
+The **Watched folders** button (folder notifications) and **Add-on updates** live on this tab too. Add-on updates shows a red badge with the number of pending updates, checked in the background every 30 minutes.
 
 ### A compose window that helps
 
@@ -177,7 +194,7 @@ The icons are generated from the npm package `@fluentui/svg-icons` with [`tools/
 
 | Path | What is inside |
 | --- | --- |
-| `api/` | the ribbon, compose window, menus, unread view, avatars, performance tools, the Tools tab (duplicates and export), the storage widget |
+| `api/` | the ribbon, compose window, menus, unread view, avatars, performance tools, the Tools tab (duplicates, export, largest messages, thread cleanup, quick steps), the storage widget |
 | `styles/` | the CSS, one file per optional part |
 | `options/` | settings page |
 | `_locales/` | translations |

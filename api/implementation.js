@@ -30,6 +30,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
         },
         diagnostics: async () => this.performance().diagnostics(this.extension.id),
         compactFolders: async () => this.performance().compactAll(),
+        listFolders: async () => this.toolsScript.toolsTools.listFolders(),
+        listTags: async () => this.toolsScript.toolsTools.listTags(),
         setPerformanceOption: async (name, value) => this.performance().setOption(name, value),
       },
     };
@@ -138,6 +140,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       `resource://ribbonbird/api/tools.js?v=${this.extension.version}`,
       this.toolsScript
     );
+    // Własny obiekt: skrypty ładowane do tego samego obiektu współdzielą deklaracje const.
+    this.moreScript = { toolsTools: this.toolsScript.toolsTools };
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/more.js?v=${this.extension.version}`,
+      this.moreScript
+    );
 
     this.composeScript = {};
     Services.scriptloader.loadSubScript(
@@ -164,6 +172,9 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       testText: message("notifyTestText"),
       close: message("notifyClose"),
     }, this.extension.version, () => this.settings);
+
+    this.startStorageAlerts();
+    this.startUpdateChecks();
 
     this.ribbonScript = {};
     Services.scriptloader.loadSubScript(
@@ -479,8 +490,20 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       watch: this.watchScript.watchTools,
       tools: this.toolsScript.toolsTools,
       updates: {
-        check: () => this.updateScript.updateTools.check(),
-        installAll: () => this.updateScript.updateTools.installAll(this.extension.id),
+        check: async () => {
+          const result = await this.updateScript.updateTools.check();
+          this.ribbons.forEach(ribbon => ribbon.syncUpdates?.());
+          return result;
+        },
+        count: () => this.updateScript.updateTools.found.length,
+        installAll: async () => {
+          const tools = this.updateScript.updateTools;
+          const result = await tools.installAll(this.extension.id);
+          this.ribbons.forEach(ribbon => ribbon.syncUpdates?.());
+          // Co zostało (np. czeka na zgodę na uprawnienia), zostaje na plakietce.
+          tools.check().then(() => this.ribbons.forEach(ribbon => ribbon.syncUpdates?.()), () => {});
+          return result;
+        },
         openManager: w => w.openAddonsMgr("addons://list/extension"),
       },
       unread: {
@@ -689,6 +712,55 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
   }
 
   // Widget zajętości poczty pod drzewem folderów (można go wyłączyć).
+  // Dymek, gdy skrzynka przekroczy 90% kwoty. Pierwsze sprawdzenie po starcie
+  // dopiero po chwili, bo kwoty IMAP docierają z serwera z opóźnieniem.
+  startStorageAlerts() {
+    const timers = ChromeUtils.importESModule("resource://gre/modules/Timer.sys.mjs");
+    const check = () => {
+      try {
+        if (!this.settings?.storageAlert) {
+          return;
+        }
+        const message = key => this.extension.localeData.localizeMessage(key);
+        const tools = this.storageScript.storageTools;
+        for (const item of tools.due()) {
+          const text = message("storageAlertText")
+            .replace("{account}", item.name)
+            .replace("{p}", String(Math.round(item.ratio * 100)))
+            .replace("{free}", tools.format(item.free));
+          this.watchScript.watchTools.alert(message("storageAlertTitle"), text, () => {
+            const win = Services.wm.getMostRecentWindow("mail:3pane");
+            if (win) {
+              this.toolsScript.toolsTools.run("largest", win, message);
+            }
+          });
+        }
+      } catch (e) {
+        console.error("ribbonbird storage alert:", e);
+      }
+    };
+    this.alertTimers = timers;
+    this.alertFirst = timers.setTimeout(check, 25000);
+    this.alertEvery = timers.setInterval(check, 300000);
+  }
+
+  // Co 30 minut sprawdza w tle, czy dodatki mają aktualizacje; liczba trafia
+  // na plakietkę przy przycisku. Pierwsze sprawdzenie po starcie z opóźnieniem.
+  startUpdateChecks() {
+    const timers = ChromeUtils.importESModule("resource://gre/modules/Timer.sys.mjs");
+    const check = async () => {
+      try {
+        await this.updateScript.updateTools.check();
+        this.ribbons.forEach(ribbon => ribbon.syncUpdates?.());
+      } catch (e) {
+        console.warn("ribbonbird update check:", e);
+      }
+    };
+    this.updateTimers = timers;
+    this.updateFirst = timers.setTimeout(check, 45000);
+    this.updateEvery = timers.setInterval(check, 30 * 60 * 1000);
+  }
+
   syncStorage(doc) {
     if (doc.documentURI !== "about:3pane") {
       return;
@@ -1028,6 +1100,10 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       return;
     }
     this.watchScript.watchTools.stop();
+    this.alertTimers?.clearTimeout(this.alertFirst);
+    this.alertTimers?.clearInterval(this.alertEvery);
+    this.updateTimers?.clearTimeout(this.updateFirst);
+    this.updateTimers?.clearInterval(this.updateEvery);
     Services.obs.removeObserver(this.observer, "chrome-document-loaded");
     for (const cleanup of this.documents.values()) {
       cleanup();

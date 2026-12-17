@@ -27,6 +27,7 @@ const TABS = [
     ]],
     ["grpMove", [
       ["move", "btnMoveTo", { popup: "toolbarMoveToPopup", command: "cmd_moveMessage" }, "blue"],
+      ["quick", "btnQuickSteps", { quick: true }, "orange"],
     ]],
     ["grpTags", [
       ["read", "btnMarkRead", "cmd_markAsRead"],
@@ -61,6 +62,8 @@ const TABS = [
     ["grpCleanup", [
       ["dedupe", "btnDedupe", { tool: "dupFolder" }, "orange"],
       ["dedupe-all", "btnDedupeAll", { tool: "dupAll" }, "orange"],
+      ["largest", "btnLargest", { tool: "largest" }, "blue"],
+      ["cleanup", "btnCleanup", { cleanup: true }, "green"],
     ]],
     ["grpExport", [
       ["export", "btnExportSelected", { menu: "selected" }, "blue"],
@@ -163,6 +166,12 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       doc.getElementById(action.click)?.click();
     } else if (action.watch) {
       showWatch(anchor);
+    } else if (action.quick) {
+      tools.showQuickMenu(win, anchor, t, getSettings().quickSteps || [], () => openOptions(win), (name, text) =>
+        watch.alert(name, text)
+      );
+    } else if (action.cleanup) {
+      tools.showCleanupMenu(win, anchor, t);
     } else if (action.menu) {
       tools.showFormatMenu(win, anchor, t, action.menu);
     } else if (action.tool) {
@@ -240,6 +249,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   file.addEventListener("click", () => openAppMenu(win));
   tabs.append(file);
 
+  let updateBadge = null;
   TABS.forEach(([title, groups], index) => {
     const tab = button("om-tab", t(title));
     tab.addEventListener("click", () => {
@@ -260,7 +270,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
         el.dataset.action =
           typeof action === "string"
             ? action
-            : action.popup || action.click || action.call || action.value || action.toggle || action.tool || (action.menu ? "export-" + action.menu : "") || (action.updates ? "updates" : action.watch ? "watch" : "options");
+            : action.popup || action.click || action.call || action.value || action.toggle || action.tool || (action.menu ? "export-" + action.menu : "") || (action.quick ? "quick" : action.cleanup ? "cleanup" : "") || (action.updates ? "updates" : action.watch ? "watch" : "options");
         if (color) {
           el.dataset.color = color;
         }
@@ -268,6 +278,11 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
         img.src = `resource://ribbonbird/icons/r-${icon}.svg`;
         img.alt = "";
         el.append(img, html("span", "om-label", t(label)));
+        if (action.updates) {
+          updateBadge = html("span", "om-update-badge");
+          updateBadge.hidden = true;
+          el.append(updateBadge);
+        }
         el.addEventListener("click", event => run(action, el, event));
         items.push([el, action]);
         row.append(el);
@@ -533,6 +548,19 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     }
   };
 
+  // Plakietka z liczbą dostępnych aktualizacji dodatków.
+  const syncUpdates = () => {
+    if (!updateBadge) {
+      return;
+    }
+    const count = updates.count();
+    updateBadge.textContent = count > 99 ? "99+" : count;
+    updateBadge.hidden = !count;
+    const button = updateBadge.parentElement;
+    button.title = count ? `${t("btnUpdates")}: ${count}` : t("btnUpdates");
+  };
+  syncUpdates();
+
   // Ikona i zaznaczony kolor zależą od bieżących ustawień.
   const syncQuick = () => {
     const settings = getSettings();
@@ -567,6 +595,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   schedule();
 
   return {
+    syncUpdates,
     update() {
       syncQuick();
       schedule();

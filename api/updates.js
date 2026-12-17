@@ -13,7 +13,12 @@ const permissions = addon =>
 this.updateTools = {
   found: [],
 
-  async check() {
+  check() {
+    this.pending ||= this.scan().finally(() => (this.pending = null));
+    return this.pending;
+  },
+
+  async scan() {
     const addons = (
       await AddonManager.getAddonsByTypes(["extension", "theme", "dictionary", "locale"])
     ).filter(addon => !addon.isSystem && !addon.isBuiltin);

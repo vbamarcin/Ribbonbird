@@ -7,6 +7,12 @@
 
 // [icon, label key, action, color]. Action: a command name, { call, args } for
 // a function of the compose window, or { popup } for one of its menus.
+const { MailServices } = ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs");
+
+// Zmienne we fragmentach tekstu: {date}, {time}, {subject}, {to}, {firstname},
+// {me}, {email} (także po polsku: {data}, {godzina}, {temat}, {do}, {imie}, {ja}).
+const VARIABLES = /\{(date|data|time|godzina|subject|temat|to|do|firstname|imie|imię|me|ja|email)\}/gi;
+
 const TABS = [
   ["tabMessage", [
     ["grpSend", [["send", "btnSend", "cmd_sendButton", "blue"]]],
@@ -132,7 +138,47 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
     return !!element?.hasAttribute("oncommand") && !element.hasAttribute("disabled");
   };
   // Gotowe fragmenty tekstu (ustawiane w ustawieniach Ribbonbird).
-  const insert = text => {
+  // Wstawia do tekstu bieżące wartości zmiennych z okna pisania.
+  const expand = text => {
+    if (!VARIABLES.test(text)) {
+      VARIABLES.lastIndex = 0;
+      return text;
+    }
+    VARIABLES.lastIndex = 0;
+    const now = new Date();
+    let first = null;
+    try {
+      // Odczyt adresatów z pól okna (adres wpisany przed chwilą).
+      win.Recipients2CompFields?.(win.gMsgCompose.compFields);
+      first = MailServices.headerParser.parseEncodedHeader(win.gMsgCompose.compFields.to || "")[0] || null;
+    } catch (e) {
+      first = null;
+    }
+    const full = first?.name || "";
+    let given = full.includes(",") ? full.split(",")[1].trim().split(/\s+/)[0] : full.split(/\s+/)[0];
+    if (!given && first?.email) {
+      given = first.email.split("@")[0].split(/[._-]/)[0];
+      given = given.charAt(0).toUpperCase() + given.slice(1);
+    }
+    const identity = win.gCurrentIdentity || win.gMsgCompose?.identity || win.getCurrentIdentity?.();
+    const values = {
+      date: now.toLocaleDateString(undefined, { dateStyle: "long" }),
+      time: now.toLocaleTimeString(undefined, { timeStyle: "short" }),
+      subject: win.document.getElementById("msgSubject")?.value || "",
+      to: full || first?.email || "",
+      firstname: given || "",
+      me: identity?.fullName || "",
+      email: identity?.email || "",
+    };
+    const alias = { data: "date", godzina: "time", temat: "subject", do: "to", imie: "firstname", "imię": "firstname", ja: "me" };
+    return text.replace(VARIABLES, (all, name) => {
+      const key = name.toLowerCase();
+      return values[alias[key] || key];
+    });
+  };
+
+  const insert = rawText => {
+    const text = expand(rawText);
     const editor = win.GetCurrentEditor?.();
     if (!editor) {
       return;

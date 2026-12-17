@@ -105,6 +105,13 @@
       <div class="actions"><button type="button" id="snippetAdd" data-i18n="snippetAdd">Add a snippet</button></div>
     </section>
 
+    <section id="quickSection">
+      <h2 data-i18n="secQuick">Quick steps</h2>
+      <small data-i18n="quickHint">One click on the Home tab runs several actions on the selected messages: mark as read, star, tag and move.</small>
+      <div id="quickList"></div>
+      <div class="actions"><button type="button" id="quickAdd" data-i18n="quickAdd">Add a quick step</button></div>
+    </section>
+
     <section>
       <h2 data-i18n="secLayout">Layout</h2>
       <label class="row">
@@ -122,6 +129,10 @@
       <label class="row">
         <span><span data-i18n="storageWidget">Mailbox storage widget</span><small data-i18n="storageWidgetHint">Shows used space under the folder tree: the quota from the server when it reports one, otherwise the size on disk.</small></span>
         <input type="checkbox" role="switch" data-key="storageWidget">
+      </label>
+      <label class="row">
+        <span><span data-i18n="storageAlert">Warn when a mailbox is almost full</span><small data-i18n="storageAlertHint">A popup appears when a mailbox passes 90% of its quota. Click it to find the largest messages.</small></span>
+        <input type="checkbox" role="switch" data-key="storageAlert">
       </label>
       <label class="row">
         <span><span data-i18n="commandBar">Command bar</span><small data-i18n="commandBarHint">Without the ribbon: buttons on the top toolbar.</small></span>

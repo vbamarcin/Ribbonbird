@@ -548,7 +548,9 @@ ${row("toolsHdrFrom", hdr.mime2DecodedAuthor)}${row("toolsHdrTo", hdr.mime2Decod
 
   // Pokazuje nakładkę z listą grup duplikatów do sprawdzenia. Zwraca to samo
   // co scan(), ale tylko z kopiami zaznaczonymi do przeniesienia, albo null.
-  async review(win, found, t) {
+  // Wspólna nakładka (okno z listą do sprawdzenia) dla duplikatów, największych
+  // wiadomości i czyszczenia wątków.
+  openOverlay(win) {
     const doc = win.document;
     const html = (tag, className, text) => {
       const el = doc.createElementNS("http://www.w3.org/1999/xhtml", tag);
@@ -597,6 +599,11 @@ ${row("toolsHdrFrom", hdr.mime2DecodedAuthor)}${row("toolsHdrTo", hdr.mime2Decod
     const box = html("div", "om-review-box");
     overlay.append(style, box);
     (doc.getElementById("tabmail-container")?.closest("body, window") || doc.documentElement).append(overlay);
+    return { doc, html, overlay, box };
+  },
+
+  async review(win, found, t) {
+    const { doc, html, overlay, box } = this.openOverlay(win);
 
     const pct = p => (p === 100 ? "100%" : p.toFixed(1) + "%");
     const fmt = n => (n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB");

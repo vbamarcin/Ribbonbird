@@ -159,6 +159,11 @@ function build() {
     document.querySelector("#snippetList .snippet:last-child input")?.focus();
   });
 
+  document.getElementById("quickAdd").addEventListener("click", () => {
+    save({ quickSteps: [...settings.quickSteps, { name: "", markRead: false, flag: false, tag: "", moveTo: "" }] });
+    buildQuick();
+  });
+
   document.getElementById("reset").addEventListener("click", () => save({ ...DEFAULTS }));
 }
 
@@ -199,6 +204,99 @@ function buildSnippets() {
     name.addEventListener("change", save_);
     text.addEventListener("change", save_);
     row.append(name, text, remove);
+    list.append(row);
+  });
+}
+
+// Szybkie kroki: nazwa, oznaczenia i folder docelowy. Listy folderów i etykiet
+// pochodzą z Thunderbirda (API dodatku), bo strona ustawień ich nie widzi.
+let quickShown = "";
+async function buildQuick() {
+  const list = document.getElementById("quickList");
+  quickShown = JSON.stringify(settings.quickSteps);
+  const [folders, tags] = await Promise.all([
+    browser.ribbonbird.listFolders().catch(() => []),
+    browser.ribbonbird.listTags().catch(() => []),
+  ]);
+  list.replaceChildren();
+  const collect = () => {
+    const rows = [...list.querySelectorAll(".quick")].map(row => ({
+      name: row.querySelector(".q-name").value,
+      markRead: row.querySelector(".q-read").checked,
+      flag: row.querySelector(".q-flag").checked,
+      tag: row.querySelector(".q-tag").value,
+      moveTo: row.querySelector(".q-move").value,
+    }));
+    quickShown = JSON.stringify(rows);
+    save({ quickSteps: rows });
+  };
+  const option = (select, value, label) => {
+    const o = document.createElement("option");
+    o.value = value;
+    o.textContent = label;
+    select.append(o);
+  };
+  const check = (cls, label, value) => {
+    const wrap = document.createElement("label");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.className = cls;
+    box.checked = value;
+    box.addEventListener("change", collect);
+    wrap.append(box, " " + label);
+    return wrap;
+  };
+  const pick = (cls, label, select) => {
+    select.className = cls;
+    select.addEventListener("change", collect);
+    const wrap = document.createElement("label");
+    wrap.append(label + " ", select);
+    return wrap;
+  };
+  settings.quickSteps.forEach((step, index) => {
+    const row = document.createElement("div");
+    row.className = "quick";
+    const name = document.createElement("input");
+    name.type = "text";
+    name.className = "q-name";
+    name.value = step.name;
+    name.placeholder = msg("quickName");
+    name.setAttribute("aria-label", msg("quickName"));
+    name.addEventListener("change", collect);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = msg("snippetRemove");
+    remove.addEventListener("click", () => {
+      save({ quickSteps: settings.quickSteps.filter((_, i) => i !== index) });
+      buildQuick();
+    });
+    const tag = document.createElement("select");
+    option(tag, "", msg("quickNone"));
+    for (const item of tags) {
+      option(tag, item.key, item.name);
+    }
+    if (step.tag && !tags.some(item => item.key === step.tag)) {
+      option(tag, step.tag, step.tag);
+    }
+    tag.value = step.tag;
+    const move = document.createElement("select");
+    option(move, "", msg("quickNone"));
+    option(move, "trash", msg("quickTrash"));
+    for (const item of folders) {
+      option(move, item.uri, item.name);
+    }
+    if (step.moveTo && step.moveTo !== "trash" && !folders.some(item => item.uri === step.moveTo)) {
+      option(move, step.moveTo, "? " + step.moveTo);
+    }
+    move.value = step.moveTo;
+    row.append(
+      name,
+      remove,
+      check("q-read", msg("quickRead"), step.markRead),
+      check("q-flag", msg("quickFlag"), step.flag),
+      pick("q-tag", msg("quickTag"), tag),
+      pick("q-move", msg("quickMove"), move)
+    );
     list.append(row);
   });
 }
@@ -250,6 +348,9 @@ browser.storage.onChanged.addListener(async (changes, area) => {
     if (JSON.stringify(settings.snippets) !== snippetsShown) {
       buildSnippets();
     }
+    if (JSON.stringify(settings.quickSteps) !== quickShown) {
+      buildQuick();
+    }
     render();
   }
 });
@@ -267,6 +368,7 @@ Promise.all([browser.storage.local.get(), browser.ribbonbird.systemDark()]).then
   translatePage();
   build();
   buildSnippets();
+  buildQuick();
   render();
   buildPerformance();
   buildUpdates();
