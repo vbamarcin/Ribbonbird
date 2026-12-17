@@ -290,10 +290,17 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     const order = ["auto", "light", "dark"];
     request({ mode: order[(order.indexOf(getSettings().modeSetting) + 1) % order.length] });
   });
+  // Gęstość listy: wygodna, kompaktowa, jeden wiersz.
+  const density = button("om-quick-button");
+  density.id = "om-density";
+  density.addEventListener("click", () => {
+    const order = ["comfortable", "compact", "dense"];
+    request({ density: order[(order.indexOf(getSettings().density) + 1) % order.length] });
+  });
   const palette = button("om-quick-button");
   palette.id = "om-palette";
   palette.title = t("secAccent");
-  palette.append(icon("theme"), html("span", "om-dot"));
+  palette.append(icon("theme"));
 
   const panel = doc.createXULElement("panel");
   panel.id = "om-colors";
@@ -318,7 +325,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   panel.append(swatches, more);
   (doc.getElementById("mainPopupSet") || doc.documentElement).append(panel);
   palette.addEventListener("click", () => panel.openPopup(palette, { position: "after_end" }));
-  quick.append(mode, palette);
+  quick.append(density, mode, palette);
   tabs.append(quick);
 
   // Obserwowane foldery: wybór w okienku pod przyciskiem.
@@ -518,6 +525,9 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     mode.replaceChildren(icon({ auto: "auto", light: "sun", dark: "moon" }[chosen]));
     mode.title = `${t("secMode")}: ${t(`mode_${chosen}`)}`;
     mode.setAttribute("aria-label", mode.title);
+    density.replaceChildren(icon(`density-${settings.density}`));
+    density.title = `${t("density")}: ${t(`density_${settings.density}`)}`;
+    density.setAttribute("aria-label", density.title);
     palette.setAttribute("aria-label", palette.title);
     for (const swatch of swatches.children) {
       swatch.setAttribute("aria-checked", swatch.dataset.color === settings.chosenAccent);

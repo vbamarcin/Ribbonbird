@@ -1,8 +1,8 @@
 ## What's new
 
-- **Automatic theme:** Ribbonbird can follow your system's light or dark setting and switch by itself. Choose it in the settings, or click the theme button on the ribbon (automatic, light, dark).
-- **Single-line message list:** a new list density next to comfortable and compact. Avatar, sender, subject with a preview and date fit in one row, so many more messages fit on screen. Choose it in the settings under "List density".
-- Fixed: on Thunderbird 140 ESR the avatars on message cards did not show.
+- **List density button on the ribbon,** next to the theme button: click to cycle comfortable, compact and single line.
+- Removed the colored dot next to the color button.
+- Fixed: after changing the list density, rows could stay too tall or too short until a restart.
 
 ## Install
 

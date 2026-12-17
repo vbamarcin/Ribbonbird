@@ -81,6 +81,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.previewTried = new Set();
     this.previewQueue = new Map(); // folder -> klucze wiadomości bez podglądu
     this.rowPatches = new Map(); // Document -> przywrócenie wysokości wierszy
+    this.rowQueues = new Map(); // Document -> kolejka przeliczeń wysokości
     this.ribbons = new Map(); // okno główne -> wstążka
     this.listeners = new Set();
     this.themeListeners = new Set();
@@ -875,16 +876,23 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.rowPatches.delete(doc);
     if (key !== "1|0|0|0|0") {
       const original = pane.densityChange;
-      pane.densityChange = async function () {
-        await original.call(this);
-        const size = parseFloat(win.getComputedStyle(doc.documentElement).fontSize);
-        const rows = this.rowCount;
-        if (dense) {
-          // Jedna linia tekstu; podgląd stoi obok tematu, nie pod nim.
-          card.ROW_HEIGHT = Math.ceil(2.4 * size * scale) + gap;
-          return;
-        }
-        card.ROW_HEIGHT += gap - trim + Math.ceil(1.5 * size * ((rows + preview) * scale - rows));
+      const queues = this.rowQueues;
+      // Przeliczenia idą jedno po drugim: nakładające się dodawałyby swoje
+      // poprawki do jednej wysokości (po zmianie gęstości wiersze rosły).
+      pane.densityChange = function () {
+        const run = (queues.get(doc) || Promise.resolve()).then(async () => {
+          await original.call(this);
+          const size = parseFloat(win.getComputedStyle(doc.documentElement).fontSize);
+          const rows = this.rowCount;
+          if (dense) {
+            // Jedna linia tekstu; podgląd stoi obok tematu, nie pod nim.
+            card.ROW_HEIGHT = Math.ceil(2.4 * size * scale) + gap;
+            return;
+          }
+          card.ROW_HEIGHT += gap - trim + Math.ceil(1.5 * size * ((rows + preview) * scale - rows));
+        });
+        queues.set(doc, run.catch(() => {}));
+        return run;
       };
       this.rowPatches.set(doc, { key, restore: () => (pane.densityChange = original) });
       win.addEventListener("unload", () => this.rowPatches.delete(doc), { once: true });

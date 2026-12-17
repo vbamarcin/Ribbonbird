@@ -187,13 +187,6 @@
     block-size: 20px !important;
   }
 
-  .om-quick-button .om-dot {
-    inline-size: 12px;
-    block-size: 12px;
-    border-radius: 50%;
-    background: var(--om-accent);
-  }
-
   #om-colors .om-swatches {
     display: grid;
     grid-template-columns: repeat(5, 28px);
