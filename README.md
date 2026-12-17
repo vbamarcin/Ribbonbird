@@ -48,6 +48,37 @@ One row above your accounts shows unread mail from **all your accounts**, with a
 
 ![All unread from every account](screenshots/unread.png)
 
+### Tools: clean up, export, reuse
+
+<img src="screenshots/tools-tab.png" alt="The Tools tab of the ribbon">
+
+A **Tools** tab collects things Thunderbird has no button for.
+
+**Remove duplicates, and see why they are duplicates.** Run it on the current folder or on every account. Ribbonbird finds messages that share a Message-ID inside one folder, then shows every group in a list before anything moves:
+
+![Duplicate review: each copy with its content match in percent](screenshots/duplicates.png)
+
+- Every copy is compared with the one that stays, over the **whole text including attachments**. The **content match is shown in percent**: 100% means identical character for character, anything lower is shown with its real value (for example 90.9%) and is never rounded up.
+- The **headers that differ** are named in their own column. A different `Received` line is normal for a copy that arrived by another route, and does not change the content.
+- Copies at 100% are ticked for you; copies below 100% are not. Tick or untick any of them, or use "Select only identical" and "Select none".
+- The first copy of each group stays (one with a star or a tag is preferred, then the oldest). The rest go to **Trash, never deleted for good**.
+- Messages without a Message-ID, and the Trash, Junk, Outbox and search folders, are left alone.
+
+**Save mail the way you need it.** "Save selected as…" and "Save folder as…" open a menu:
+
+| Format | What you get |
+| --- | --- |
+| **EML** | the whole message, openable in any mail program |
+| **HTML** | one readable page per message: sender, recipients, date, attachment names and the body. Scripts and remote content are switched off, so the file loads nothing from the internet |
+| **PDF** | one A4 document per message, without a browser header or footer |
+| **CSV** | one list for **Excel**: folder, date, sender, recipients, subject, size, read, starred, tags, attachments. UTF-8, so Polish letters open correctly; cells that Excel would read as a formula are made safe |
+
+Files are named by date and subject. A progress box with a Cancel button shows while it works. Images embedded in a message are not included in HTML and PDF.
+
+**Snippets.** Keep your own ready-made texts (replies, signatures, a standard answer) in the settings and insert them from the **Snippets** button in the compose window. Plain text and HTML messages both work.
+
+The **Add-on updates** button lives on this tab too.
+
 ### A compose window that helps
 
 A ribbon with Message, Insert and Options tabs, buttons of your other add-ons on it, and a **light page** switch so signatures stay readable in the dark theme.
@@ -123,7 +154,7 @@ Developed on **Thunderbird 162 on Windows 11** and checked on **153 ESR and 140 
 
 ## Privacy
 
-Ribbonbird sends no data about you or your mail: no analytics, no downloaded avatars. The only network request is Thunderbird asking GitHub whether a newer version exists (and downloading it). Message previews are read only from mail already stored on your computer.
+Ribbonbird sends no data about you or your mail: no analytics, no downloaded avatars. The only network request is Thunderbird asking GitHub whether a newer version exists (and downloading it). Message previews are read only from mail already stored on your computer. Duplicate checks and exports work locally: copies are compared on your computer, temporary files are removed right away, and exported files go only to the folder you choose.
 
 ## Help it grow
 
@@ -139,7 +170,7 @@ The icons are generated from the npm package `@fluentui/svg-icons` with [`tools/
 
 | Path | What is inside |
 | --- | --- |
-| `api/` | the ribbon, compose window, menus, unread view, avatars, performance tools |
+| `api/` | the ribbon, compose window, menus, unread view, avatars, performance tools, the Tools tab (duplicates and export) |
 | `styles/` | the CSS, one file per optional part |
 | `options/` | settings page |
 | `_locales/` | translations |
