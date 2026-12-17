@@ -1510,5 +1510,14 @@
   },
   "meetChip": {
     "message": "Dodamy link do spotkania wideo"
+  },
+  "meetBook": {
+    "message": "Książka adresowa"
+  },
+  "meetNoContacts": {
+    "message": "Brak kontaktów do dodania."
+  },
+  "meetJoinShort": {
+    "message": "Dołącz"
   }
 }

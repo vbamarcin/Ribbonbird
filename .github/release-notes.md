@@ -1,4 +1,4 @@
 ## What's new
 
-- **Video meetings in one window.** Fill in the form and press "Send invitations" (or "Save to calendar" without attendees). Thunderbird's event window is now only behind "More options".
-- **The meeting form looks like Outlook's new meeting window:** a command bar with Send first, and rows with icons for title, attendees, time, place and details.
+- **Attendees from your address book** in the meeting window: suggestions while you type (arrows and Enter work) and an "Address book" button with all contacts to click.
+- **Reminders look like Outlook's:** a card per meeting with the time left highlighted, buttons in one row and a "Join" button for meetings with a link.

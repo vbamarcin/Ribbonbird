@@ -27,6 +27,151 @@ this.meetTools = {
     return writable.sort((a, b) => (b.id === selected) - (a.id === selected));
   },
 
+  // People of the local address books (also the synchronised CardDAV ones).
+  contacts() {
+    const found = new Map();
+    for (const directory of MailServices.ab.directories) {
+      let cards = [];
+      try {
+        cards = [...directory.childCards];
+      } catch (e) {
+        continue; // e.g. LDAP, which can only be searched on the server
+      }
+      for (const card of cards) {
+        const email = !card.isMailList && card.primaryEmail;
+        if (email?.includes("@") && !found.has(email.toLowerCase())) {
+          found.set(email.toLowerCase(), { email, name: card.displayName || "" });
+        }
+      }
+    }
+    return [...found.values()].sort((a, b) => (a.name || a.email).localeCompare(b.name || b.email));
+  },
+
+  // Suggestions under the attendees field while typing, and the whole address
+  // book behind the button next to it. Nothing leaves the computer.
+  picker(win, t, html, input) {
+    const all = this.contacts();
+    // Ignore accents, so "lukasz" finds "Łukasz".
+    const fold = text => text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l");
+    const list = html("div", "om-mt-suggest");
+    list.setAttribute("role", "listbox");
+    list.hidden = true;
+    const button = html("button", "om-mt-book", t("meetBook"));
+    button.type = "button";
+    let shown = [];
+    let active = 0;
+    let whole = false;
+
+    // Addresses of the field; a comma inside a quoted name does not split it.
+    const parts = () => {
+      const out = [""];
+      let quoted = false;
+      for (const char of input.value) {
+        if (char === '"') {
+          quoted = !quoted;
+        }
+        if (!quoted && (char === "," || char === ";")) {
+          out.push("");
+        } else {
+          out[out.length - 1] += char;
+        }
+      }
+      return out;
+    };
+    const close = () => {
+      list.hidden = true;
+      whole = false;
+    };
+    const mark = () => {
+      [...list.children].forEach((row, i) => row.setAttribute("aria-selected", i === active));
+      list.children[active]?.scrollIntoView({ block: "nearest" });
+    };
+    const add = person => {
+      const kept = parts();
+      if (!whole || !kept.at(-1).includes("@")) {
+        kept.pop(); // the unfinished text the suggestion replaces
+      }
+      const name = /[,;:<>()@"\\[\]]/.test(person.name) ? `"${person.name.replace(/"/g, "'")}"` : person.name;
+      const address = name ? `${name} <${person.email}>` : person.email;
+      input.value = [...kept.map(x => x.trim()).filter(Boolean), address].join(", ") + ", ";
+      input.dispatchEvent(new win.Event("change"));
+      input.focus();
+    };
+    const show = () => {
+      const chosen = input.value.toLowerCase();
+      const typed = whole ? "" : fold(parts().at(-1).trim());
+      shown = all
+        .filter(c => !chosen.includes(c.email.toLowerCase()))
+        .filter(c => fold(`${c.name} ${c.email}`).includes(typed))
+        .slice(0, whole ? 500 : 8);
+      list.replaceChildren();
+      active = 0;
+      if (!whole && (!typed || !shown.length)) {
+        list.hidden = true;
+        return;
+      }
+      for (const person of shown) {
+        const row = html("div", "om-mt-person");
+        row.setAttribute("role", "option");
+        row.append(html("b", "", person.name || person.email), html("span", "", person.name ? person.email : ""));
+        // mousedown, so the field keeps the focus.
+        row.addEventListener("mousedown", event => {
+          event.preventDefault();
+          const browsing = whole;
+          add(person);
+          if (browsing) {
+            whole = true;
+            show();
+          } else {
+            close();
+          }
+        });
+        list.append(row);
+      }
+      if (!shown.length) {
+        list.append(html("div", "om-mt-none", t("meetNoContacts")));
+      }
+      list.hidden = false;
+      mark();
+    };
+
+    input.addEventListener("input", () => {
+      whole = false;
+      show();
+    });
+    input.addEventListener("keydown", event => {
+      if (list.hidden) {
+        return;
+      }
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        active = (active + (event.key === "ArrowDown" ? 1 : -1) + shown.length) % (shown.length || 1);
+        mark();
+      } else if ((event.key === "Enter" || event.key === "Tab") && shown[active]) {
+        add(shown[active]);
+        close();
+      } else if (event.key === "Escape") {
+        close();
+      } else {
+        return;
+      }
+      // Escape closes the list, not the whole form.
+      event.preventDefault();
+      event.stopPropagation();
+    });
+    input.addEventListener("blur", close);
+    button.addEventListener("mousedown", event => event.preventDefault());
+    button.addEventListener("click", () => {
+      if (whole && !list.hidden) {
+        close();
+        return;
+      }
+      input.focus();
+      whole = true;
+      show();
+    });
+    return { button, list };
+  },
+
   // The form before the event, laid out like Outlook's "New meeting": a command
   // bar with Send first, then one row per thing with an icon in front.
   // "overlay" comes from the Tools tab module (the same window as its lists).
@@ -95,7 +240,16 @@ this.meetTools = {
       .om-meet input:hover, .om-meet select:hover, .om-meet textarea:hover { border-color: var(--om-border); }
       .om-meet input:focus, .om-meet textarea:focus, .om-meet select:focus { border-color: var(--om-accent); outline: none; }
       .om-meet select option { background: var(--om-raised); color: var(--om-text); }
-      .om-meet .om-mt-title, .om-meet .om-mt-people, .om-meet .om-mt-notes { flex: 1 1 100%; width: 100%; }
+      .om-meet .om-mt-title, .om-meet .om-mt-notes { flex: 1 1 100%; width: 100%; }
+      .om-meet .om-mt-people { flex: 1 1 16em; }
+      .om-meet .om-mt-book { border: 1px solid var(--om-border); border-radius: 4px; background: transparent; color: var(--om-text); }
+      .om-meet .om-mt-book:hover { background: var(--om-hover); }
+      .om-mt-suggest { flex: 1 1 100%; max-height: 216px; overflow: auto; padding: 4px; border: 1px solid var(--om-strong);
+        border-radius: 6px; background: var(--om-raised); box-shadow: 0 6px 18px var(--om-shadow); }
+      .om-mt-suggest[hidden] { display: none; }
+      .om-mt-person, .om-mt-none { display: flex; gap: 10px; align-items: baseline; padding: 6px 8px; border-radius: 4px; cursor: pointer; }
+      .om-mt-person span { opacity: .7; }
+      .om-mt-person:hover, .om-mt-person[aria-selected="true"] { background: var(--om-hover); }
       .om-meet .om-mt-title { font-size: 21px; font-weight: 600; }
       .om-meet .om-mt-notes { min-height: 130px; resize: vertical; }
       .om-meet .om-mt-date, .om-meet .om-mt-time, .om-meet .om-mt-length, .om-meet .om-mt-calendar { border-color: var(--om-border); }
@@ -108,6 +262,7 @@ this.meetTools = {
 
     const title = input("text", "", "om-mt-title", t("meetAddTitle"));
     const people = input("text", "", "om-mt-people", t("meetInvite"));
+    const book = inMail ? null : this.picker(win, t, html, people);
     const date = input("date", `${next.getFullYear()}-${pad(next.getMonth() + 1)}-${pad(next.getDate())}`, "om-mt-date", t("meetDate"));
     const times = [];
     for (let minutes = 0; minutes < 24 * 60; minutes += 15) {
@@ -194,13 +349,14 @@ this.meetTools = {
     if (!inMail) {
       const label = () => (create.querySelector(".om-mt-label").textContent = t(people.value.trim() ? "meetSend" : "meetSave"));
       people.addEventListener("input", label);
+      people.addEventListener("change", label);
       label();
     }
 
     const body = html("div", "om-mt-body");
     body.append(
       row("template", title),
-      ...(inMail ? [] : [row("book", people)]),
+      ...(inMail ? [] : [row("book", people, book.button, book.list)]),
       row("clock", date, time, end, length),
       row("video", chip),
       ...(list.length > 1 ? [row("new-event", calendar)] : []),

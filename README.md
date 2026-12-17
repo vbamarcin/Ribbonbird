@@ -117,7 +117,9 @@ Bring your own key for OpenAI, Anthropic, Google Gemini, xAI, Groq or OpenRouter
 
 ### Video meetings
 
-**Video meeting** on the Tools tab is one window, as in Teams: title, date, start time, length and attendees. **Send invitations** adds it to your calendar with a fresh [Jitsi Meet](https://meet.jit.si/) link and mails the attendees; **More options** opens Thunderbird's event window instead. **Meeting** in the compose window asks for the same details and puts a tidy card with date, time, length and a Join button into the message. The room name is long and random, and the link is created on your computer. You can point it at your own Jitsi server in the settings. On meet.jit.si the person who starts the meeting has to sign in; guests do not.
+**Video meeting** on the Tools tab is one window, as in Teams: title, date, start time, length and attendees, with suggestions from your address book as you type and a list of all contacts to pick from. **Send invitations** adds it to your calendar with a fresh [Jitsi Meet](https://meet.jit.si/) link and mails the attendees; **More options** opens Thunderbird's event window instead. **Meeting** in the compose window asks for the same details and puts a tidy card with date, time, length and a Join button into the message. The room name is long and random, and the link is created on your computer. You can point it at your own Jitsi server in the settings. On meet.jit.si the person who starts the meeting has to sign in; guests do not.
+
+Reminders follow the same style, and a meeting with a link gets a **Join** button right in the reminder window.
 
 ### Right-click menus that make sense
 

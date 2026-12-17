@@ -175,3 +175,82 @@
     font-weight: 600 !important;
   }
 }
+
+/* Okno przypomnień jak w Outlooku: karty, czas „za ile” w kolorze przewodnim,
+   przyciski w jednym rzędzie z wyróżnionym „Dołącz” (dodaje api/alarm.js). */
+@-moz-document url("chrome://calendar/content/calendar-alarm-dialog.xhtml") {
+  #alarm-richlist {
+    appearance: none !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    border: none !important;
+    background: var(--om-base) !important;
+  }
+
+  #alarm-richlist > richlistitem {
+    align-items: center !important;
+    margin: 0 0 6px !important;
+    padding: 12px 14px !important;
+    border: 1px solid var(--om-border) !important;
+    border-inline-start: 4px solid var(--om-accent) !important;
+    border-radius: 8px !important;
+    background: var(--om-raised) !important;
+    color: var(--om-text) !important;
+  }
+
+  #alarm-richlist > richlistitem[selected="true"] {
+    border-color: var(--om-accent) !important;
+  }
+
+  #alarm-richlist .alarm-title-label {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+  }
+
+  #alarm-richlist .alarm-date-label {
+    opacity: 0.75;
+  }
+
+  #alarm-richlist .alarm-relative-date-label {
+    margin-inline: 12px !important;
+    color: var(--om-accent) !important;
+    font-weight: 600 !important;
+  }
+
+  #alarm-richlist .alarm-action-buttons {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+
+  #alarm-richlist .alarm-action-buttons > button,
+  #alarm-actionbar > button {
+    appearance: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 6px 14px !important;
+    border: 1px solid var(--om-strong) !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    color: var(--om-text) !important;
+  }
+
+  #alarm-richlist .alarm-action-buttons > button:hover,
+  #alarm-actionbar > button:hover {
+    background: var(--om-hover) !important;
+  }
+
+  #alarm-richlist .alarm-action-buttons > button.om-join {
+    border-color: transparent !important;
+    background: var(--om-accent) !important;
+    color: var(--om-accent-text) !important;
+    font-weight: 600 !important;
+  }
+
+  #alarm-actionbar {
+    gap: 8px !important;
+    padding: 8px 10px !important;
+    border-top: 1px solid var(--om-border) !important;
+    background: var(--om-deep) !important;
+  }
+}

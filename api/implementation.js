@@ -110,6 +110,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.listeners = new Set();
     this.themeListeners = new Set();
     this.systemQueries = new Map(); // okno główne -> śledzenie trybu systemu
+    this.alarmWindows = new Map(); // okno przypomnień -> przyciski „Dołącz”
     this.watchMenus = new Map(); // about:3pane -> pozycja menu folderów
     this.storageRows = new Map(); // about:3pane -> widget zajętości poczty
     this.composeRibbons = new Map(); // okno pisania -> wstążka
@@ -185,6 +186,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     Services.scriptloader.loadSubScript(
       `resource://ribbonbird/api/meet.js?v=${this.extension.version}`,
       this.meetScript
+    );
+
+    this.alarmScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/alarm.js?v=${this.extension.version}`,
+      this.alarmScript
     );
 
     this.updateScript = {};
@@ -598,6 +605,15 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
 
   watch(doc) {
     const url = doc?.documentURI;
+    if (url === "chrome://calendar/content/calendar-alarm-dialog.xhtml" && this.settings) {
+      const win = doc.defaultView;
+      if (doc.readyState === "complete") {
+        this.syncAlarm(win);
+      } else {
+        win.addEventListener("load", () => this.syncAlarm(win), { once: true });
+      }
+      return;
+    }
     if (url === "chrome://messenger/content/messengercompose/messengercompose.xhtml" && this.settings) {
       const win = doc.defaultView;
       if (doc.readyState === "complete") {
@@ -823,6 +839,17 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.updateTimers = timers;
     this.updateFirst = timers.setTimeout(check, 45000);
     this.updateEvery = timers.setInterval(check, 30 * 60 * 1000);
+  }
+
+  syncAlarm(win) {
+    if (this.alarmWindows.has(win)) {
+      return;
+    }
+    const added = this.alarmScript.alarmTools.attach(win, this.extension.localeData.localizeMessage("meetJoinShort"));
+    if (added) {
+      this.alarmWindows.set(win, added);
+      win.addEventListener("unload", () => this.alarmWindows.delete(win), { once: true });
+    }
   }
 
   syncStorage(doc) {
@@ -1163,6 +1190,10 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     if (isAppShutdown || !this.started) {
       return;
     }
+    for (const added of this.alarmWindows.values()) {
+      added.remove();
+    }
+    this.alarmWindows.clear();
     this.watchScript.watchTools.stop();
     this.alertTimers?.clearTimeout(this.alertFirst);
     this.alertTimers?.clearInterval(this.alertEvery);
