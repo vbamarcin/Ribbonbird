@@ -229,11 +229,8 @@ async function showProvider() {
   $("aiKeyState").textContent = msg(saved ? "aiKeySaved" : "aiKeyMissing");
 }
 
-// Własne style zastępują domyślne dopiero po pierwszej zmianie.
-const aiStyles = () =>
-  settings.aiStyles.length
-    ? settings.aiStyles
-    : ["Formal", "Short", "Casual", "Fix"].map(key => ({ name: msg("aiStyle" + key), prompt: msg("aiPrompt" + key) }));
+// Własne style: trafiają do menu „Przepisz” pod „Moje style”, obok wbudowanych.
+const aiStyles = () => settings.aiStyles;
 
 function buildAiStyles() {
   const list = document.getElementById("aiStyleList");

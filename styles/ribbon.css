@@ -582,6 +582,29 @@
 
 /* Asystent AI: okienko pod przyciskiem w oknie pisania. */
 @-moz-document url("chrome://messenger/content/messengercompose/messengercompose.xhtml") {
+  /* Menu i podmenu AI w tych samych kolorach co reszta aplikacji. */
+  #om-ai-menu,
+  #om-ai-menu menupopup {
+    --panel-background: var(--om-raised) !important;
+    --panel-background-color: var(--om-raised) !important;
+    --panel-color: var(--om-text) !important;
+    --panel-text-color: var(--om-text) !important;
+    --panel-border-color: var(--om-strong) !important;
+    --panel-border-radius: 10px !important;
+    --panel-padding-block: 5px !important;
+    --panel-separator-color: var(--om-border) !important;
+    --menuitem-hover-background-color: var(--om-hover) !important;
+    --menuitem-vertical-padding: 6px !important;
+    font: var(--om-font) "Segoe UI Variable Text", "Segoe UI", sans-serif !important;
+  }
+
+  #om-ai-menu menu,
+  #om-ai-menu menuitem {
+    margin-inline: 5px !important;
+    padding-inline: 8px 12px !important;
+    border-radius: 6px !important;
+  }
+
   #om-ai .om-ai-box {
     display: flex;
     flex-direction: column;

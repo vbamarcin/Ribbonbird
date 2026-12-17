@@ -16,8 +16,45 @@ const AI_PROVIDERS = {
   openrouter: { name: "OpenRouter", type: "openai", base: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini" },
   ollama: { name: "Ollama (local)", type: "openai", base: "http://localhost:11434/v1", model: "llama3.2", noKey: true },
 };
-const AI_LANGUAGES = { pl: "Polish", en: "English", de: "German", fr: "French", es: "Spanish", uk: "Ukrainian" };
-const AI_STYLE_KEYS = ["Formal", "Short", "Casual", "Fix"];
+const AI_LANGUAGES = { pl: "Polish", en: "English", de: "German", fr: "French", es: "Spanish", it: "Italian", cs: "Czech", uk: "Ukrainian" };
+// Ready-made templates of the Rewrite menu: [category, [[template, instruction]]].
+const AI_CATEGORIES = [
+  ["official", [
+    ["polite", "Formal, professional and polite business email, with a suitable greeting and closing."],
+    ["request", "Formal business request: state clearly what is needed, why and by when, using only facts from the text."],
+    ["reminder", "Polite but firm formal reminder about a matter that is still open."],
+    ["decline", "Tactful formal refusal that stays respectful and keeps the relationship good."],
+    ["complaint", "Formal, factual complaint: the problem, its effect and the expected solution, without emotional wording."],
+  ]],
+  ["casual", [
+    ["team", "Friendly, relaxed but professional message to a colleague from the same company."],
+    ["brief", "Very short, direct and friendly work message."],
+    ["help", "Friendly request for help from a colleague, easy to say yes to."],
+    ["thanks", "Warm, natural thank you in a work context."],
+  ]],
+  ["private", [
+    ["warm", "Warm, personal message to someone close."],
+    ["relaxed", "Informal and natural, everyday language."],
+    ["humor", "Light humour and positive energy, keeping the meaning."],
+    ["wishes", "Turn the text into sincere, personal good wishes."],
+  ]],
+  ["proof", [
+    ["fix", "Fix spelling, grammar and punctuation only. Change nothing else."],
+    ["polish", "Fix mistakes and improve flow and style, keeping the meaning and tone."],
+    ["plain", "Rewrite in plain, simple language that is easy to understand."],
+  ]],
+  ["form", [
+    ["shorter", "Make it shorter and clearer, keeping every fact."],
+    ["longer", "Expand into fuller sentences without adding new facts."],
+    ["bullets", "Turn it into a short introduction and a clear bulleted list, using '- ' for bullets."],
+    ["calm", "Keep the point but remove irritation and blame; make it calm and constructive."],
+  ]],
+  ["it", [
+    ["tech", "Precise technical IT language; English technical terms are fine."],
+    ["ticket", "Turn it into an IT support request: what happens, since when, what was tried, impact. Use only facts from the text."],
+    ["explain", "Explain it so that a non-technical person understands, without jargon."],
+  ]],
+];
 const LOGIN_ORIGIN = "chrome://ribbonbird";
 
 this.aiTools = {
@@ -125,34 +162,58 @@ this.aiTools = {
     }
   },
 
-  styles(settings, t) {
-    return settings.aiStyles?.length
-      ? settings.aiStyles
-      : AI_STYLE_KEYS.map(key => ({ name: t("aiStyle" + key), prompt: t("aiPrompt" + key) }));
-  },
-
-  // Menu under a ribbon button (styles, languages).
+  // Menu under a ribbon button. An entry is [label, action] or [label, entries]
+  // for a submenu; null draws a separator.
   menu(win, anchor, entries) {
     const doc = win.document;
     doc.getElementById("om-ai-menu")?.remove();
+    const fill = (popup, list) => {
+      for (const entry of list) {
+        if (!entry) {
+          popup.append(doc.createXULElement("menuseparator"));
+          continue;
+        }
+        const [label, target] = entry;
+        const submenu = Array.isArray(target);
+        const item = doc.createXULElement(submenu ? "menu" : "menuitem");
+        item.setAttribute("label", label);
+        if (submenu) {
+          const child = doc.createXULElement("menupopup");
+          fill(child, target);
+          item.append(child);
+        } else {
+          item.addEventListener("command", target);
+        }
+        popup.append(item);
+      }
+    };
     const popup = doc.createXULElement("menupopup");
     popup.id = "om-ai-menu";
-    for (const [label, action] of entries) {
-      const item = doc.createXULElement("menuitem");
-      item.setAttribute("label", label);
-      item.addEventListener("command", action);
-      popup.append(item);
-    }
+    fill(popup, entries);
     (doc.getElementById("mainPopupSet") || doc.documentElement).append(popup);
     popup.openPopup(anchor, { position: "after_start" });
   },
 
+  // Translate, the built-in categories and the user's own styles.
+  rewriteMenu(settings, t, open) {
+    const languages = Object.keys(AI_LANGUAGES).map(lang => [t("aiLang_" + lang), () => open({ kind: "translate", lang })]);
+    const style = (name, prompt) => [name, () => open({ kind: "rewrite", style: { name, prompt } })];
+    const categories = AI_CATEGORIES.map(([category, items]) => [
+      t("aiCat_" + category),
+      items.map(([key, prompt]) => style(t("aiTpl_" + key), prompt)),
+    ]);
+    const own = (settings.aiStyles || []).filter(item => item.name.trim() && item.prompt.trim());
+    if (own.length) {
+      categories.push([t("aiCat_own"), own.map(item => style(item.name, item.prompt))]);
+    }
+    return { languages, entries: [[t("btnAiTranslate"), languages], null, ...categories] };
+  },
+
   show(win, anchor, kind, t, settings, openSettings) {
     const open = task => this.panel(win, anchor, task, t, settings, openSettings);
-    if (kind === "rewrite") {
-      this.menu(win, anchor, this.styles(settings, t).map(style => [style.name, () => open({ kind, style })]));
-    } else if (kind === "translate") {
-      this.menu(win, anchor, Object.keys(AI_LANGUAGES).map(lang => [t("aiLang_" + lang), () => open({ kind, lang })]));
+    if (kind === "rewrite" || kind === "translate") {
+      const { languages, entries } = this.rewriteMenu(settings, t, open);
+      this.menu(win, anchor, kind === "translate" ? languages : [...entries, null, [t("aiSettings"), openSettings]]);
     } else {
       open({ kind });
     }

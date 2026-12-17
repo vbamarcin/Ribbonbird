@@ -109,7 +109,7 @@ A message opened in its own window gets a ribbon too: delete, reply, move and co
 
 ### AI assistant (optional, off by default)
 
-Switch it on in the settings and the compose window gets an **AI** group: **Rewrite** the selected text in one of your styles, **Translate** it, **Write** a message from a few notes, or suggest a **Subject**.
+Switch it on in the settings and the compose window gets an **AI** group: **Rewrite** the selected text with ready-made templates in categories (official business, casual business, private, proofreading, length and form, IT) or your own styles, **Translate** it into one of eight languages, **Write** a message from a few notes, or suggest a **Subject**.
 
 **Only what you select is sent.** The box in the panel shows exactly the text that will leave your computer: no subject, no quoted thread, no addresses, nothing else from the message. Nothing is sent until you press Send.
 

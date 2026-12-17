@@ -1170,7 +1170,7 @@
     "message": "Działa."
   },
   "aiStyles": {
-    "message": "Style przepisywania"
+    "message": "Moje style przepisywania"
   },
   "aiStyleAdd": {
     "message": "Dodaj styl"
@@ -1180,30 +1180,6 @@
   },
   "aiStylePrompt": {
     "message": "Instrukcja dla AI"
-  },
-  "aiStyleFormal": {
-    "message": "Oficjalnie"
-  },
-  "aiPromptFormal": {
-    "message": "Formalny, profesjonalny i uprzejmy ton, z formami grzecznościowymi."
-  },
-  "aiStyleShort": {
-    "message": "Krócej"
-  },
-  "aiPromptShort": {
-    "message": "Krócej i jaśniej, bez gubienia żadnej informacji."
-  },
-  "aiStyleCasual": {
-    "message": "Na luzie"
-  },
-  "aiPromptCasual": {
-    "message": "Przyjazny, nieformalny i naturalny ton."
-  },
-  "aiStyleFix": {
-    "message": "Popraw błędy"
-  },
-  "aiPromptFix": {
-    "message": "Popraw tylko pisownię, gramatykę i interpunkcję. Niczego więcej nie zmieniaj."
   },
   "btnAiRewrite": {
     "message": "Przepisz"
@@ -1218,7 +1194,7 @@
     "message": "Temat"
   },
   "tip_btnAiRewrite": {
-    "message": "Przepisuje zaznaczony tekst w wybranym stylu. Wysyłane jest tylko zaznaczenie."
+    "message": "Gotowe style w kategoriach i tłumaczenie dla zaznaczonego tekstu. Wysyłane jest tylko zaznaczenie."
   },
   "tip_btnAiTranslate": {
     "message": "Tłumaczy zaznaczony tekst. Wysyłane jest tylko zaznaczenie."
@@ -1294,5 +1270,104 @@
   },
   "aiLang_uk": {
     "message": "ukraiński"
+  },
+  "aiCat_own": {
+    "message": "Moje style"
+  },
+  "aiStylesHint": {
+    "message": "Menu „Przepisz” ma już gotowe style w kategoriach. Twoje pojawią się tam pod „Moje style”."
+  },
+  "aiLang_it": {
+    "message": "włoski"
+  },
+  "aiLang_cs": {
+    "message": "czeski"
+  },
+  "aiCat_official": {
+    "message": "Oficjalny mail biznesowy"
+  },
+  "aiTpl_polite": {
+    "message": "Formalnie i uprzejmie"
+  },
+  "aiTpl_request": {
+    "message": "Prośba o działanie"
+  },
+  "aiTpl_reminder": {
+    "message": "Przypomnienie"
+  },
+  "aiTpl_decline": {
+    "message": "Grzeczna odmowa"
+  },
+  "aiTpl_complaint": {
+    "message": "Reklamacja"
+  },
+  "aiCat_casual": {
+    "message": "Luźny mail biznesowy"
+  },
+  "aiTpl_team": {
+    "message": "Do kolegi z pracy"
+  },
+  "aiTpl_brief": {
+    "message": "Krótko i na temat"
+  },
+  "aiTpl_help": {
+    "message": "Prośba o pomoc"
+  },
+  "aiTpl_thanks": {
+    "message": "Podziękowanie"
+  },
+  "aiCat_private": {
+    "message": "Mail prywatny"
+  },
+  "aiTpl_warm": {
+    "message": "Serdecznie"
+  },
+  "aiTpl_relaxed": {
+    "message": "Na luzie"
+  },
+  "aiTpl_humor": {
+    "message": "Z humorem"
+  },
+  "aiTpl_wishes": {
+    "message": "Życzenia"
+  },
+  "aiCat_proof": {
+    "message": "Korekta błędów"
+  },
+  "aiTpl_fix": {
+    "message": "Tylko błędy"
+  },
+  "aiTpl_polish": {
+    "message": "Błędy i styl"
+  },
+  "aiTpl_plain": {
+    "message": "Prostym językiem"
+  },
+  "aiCat_form": {
+    "message": "Długość i forma"
+  },
+  "aiTpl_shorter": {
+    "message": "Krócej"
+  },
+  "aiTpl_longer": {
+    "message": "Rozwiń"
+  },
+  "aiTpl_bullets": {
+    "message": "W punktach"
+  },
+  "aiTpl_calm": {
+    "message": "Uspokój ton"
+  },
+  "aiCat_it": {
+    "message": "IT"
+  },
+  "aiTpl_tech": {
+    "message": "Język IT"
+  },
+  "aiTpl_ticket": {
+    "message": "Zgłoszenie do IT"
+  },
+  "aiTpl_explain": {
+    "message": "Wyjaśnij nietechnicznie"
   }
 }

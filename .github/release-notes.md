@@ -1,5 +1,5 @@
 ## What's new
 
-- **AI assistant in the compose window (optional, off by default).** Rewrite the selected text in your own styles, translate it, write a message from a few notes, or get subject suggestions. Switch it on in the settings.
-- **Only the selected text is sent**, shown in the panel before you press Send: no subject, no quoted thread, no addresses.
-- Works with your own key for OpenAI, Anthropic, Gemini, xAI, Groq or OpenRouter, or locally with Ollama. Keys are stored in Thunderbird's password manager.
+- **Templates by category** in the Rewrite menu of the AI assistant: translation (choose the language), official business mail, casual business mail, private mail, proofreading, length and form, IT. Your own styles appear under "My styles".
+- **Italian and Czech** added to translation.
+- The AI menu uses the same dark or light look as the rest of the add-on.

@@ -1170,7 +1170,7 @@
     "message": "It works."
   },
   "aiStyles": {
-    "message": "Rewrite styles"
+    "message": "My rewrite styles"
   },
   "aiStyleAdd": {
     "message": "Add a style"
@@ -1180,30 +1180,6 @@
   },
   "aiStylePrompt": {
     "message": "Instruction for the AI"
-  },
-  "aiStyleFormal": {
-    "message": "Formal"
-  },
-  "aiPromptFormal": {
-    "message": "Formal, professional and polite tone."
-  },
-  "aiStyleShort": {
-    "message": "Shorter"
-  },
-  "aiPromptShort": {
-    "message": "Shorter and clearer, keeping every fact."
-  },
-  "aiStyleCasual": {
-    "message": "Casual"
-  },
-  "aiPromptCasual": {
-    "message": "Friendly, informal and natural tone."
-  },
-  "aiStyleFix": {
-    "message": "Fix mistakes"
-  },
-  "aiPromptFix": {
-    "message": "Fix spelling, grammar and punctuation only. Change nothing else."
   },
   "btnAiRewrite": {
     "message": "Rewrite"
@@ -1218,7 +1194,7 @@
     "message": "Subject"
   },
   "tip_btnAiRewrite": {
-    "message": "Rewrites the selected text in a chosen style. Only the selection is sent."
+    "message": "Ready-made styles by category, plus translation, for the selected text. Only the selection is sent."
   },
   "tip_btnAiTranslate": {
     "message": "Translates the selected text. Only the selection is sent."
@@ -1294,5 +1270,104 @@
   },
   "aiLang_uk": {
     "message": "Ukrainian"
+  },
+  "aiCat_own": {
+    "message": "My styles"
+  },
+  "aiStylesHint": {
+    "message": "The Rewrite menu already has ready-made styles in categories. Yours appear there under \"My styles\"."
+  },
+  "aiLang_it": {
+    "message": "Italian"
+  },
+  "aiLang_cs": {
+    "message": "Czech"
+  },
+  "aiCat_official": {
+    "message": "Official business mail"
+  },
+  "aiTpl_polite": {
+    "message": "Formal and polite"
+  },
+  "aiTpl_request": {
+    "message": "Request for action"
+  },
+  "aiTpl_reminder": {
+    "message": "Reminder"
+  },
+  "aiTpl_decline": {
+    "message": "Polite refusal"
+  },
+  "aiTpl_complaint": {
+    "message": "Complaint"
+  },
+  "aiCat_casual": {
+    "message": "Casual business mail"
+  },
+  "aiTpl_team": {
+    "message": "To a colleague"
+  },
+  "aiTpl_brief": {
+    "message": "Short and to the point"
+  },
+  "aiTpl_help": {
+    "message": "Asking for help"
+  },
+  "aiTpl_thanks": {
+    "message": "Thank you"
+  },
+  "aiCat_private": {
+    "message": "Private mail"
+  },
+  "aiTpl_warm": {
+    "message": "Warm"
+  },
+  "aiTpl_relaxed": {
+    "message": "Relaxed"
+  },
+  "aiTpl_humor": {
+    "message": "With humour"
+  },
+  "aiTpl_wishes": {
+    "message": "Good wishes"
+  },
+  "aiCat_proof": {
+    "message": "Proofreading"
+  },
+  "aiTpl_fix": {
+    "message": "Mistakes only"
+  },
+  "aiTpl_polish": {
+    "message": "Mistakes and style"
+  },
+  "aiTpl_plain": {
+    "message": "Plain language"
+  },
+  "aiCat_form": {
+    "message": "Length and form"
+  },
+  "aiTpl_shorter": {
+    "message": "Shorter"
+  },
+  "aiTpl_longer": {
+    "message": "Longer"
+  },
+  "aiTpl_bullets": {
+    "message": "As bullet points"
+  },
+  "aiTpl_calm": {
+    "message": "Calm the tone"
+  },
+  "aiCat_it": {
+    "message": "IT"
+  },
+  "aiTpl_tech": {
+    "message": "Technical language"
+  },
+  "aiTpl_ticket": {
+    "message": "Support ticket"
+  },
+  "aiTpl_explain": {
+    "message": "For non-technical people"
   }
 }
