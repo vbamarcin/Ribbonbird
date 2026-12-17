@@ -181,6 +181,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       this.aiScript
     );
 
+    this.meetScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/meet.js?v=${this.extension.version}`,
+      this.meetScript
+    );
+
     this.updateScript = {};
     Services.scriptloader.loadSubScript(
       `resource://ribbonbird/api/updates.js?v=${this.extension.version}`,
@@ -303,6 +309,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
     if (s.ribbon) {
       urls.push(`resource://ribbonbird/styles/ribbon.css?v=${this.extension.version}`);
+      urls.push(`resource://ribbonbird/styles/event.css?v=${this.extension.version}`);
     }
     if (s.commandBar || s.ribbon) {
       urls.push(`resource://ribbonbird/styles/commandbar.css?v=${this.extension.version}`);
@@ -420,6 +427,14 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
     const ribbon = this.composeScript.createComposeRibbon(win, {
       ai: this.aiScript.aiTools,
+      meet: () =>
+        this.meetScript.meetTools.form(
+          win,
+          this.settings.meetServer,
+          key => this.extension.localeData.localizeMessage(key),
+          this.toolsScript.toolsTools.openOverlay(win),
+          true
+        ),
       openSettings: () => {
         const main = Services.wm.getMostRecentWindow("mail:3pane");
         if (main) {
@@ -527,6 +542,13 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       getSettings: () => this.settings,
       watch: this.watchScript.watchTools,
       tools: this.toolsScript.toolsTools,
+      meet: () =>
+        this.meetScript.meetTools.form(
+          win,
+          this.settings.meetServer,
+          key => this.extension.localeData.localizeMessage(key),
+          this.toolsScript.toolsTools.openOverlay(win)
+        ),
       updates: {
         check: async () => {
           const result = await this.updateScript.updateTools.check();

@@ -160,6 +160,13 @@ function build() {
   });
 
   setupTabs();
+  const server = document.getElementById("meetServer");
+  server.value = settings.meetServer;
+  server.addEventListener("change", () => {
+    save({ meetServer: server.value });
+    // Pokazuje adres tak, jak będzie użyty (błędny wraca do domyślnego).
+    server.value = normalizeSettings({ meetServer: server.value }).meetServer;
+  });
   setupAi();
 
   document.getElementById("quickAdd").addEventListener("click", () => {
@@ -270,6 +277,7 @@ const PAGES = [
   ["snippets", "secSnippets", "snippet"],
   ["ai", "secAi", "sparkle"],
   ["quick", "secQuick", "quick"],
+  ["meet", "secMeet", "video"],
   ["perf", "secPerf", "largest"],
   ["about", "secUpdates", "update"],
 ];

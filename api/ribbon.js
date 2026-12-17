@@ -70,6 +70,7 @@ const TABS = [
       ["export-folder", "btnExportFolder", { menu: "folder" }, "blue"],
     ]],
     ["grpSnippets", [["snippet", "btnSnippets", { options: "snippetsSection" }, "purple"]]],
+    ["grpMeet", [["video", "btnMeet", { meet: true }, "green"]]],
     ["grpNotify", [["bell", "btnWatch", { watch: true }, "orange"]]],
     ["grpAddons", [["update", "btnUpdates", { updates: true }, "green"]]],
   ]],
@@ -96,9 +97,9 @@ const TABS = [
 ];
 
 // Przyciski z dłuższym opisem w podpowiedzi (klucz tip_<etykieta> w tłumaczeniach).
-const TIPPED = new Set(["btnDedupe", "btnDedupeAll", "btnLargest", "btnCleanup", "btnExportSelected", "btnExportFolder", "btnSnippets", "btnWatch", "btnUpdates", "btnQuickSteps", "btnLightBody", "btnCompact"]);
+const TIPPED = new Set(["btnMeet", "btnDedupe", "btnDedupeAll", "btnLargest", "btnCleanup", "btnExportSelected", "btnExportFolder", "btnSnippets", "btnWatch", "btnUpdates", "btnQuickSteps", "btnLightBody", "btnCompact"]);
 
-this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates, watch, tools }) {
+this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates, watch, tools, meet }) {
   const doc = win.document;
   const body = doc.getElementById("tabmail-container");
   const tip = (title, key) => (title ? title + "\n" : "") + t("tip_" + key);
@@ -168,6 +169,8 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       });
     } else if (action.click) {
       doc.getElementById(action.click)?.click();
+    } else if (action.meet) {
+      meet();
     } else if (action.watch) {
       showWatch(anchor);
     } else if (action.quick) {
@@ -274,7 +277,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
         el.dataset.action =
           typeof action === "string"
             ? action
-            : action.popup || action.click || action.call || action.value || action.toggle || action.tool || (action.menu ? "export-" + action.menu : "") || (action.quick ? "quick" : action.cleanup ? "cleanup" : "") || (action.updates ? "updates" : action.watch ? "watch" : "options");
+            : action.popup || action.click || action.call || action.value || action.toggle || action.tool || (action.menu ? "export-" + action.menu : "") || (action.quick ? "quick" : action.cleanup ? "cleanup" : "") || (action.updates ? "updates" : action.watch ? "watch" : action.meet ? "meet" : "options");
         if (color) {
           el.dataset.color = color;
         }

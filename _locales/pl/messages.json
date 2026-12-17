@@ -1408,5 +1408,83 @@
   },
   "quickExTrash": {
     "message": "Przeczytane i do Kosza"
+  },
+  "secMeet": {
+    "message": "Spotkania wideo"
+  },
+  "grpMeet": {
+    "message": "Spotkania"
+  },
+  "btnMeet": {
+    "message": "Spotkanie wideo"
+  },
+  "btnMeetLink": {
+    "message": "Spotkanie"
+  },
+  "tip_btnMeet": {
+    "message": "Ustaw datę, godzinę i uczestników, a dostaniesz zaproszenie w kalendarzu z linkiem do spotkania wideo."
+  },
+  "tip_btnMeetLink": {
+    "message": "Ustaw datę i godzinę, a w wiadomości pojawią się parametry spotkania z linkiem."
+  },
+  "meetTitle": {
+    "message": "Spotkanie wideo"
+  },
+  "meetBody": {
+    "message": "Dołącz do spotkania wideo:"
+  },
+  "meetServer": {
+    "message": "Serwer spotkań"
+  },
+  "meetServerHint": {
+    "message": "Adres Jitsi Meet. Na meet.jit.si osoba rozpoczynająca spotkanie musi się zalogować, goście nie."
+  },
+  "meetFormHint": {
+    "message": "Dalej zobaczysz wydarzenie w kalendarzu; po zapisaniu wyślą się zaproszenia."
+  },
+  "meetName": {
+    "message": "Tytuł"
+  },
+  "meetDate": {
+    "message": "Data"
+  },
+  "meetTime": {
+    "message": "Godzina"
+  },
+  "meetLength": {
+    "message": "Czas trwania"
+  },
+  "meetPeople": {
+    "message": "Uczestnicy"
+  },
+  "meetPeopleHint": {
+    "message": "adresy e-mail oddzielone przecinkami"
+  },
+  "meetNotes": {
+    "message": "Wiadomość"
+  },
+  "meetCancel": {
+    "message": "Anuluj"
+  },
+  "meetCreate": {
+    "message": "Dalej"
+  },
+  "meetBadDate": {
+    "message": "Podaj datę."
+  },
+  "meetNoCalendar": {
+    "message": "Brak kalendarza z możliwością zapisu. Dodaj albo włącz kalendarz w zakładce Kalendarz."
+  },
+  "meetInsert": {
+    "message": "Wstaw do wiadomości"
+  },
+  "meetInsertHint": {
+    "message": "Parametry i link trafią do wiadomości, w miejsce kursora."
+  },
+  "meetJoin": {
+    "message": "Dołącz do spotkania"
+  },
+  "meetCalendar": {
+    "message": "Kalendarz"
   }
 }

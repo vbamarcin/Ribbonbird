@@ -1,0 +1,177 @@
+/* Okno wydarzenia w kalendarzu jak spotkanie w Outlooku: duże przyciski jak na
+   wstążce, wyróżnione „Wyślij”, spokojny formularz. Zmienia tylko wygląd. */
+@namespace html url("http://www.w3.org/1999/xhtml");
+
+@-moz-document url-prefix("chrome://calendar/content/calendar-event-dialog.xhtml") {
+  #event-toolbar {
+    appearance: none !important;
+    margin: 4px 10px 8px !important;
+    padding: 6px !important;
+    gap: 4px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    background: var(--om-raised) !important;
+    box-shadow: 0 1px 3px var(--om-shadow) !important;
+  }
+
+  #event-toolbar > toolbarbutton {
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    min-width: 74px !important;
+    padding: 7px 10px !important;
+    border-radius: 6px !important;
+  }
+
+  /* Te same ikony co na wstążce, w pełnym kolorze: ikonę Thunderbirda
+     zastępuje kształt (maska) wypełniony kolorem. */
+  #event-toolbar > :is(#button-saveandclose, #button-save, #button-attendees, #button-privacy, #button-url, #button-delete, #button-priority, #button-status, #button-freebusy, #button-timezones) > .toolbarbutton-icon {
+    display: none !important;
+  }
+
+  #event-toolbar > :is(#button-saveandclose, #button-save, #button-attendees, #button-privacy, #button-url, #button-delete, #button-priority, #button-status, #button-freebusy, #button-timezones)::before {
+    content: "" !important;
+    flex: none !important;
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 auto 5px !important;
+    background-color: var(--om-ribbon-icon) !important;
+    mask: var(--om-mask) center / contain no-repeat !important;
+  }
+
+  #event-toolbar > #button-saveandclose {
+    --om-mask: url("resource://ribbonbird/icons/r-send.svg");
+  }
+
+  #event-toolbar > #button-saveandclose::before {
+    background-color: var(--om-accent-text) !important;
+  }
+
+  #event-toolbar > #button-save {
+    --om-mask: url("resource://ribbonbird/icons/r-save.svg");
+  }
+
+  #event-toolbar > #button-save::before {
+    background-color: var(--om-purple) !important;
+  }
+
+  #event-toolbar > #button-attendees {
+    --om-mask: url("resource://ribbonbird/icons/r-book.svg");
+  }
+
+  #event-toolbar > #button-attendees::before {
+    background-color: var(--om-green) !important;
+  }
+
+  #event-toolbar > #button-privacy {
+    --om-mask: url("resource://ribbonbird/icons/r-lock.svg");
+  }
+
+  #event-toolbar > #button-privacy::before {
+    background-color: var(--om-blue) !important;
+  }
+
+  #event-toolbar > #button-url {
+    --om-mask: url("resource://ribbonbird/icons/r-attach.svg");
+  }
+
+  #event-toolbar > #button-url::before {
+    background-color: var(--om-blue) !important;
+  }
+
+  #event-toolbar > #button-delete {
+    --om-mask: url("resource://ribbonbird/icons/r-delete.svg");
+  }
+
+  #event-toolbar > #button-delete::before {
+    background-color: var(--om-red) !important;
+  }
+
+  #event-toolbar > #button-priority {
+    --om-mask: url("resource://ribbonbird/icons/r-priority.svg");
+  }
+
+  #event-toolbar > #button-priority::before {
+    background-color: var(--om-orange) !important;
+  }
+
+  #event-toolbar > #button-status {
+    --om-mask: url("resource://ribbonbird/icons/r-receipt.svg");
+  }
+
+  #event-toolbar > #button-status::before {
+    background-color: var(--om-green) !important;
+  }
+
+  #event-toolbar > #button-freebusy {
+    --om-mask: url("resource://ribbonbird/icons/r-new-event.svg");
+  }
+
+  #event-toolbar > #button-freebusy::before {
+    background-color: var(--om-blue) !important;
+  }
+
+  #event-toolbar > #button-timezones {
+    --om-mask: url("resource://ribbonbird/icons/r-later.svg");
+  }
+
+  #event-toolbar > #button-timezones::before {
+    background-color: var(--om-orange) !important;
+  }
+
+  #event-toolbar > toolbarbutton > .toolbarbutton-text {
+    margin: 0 !important;
+  }
+
+  #event-toolbar > toolbarbutton:hover {
+    background: var(--om-hover) !important;
+  }
+
+  /* „Wyślij i zamknij” (albo „Zapisz i zamknij”) na początku, w kolorze przewodnim. */
+  #event-toolbar > #button-saveandclose {
+    order: -1;
+    min-width: 92px !important;
+    margin-inline-end: 8px !important;
+    background: var(--om-accent) !important;
+    color: var(--om-accent-text) !important;
+    font-weight: 600 !important;
+  }
+
+}
+
+@-moz-document url("chrome://calendar/content/calendar-item-iframe.xhtml") {
+  html|table#event-grid {
+    margin-inline: 8px !important;
+    border-spacing: 8px 6px !important;
+  }
+
+  #event-grid > html|tr > html|th {
+    text-align: start !important;
+    font-weight: 400 !important;
+    opacity: 0.8;
+  }
+
+  #event-grid html|input:not([type="checkbox"]),
+  #event-grid menulist,
+  #event-grid datepicker,
+  #event-grid timepicker {
+    border-radius: 4px !important;
+  }
+
+  /* Tytuł jak w Outlooku: duży, z linią pod spodem. */
+  html|input#item-title {
+    appearance: none !important;
+    padding: 6px 2px !important;
+    border: none !important;
+    border-bottom: 2px solid var(--om-accent) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--om-text) !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+  }
+
+  #event-grid-tabs > tab[selected="true"] {
+    border-bottom: 3px solid var(--om-accent) !important;
+    font-weight: 600 !important;
+  }
+}

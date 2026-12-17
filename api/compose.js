@@ -30,6 +30,7 @@ const TABS = [
       ["attach", "btnAttach", "cmd_attachFile", "blue"],
       ["image", "btnImage", "cmd_image", "green"],
       ["link", "btnLink", "cmd_link"],
+      ["video", "btnMeetLink", { meetLink: true }, "green"],
     ]],
     ["grpSnippets", [["snippet", "btnSnippets", { snippets: true }, "purple"]]],
     ["grpAi", [
@@ -93,7 +94,7 @@ const ADDON_ICONS = [
   [/encrypt|szyfr|pgp/i, "lock", "green"],
 ];
 
-this.createComposeRibbon = function (win, { t, getSettings, request, ai, openSettings }) {
+this.createComposeRibbon = function (win, { t, getSettings, request, ai, openSettings, meet }) {
   const restyle = el => {
     const name = `${el.getAttribute("label")} ${el.id}`;
     const match = getSettings().icons && ADDON_ICONS.find(([pattern]) => pattern.test(name));
@@ -233,6 +234,8 @@ this.createComposeRibbon = function (win, { t, getSettings, request, ai, openSet
       win[action.call](...(action.args || []));
     } else if (action.snippets) {
       showSnippets(anchor);
+    } else if (action.meetLink) {
+      meet();
     } else if (action.ai) {
       ai.show(win, anchor, action.ai, t, getSettings(), openSettings);
     } else if (action.toggle) {
@@ -310,8 +313,8 @@ this.createComposeRibbon = function (win, { t, getSettings, request, ai, openSet
       const row = html("div", "om-buttons");
       for (const [icon, label, action, color] of buttons) {
         const el = button("om-button");
-        el.title = action.snippets ? t(label) + "\n" + t("tip_composeSnippets") : action.ai ? t(label) + "\n" + t("tip_" + label) : t(label);
-        el.dataset.action = typeof action === "string" ? action : action.call || action.toggle || (action.ai ? "ai-" + action.ai : "snippets");
+        el.title = action.meetLink ? t(label) + "\n" + t("tip_btnMeetLink") : action.snippets ? t(label) + "\n" + t("tip_composeSnippets") : action.ai ? t(label) + "\n" + t("tip_" + label) : t(label);
+        el.dataset.action = typeof action === "string" ? action : action.call || action.toggle || (action.ai ? "ai-" + action.ai : action.meetLink ? "meet" : "snippets");
         if (color) {
           el.dataset.color = color;
         }

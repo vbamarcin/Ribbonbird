@@ -1408,5 +1408,83 @@
   },
   "quickExTrash": {
     "message": "Read and move to Trash"
+  },
+  "secMeet": {
+    "message": "Video meetings"
+  },
+  "grpMeet": {
+    "message": "Meetings"
+  },
+  "btnMeet": {
+    "message": "Video meeting"
+  },
+  "btnMeetLink": {
+    "message": "Meeting"
+  },
+  "tip_btnMeet": {
+    "message": "Set the date, time and people, and get a calendar invitation with a video meeting link."
+  },
+  "tip_btnMeetLink": {
+    "message": "Set the date and time, and put the meeting details with a video link into the message."
+  },
+  "meetTitle": {
+    "message": "Video meeting"
+  },
+  "meetBody": {
+    "message": "Join the video meeting:"
+  },
+  "meetServer": {
+    "message": "Meeting server"
+  },
+  "meetServerHint": {
+    "message": "Jitsi Meet address. On meet.jit.si the person who starts the meeting has to sign in; guests do not."
+  },
+  "meetFormHint": {
+    "message": "Next you see the event in the calendar; saving it sends the invitations."
+  },
+  "meetName": {
+    "message": "Title"
+  },
+  "meetDate": {
+    "message": "Date"
+  },
+  "meetTime": {
+    "message": "Time"
+  },
+  "meetLength": {
+    "message": "Length"
+  },
+  "meetPeople": {
+    "message": "Attendees"
+  },
+  "meetPeopleHint": {
+    "message": "e-mail addresses, separated by commas"
+  },
+  "meetNotes": {
+    "message": "Message"
+  },
+  "meetCancel": {
+    "message": "Cancel"
+  },
+  "meetCreate": {
+    "message": "Continue"
+  },
+  "meetBadDate": {
+    "message": "Enter the date."
+  },
+  "meetNoCalendar": {
+    "message": "There is no calendar to write to. Add or enable one in the Calendar tab."
+  },
+  "meetInsert": {
+    "message": "Insert into message"
+  },
+  "meetInsertHint": {
+    "message": "The details and the link go into your message, where the cursor is."
+  },
+  "meetJoin": {
+    "message": "Join the meeting"
+  },
+  "meetCalendar": {
+    "message": "Calendar"
   }
 }

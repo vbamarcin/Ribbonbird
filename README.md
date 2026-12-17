@@ -115,6 +115,10 @@ Switch it on in the settings and the compose window gets an **AI** group: **Rewr
 
 Bring your own key for OpenAI, Anthropic, Google Gemini, xAI, Groq or OpenRouter, or run a local model with **Ollama**, in which case the text does not leave your computer. Keys are kept in Thunderbird's password manager. The provider may charge you and handles the text under its own terms; with work mail, check first that you are allowed to use it.
 
+### Video meetings
+
+**Video meeting** on the Tools tab asks for a title, date, start time, length and attendees, as in Teams, and opens a calendar event filled in with them and a fresh [Jitsi Meet](https://meet.jit.si/) link; saving it sends the invitations. **Meeting** in the compose window asks for the same details and puts a tidy card with date, time, length and a Join button into the message. The room name is long and random, and the link is created on your computer. You can point it at your own Jitsi server in the settings. On meet.jit.si the person who starts the meeting has to sign in; guests do not.
+
 ### Right-click menus that make sense
 
 <img src="screenshots/menu.png" alt="Right-click menu with main actions on top and colored icons" width="220" align="right">

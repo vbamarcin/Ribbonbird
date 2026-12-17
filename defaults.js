@@ -25,6 +25,7 @@ const DEFAULTS = {
   snippets: [],
   quickSteps: [],
   storageAlert: true,
+  meetServer: "https://meet.jit.si/",
   aiEnabled: false,
   aiProvider: "openai",
   aiModels: {},
@@ -167,6 +168,9 @@ function normalizeSettings(stored) {
     .filter(item => item && typeof item.name === "string" && typeof item.prompt === "string")
     .slice(0, 20)
     .map(item => ({ name: item.name.slice(0, 60), prompt: item.prompt.slice(0, 2000) }));
+  // Serwer spotkań: tylko https, z ukośnikiem na końcu.
+  const server = typeof s.meetServer === "string" ? s.meetServer.trim() : "";
+  s.meetServer = /^https:\/\/[^\s"<>?#]+$/i.test(server) ? server.replace(/\/*$/, "/") : DEFAULTS.meetServer;
   s.compact = s.density !== "comfortable";
   s.dense = s.density === "dense";
   if (!TEXT_SIZES[s.textSize]) {
