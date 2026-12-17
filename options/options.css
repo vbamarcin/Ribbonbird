@@ -131,7 +131,12 @@ section > small { display: block; color: var(--text-muted); }
 .quick .q-name, .quick select { font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }
 .quick select { flex: 1; min-width: 0; }
 
-#aiProvider, #aiModel, #aiUrl, #aiKey { font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; min-width: 260px; }
+#aiProvider { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 420px; }
+#aiProvider label { padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--base); cursor: pointer; }
+#aiProvider label:has(:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+#aiProvider label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+#aiProvider input { position: absolute; opacity: 0; pointer-events: none; }
+#aiModel, #aiUrl, #aiKey { font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; min-width: 260px; }
 #aiSection [hidden] { display: none; }
 
 /* Zakładki z boku i karty, jak w ustawieniach Thunderbirda. */

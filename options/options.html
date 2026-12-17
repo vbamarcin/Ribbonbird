@@ -118,7 +118,7 @@
         <span><span data-i18n="aiImportTitle">Settings of AI Email Assistant</span><small id="aiImportState" data-i18n="aiImportHint">Takes over the provider, models, API keys and your styles from the separate add-on.</small></span>
         <div class="actions"><button type="button" id="aiImport" data-i18n="aiImport">Import</button></div>
       </div>
-      <label class="row"><span data-i18n="aiProvider">Provider</span><select id="aiProvider"></select></label>
+      <div class="row"><span id="aiProviderLabel" data-i18n="aiProvider">Provider</span><div id="aiProvider" role="radiogroup" aria-labelledby="aiProviderLabel"></div></div>
       <label class="row"><span data-i18n="aiModel">Model</span><input type="text" id="aiModel" spellcheck="false"></label>
       <label class="row" id="aiUrlRow"><span data-i18n="aiUrl">Ollama address</span><input type="text" id="aiUrl" spellcheck="false"></label>
       <label class="row" id="aiKeyRow">

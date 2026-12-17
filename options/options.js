@@ -191,14 +191,18 @@ let aiProviders = [];
 async function setupAi() {
   const $ = id => document.getElementById(id);
   aiProviders = await browser.ribbonbird.aiProviders().catch(() => []);
+  // Buttons on the page, not a drop-down list: its pop-up does not open in every Thunderbird.
   for (const p of aiProviders) {
-    const option = document.createElement("option");
-    option.value = p.id;
-    option.textContent = p.name;
-    $("aiProvider").append(option);
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "aiProvider";
+    radio.value = p.id;
+    label.append(radio, p.name);
+    $("aiProvider").append(label);
   }
-  $("aiProvider").addEventListener("change", () => {
-    save({ aiProvider: $("aiProvider").value });
+  $("aiProvider").addEventListener("change", event => {
+    save({ aiProvider: event.target.value });
     showProvider();
   });
   $("aiModel").addEventListener("change", () =>
@@ -258,7 +262,7 @@ async function showProvider() {
   if (!p) {
     return;
   }
-  $("aiProvider").value = p.id;
+  document.querySelector(`#aiProvider input[value="${p.id}"]`).checked = true;
   $("aiModel").value = settings.aiModels[p.id] || "";
   $("aiModel").placeholder = p.model;
   $("aiUrl").value = settings.aiOllamaUrl;
