@@ -14,6 +14,15 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
             return () => this.listeners.delete(fire);
           },
         }).api(),
+        onSystemThemeChanged: new ExtensionCommon.EventManager({
+          context,
+          name: "ribbonbird.onSystemThemeChanged",
+          register: fire => {
+            this.themeListeners.add(fire);
+            return () => this.themeListeners.delete(fire);
+          },
+        }).api(),
+        systemDark: async () => this.systemDark(),
         apply: async settings => this.apply(settings),
         checkUpdate: async () => this.checkUpdate(),
         installUpdate: async () => {
@@ -74,6 +83,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.rowPatches = new Map(); // Document -> przywrócenie wysokości wierszy
     this.ribbons = new Map(); // okno główne -> wstążka
     this.listeners = new Set();
+    this.themeListeners = new Set();
+    this.systemQueries = new Map(); // okno główne -> śledzenie trybu systemu
     this.watchMenus = new Map(); // about:3pane -> pozycja menu folderów
     this.composeRibbons = new Map(); // okno pisania -> wstążka
     this.messageRibbons = new Map(); // osobne okno wiadomości -> wstążka
@@ -242,6 +253,9 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
     if (s.commandBar || s.ribbon) {
       urls.push(`resource://ribbonbird/styles/commandbar.css?v=${this.extension.version}`);
+    }
+    if (s.dense) {
+      urls.push(`resource://ribbonbird/styles/dense.css?v=${this.extension.version}`);
     }
     if (s.contextMenu) {
       urls.push(`resource://ribbonbird/styles/contextmenu.css?v=${this.extension.version}`);
@@ -415,7 +429,25 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
   }
 
+  // Czy system ma włączony ciemny tryb (ustawienie systemu, nie nasz motyw).
+  systemDark() {
+    const win = Services.wm.getMostRecentWindow("mail:3pane") || Services.appShell.hiddenDOMWindow;
+    return !!win?.matchMedia("(-moz-system-dark-theme)").matches;
+  }
+
+  watchSystemTheme(win) {
+    if (this.systemQueries.has(win)) {
+      return;
+    }
+    const query = win.matchMedia("(-moz-system-dark-theme)");
+    const onChange = () => this.themeListeners.forEach(fire => fire.async());
+    query.addEventListener("change", onChange);
+    this.systemQueries.set(win, { query, onChange });
+    win.addEventListener("unload", () => this.systemQueries.delete(win), { once: true });
+  }
+
   syncRibbon(win) {
+    this.watchSystemTheme(win);
     this.syncTodayHeader(win);
     const existing = this.ribbons.get(win);
     if (!this.settings?.ribbon) {
@@ -833,19 +865,25 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     // marginesami wewnątrz karty.
     const trim = settings?.compact ? 4 : 0;
     const gap = settings?.rounded ? (trim ? 4 : 6) : 0;
-    const key = `${scale}|${preview}|${gap}|${trim}`;
+    const dense = settings?.dense ? 1 : 0;
+    const key = `${scale}|${preview}|${gap}|${trim}|${dense}`;
     const patch = this.rowPatches.get(doc);
-    if (key === (patch?.key ?? "1|0|0|0")) {
+    if (key === (patch?.key ?? "1|0|0|0|0")) {
       return;
     }
     patch?.restore();
     this.rowPatches.delete(doc);
-    if (key !== "1|0|0|0") {
+    if (key !== "1|0|0|0|0") {
       const original = pane.densityChange;
       pane.densityChange = async function () {
         await original.call(this);
         const size = parseFloat(win.getComputedStyle(doc.documentElement).fontSize);
         const rows = this.rowCount;
+        if (dense) {
+          // Jedna linia tekstu; podgląd stoi obok tematu, nie pod nim.
+          card.ROW_HEIGHT = Math.ceil(2.4 * size * scale) + gap;
+          return;
+        }
         card.ROW_HEIGHT += gap - trim + Math.ceil(1.5 * size * ((rows + preview) * scale - rows));
       };
       this.rowPatches.set(doc, { key, restore: () => (pane.densityChange = original) });
@@ -960,6 +998,10 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       ribbon.remove();
     }
     this.ribbons.clear();
+    for (const { query, onChange } of this.systemQueries.values()) {
+      query.removeEventListener("change", onChange);
+    }
+    this.systemQueries.clear();
     this.unloadSheets();
     this.managedPrefs(null);
     this.resources.setSubstitution("ribbonbird", null);

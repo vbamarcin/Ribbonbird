@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Ribbonbird",
-  "version": "1.10.0",
+  "version": "1.12.0",
   "description": "__MSG_extDescription__",
   "browser_specific_settings": {
     "gecko": {

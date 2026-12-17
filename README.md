@@ -35,7 +35,7 @@ Thunderbird is powerful, private and yours. But if you came from Outlook, you ma
 | Its own right-click menu order | 🖱️ **Outlook-style right-click menu:** Delete, Archive and Move on top, with colored icons |
 | Other add-ons put their compose buttons on a toolbar | 🧩 Those buttons sit in an **Add-ins group on the ribbon** |
 | No overview of what takes up space | 📊 **Performance section:** mail size, largest folders, compacting in one click |
-| Light and dark themes | 🎨 **Ten accent colors or your own**, three backgrounds and three text sizes, switched from the ribbon |
+| Light and dark themes | 🎨 **An automatic mode that follows your system,** ten accent colors or your own**, three backgrounds and three text sizes, switched from the ribbon |
 
 <sub>Compared with a default Thunderbird 162. Some of this may be available through other add-ons.</sub>
 
@@ -74,7 +74,7 @@ Pick the folders that matter. When mail lands there, you get a popup with a soun
 - **Threads:** one click opens or closes them, a double click opens the message.
 - **Unread mail stands out**, including collapsed threads with new replies.
 - **Tag colors** stay readable, even dark navy ones.
-- **Avatars**, one-line previews and a compact list.
+- **Three list densities:** comfortable, compact (two lines) and single line, with the preview right after the subject.
 - **Watched folders:** pick them from a list per account, or right-click a folder.
 - **Add-on updates** from the ribbon, all add-ons at once.
 - **Events pane** with a clear date header.
@@ -84,7 +84,7 @@ Pick the folders that matter. When mail lands there, you get a popup with a soun
 
 ### Make it yours
 
-Light or dark, three backgrounds each, ten accent colors or your own, and three text sizes. Switch theme and color right from the ribbon.
+Light, dark or automatic (it follows your system and switches by itself), three backgrounds each, ten accent colors or your own, and three text sizes. Switch theme and color right from the ribbon.
 
 | Light | Midnight with violet |
 | --- | --- |

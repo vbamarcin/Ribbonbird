@@ -6,9 +6,11 @@
         "name": "onSettingRequest",
         "type": "function",
         "parameters": [{ "name": "patch", "type": "any" }]
-      }
+      },
+      { "name": "onSystemThemeChanged", "type": "function", "parameters": [] }
     ],
     "functions": [
+      { "name": "systemDark", "type": "function", "async": true, "parameters": [] },
       { "name": "checkUpdate", "type": "function", "async": true, "parameters": [] },
       { "name": "installUpdate", "type": "function", "async": true, "parameters": [] },
       { "name": "diagnostics", "type": "function", "async": true, "parameters": [] },

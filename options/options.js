@@ -81,6 +81,7 @@ function translatePage() {
 }
 
 let settings;
+let systemDark = false;
 
 function save(patch) {
   settings = { ...settings, ...patch };
@@ -117,7 +118,7 @@ function build() {
   swatches.appendChild(picker);
 
   const modes = document.getElementById("modes");
-  for (const key of Object.keys(MODE_COLORS)) {
+  for (const key of MODES) {
     const name = msg(`mode_${key}`);
     choice(modes, key, name, () => save({ mode: key })).textContent = name;
   }
@@ -129,6 +130,12 @@ function build() {
     const button = choice(tones, key, name, () => save({ [setting]: key }));
     button.textContent = name;
     button.dataset.mode = tone.mode;
+  }
+
+  const densities = document.getElementById("densities");
+  for (const key of DENSITIES) {
+    const name = msg(`density_${key}`);
+    choice(densities, key, name, () => save({ density: key })).textContent = name;
   }
 
   const sizes = document.getElementById("sizes");
@@ -150,11 +157,13 @@ function build() {
 }
 
 function render() {
-  const t = palette(settings);
-  document.documentElement.style.colorScheme = settings.mode;
+  // settings.mode to wybór użytkownika (także "auto"), view.mode to faktyczny.
+  const view = resolveMode(settings, systemDark);
+  const t = palette(view);
+  document.documentElement.style.colorScheme = view.mode;
   const style = document.documentElement.style;
-  style.setProperty("--accent", accentFor(settings));
-  style.setProperty("--accent-text", textOn(accentFor(settings)));
+  style.setProperty("--accent", accentFor(view));
+  style.setProperty("--accent-text", textOn(accentFor(view)));
   for (const key of ["deep", "base", "raised", "hover", "border"]) {
     style.setProperty(`--${key}`, t[key]);
   }
@@ -168,10 +177,13 @@ function render() {
   for (const b of document.querySelectorAll("#modes button")) {
     b.setAttribute("aria-checked", b.dataset.value === settings.mode);
   }
-  const tone = settings.mode === "light" ? settings.lightTone : settings.tone;
+  const tone = view.mode === "light" ? settings.lightTone : settings.tone;
   for (const b of document.querySelectorAll("#tones button")) {
-    b.hidden = b.dataset.mode !== settings.mode;
+    b.hidden = b.dataset.mode !== view.mode;
     b.setAttribute("aria-checked", b.dataset.value === tone);
+  }
+  for (const b of document.querySelectorAll("#densities button")) {
+    b.setAttribute("aria-checked", b.dataset.value === settings.density);
   }
   for (const b of document.querySelectorAll("#sizes button")) {
     b.setAttribute("aria-checked", b.dataset.value === settings.textSize);
@@ -192,7 +204,15 @@ browser.storage.onChanged.addListener(async (changes, area) => {
   }
 });
 
-browser.storage.local.get().then(stored => {
+browser.ribbonbird.onSystemThemeChanged.addListener(async () => {
+  systemDark = await browser.ribbonbird.systemDark();
+  if (settings) {
+    render();
+  }
+});
+
+Promise.all([browser.storage.local.get(), browser.ribbonbird.systemDark()]).then(([stored, dark]) => {
+  systemDark = dark;
   settings = normalizeSettings(stored);
   translatePage();
   build();

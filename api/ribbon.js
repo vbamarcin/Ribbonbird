@@ -285,9 +285,11 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   const quick = html("div", "om-quick");
   const mode = button("om-quick-button");
   mode.id = "om-mode";
-  mode.addEventListener("click", () =>
-    request({ mode: getSettings().mode === "light" ? "dark" : "light" })
-  );
+  // Automatycznie, jasny, ciemny, od nowa.
+  mode.addEventListener("click", () => {
+    const order = ["auto", "light", "dark"];
+    request({ mode: order[(order.indexOf(getSettings().modeSetting) + 1) % order.length] });
+  });
   const palette = button("om-quick-button");
   palette.id = "om-palette";
   palette.title = t("secAccent");
@@ -512,9 +514,9 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   // Ikona i zaznaczony kolor zależą od bieżących ustawień.
   const syncQuick = () => {
     const settings = getSettings();
-    const toLight = settings.mode !== "light";
-    mode.replaceChildren(icon(toLight ? "sun" : "moon"));
-    mode.title = t(toLight ? "toLight" : "toDark");
+    const chosen = settings.modeSetting || settings.mode;
+    mode.replaceChildren(icon({ auto: "auto", light: "sun", dark: "moon" }[chosen]));
+    mode.title = `${t("secMode")}: ${t(`mode_${chosen}`)}`;
     mode.setAttribute("aria-label", mode.title);
     palette.setAttribute("aria-label", palette.title);
     for (const swatch of swatches.children) {

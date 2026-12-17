@@ -1,7 +1,10 @@
 "use strict";
 
 async function apply() {
-  const s = normalizeSettings(await browser.storage.local.get());
+  const s = resolveMode(
+    normalizeSettings(await browser.storage.local.get()),
+    await browser.ribbonbird.systemDark()
+  );
   const t = palette(s);
   const text = t.text;
   const accent = accentFor(s);
@@ -62,6 +65,9 @@ function schedule() {
 browser.ribbonbird.onSettingRequest.addListener(patch => {
   browser.storage.local.set(patch);
 });
+
+// Tryb automatyczny: przy zmianie ustawienia systemu przeliczamy motyw.
+browser.ribbonbird.onSystemThemeChanged.addListener(schedule);
 
 browser.storage.onChanged.addListener((changes, area) => {
   if (area === "local") {

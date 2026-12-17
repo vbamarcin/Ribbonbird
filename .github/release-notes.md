@@ -1,8 +1,8 @@
 ## What's new
 
-- **All unread** now shows which mailbox each message is in (and the folder, outside the inbox).
-- A drop-down above the list filters the view to a single mailbox.
-- Fixed: on Thunderbird 140 ESR, All unread listed read messages too.
+- **Automatic theme:** Ribbonbird can follow your system's light or dark setting and switch by itself. Choose it in the settings, or click the theme button on the ribbon (automatic, light, dark).
+- **Single-line message list:** a new list density next to comfortable and compact. Avatar, sender, subject with a preview and date fit in one row, so many more messages fit on screen. Choose it in the settings under "List density".
+- Fixed: on Thunderbird 140 ESR the avatars on message cards did not show.
 
 ## Install
 

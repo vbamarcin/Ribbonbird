@@ -1,0 +1,57 @@
+/* Lista jednowierszowa: awatar, nadawca, temat z podglądem i data w jednej linii.
+   Ładowany tylko przy gęstości "dense"; opiera się na dwuwierszowych kartach
+   Thunderbirda (klasa cards-row-compact). */
+@-moz-document regexp("(about:3pane).*") {
+  #threadTree.cards-row-compact tr[is="thread-card"] .thread-card-column:nth-child(2) {
+    display: grid !important;
+    grid-template-columns: 4px minmax(64px, 24%) minmax(0, 1fr) auto auto auto auto !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+    min-block-size: 0 !important;
+  }
+
+  /* Oba wiersze karty rozpuszczamy, ich elementy układają się w jednej linii. */
+  #threadTree.cards-row-compact tr[is="thread-card"] :is(.thread-card-row, .thread-card-dynamic-row) {
+    display: contents !important;
+  }
+
+  /* Thunderbird nadaje elementom nazwane obszary siatki; nadpisujemy je jednym rzędem. */
+  #threadTree.cards-row-compact tr[is="thread-card"] .account-indicator { grid-area: 1 / 1 !important; }
+  #threadTree.cards-row-compact tr[is="thread-card"] .sender { grid-area: 1 / 2 !important; min-inline-size: 0; }
+  #threadTree.cards-row-compact tr[is="thread-card"] .sort-header-details,
+  #threadTree.cards-row-compact tr[is="thread-card"] .thread-card-subject-container { grid-area: 1 / 3 !important; min-inline-size: 0; }
+  #threadTree.cards-row-compact tr[is="thread-card"] .om-mailbox { grid-area: 1 / 4 !important; margin-inline: 0; }
+  #threadTree.cards-row-compact tr[is="thread-card"] button.twisty.thread-card-button { grid-area: 1 / 5 !important; }
+  #threadTree.cards-row-compact tr[is="thread-card"] .thread-card-icon-info { grid-area: 1 / 6 !important; }
+  #threadTree.cards-row-compact tr[is="thread-card"] .date { grid-area: 1 / 7 !important; justify-self: end; }
+  #threadTree.cards-row-compact tr[is="thread-card"] :is(.state, .tree-button-more) { display: none !important; }
+
+  /* Pusta gwiazdka zabiera miejsce tematowi: widać ją po najechaniu i gdy jest zaznaczona. */
+  #threadTree.cards-row-compact tr[is="thread-card"]:not(:hover, [data-properties~="flagged"]) .button-star {
+    display: none !important;
+  }
+
+  /* Podgląd treści stoi w tej samej linii co temat. */
+  #threadTree.cards-row-compact tr[is="thread-card"] .thread-card-subject-container[data-om-preview] {
+    display: flex !important;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  #threadTree.cards-row-compact tr[is="thread-card"] .thread-card-subject-container[data-om-preview] .subject {
+    flex: 0 1 auto;
+    max-inline-size: 65%;
+  }
+
+  #threadTree.cards-row-compact tr[is="thread-card"] .thread-card-subject-container[data-om-preview]::after {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  #threadTree.cards-row-compact .card-container[data-om-initials]::before {
+    inline-size: 24px !important;
+    block-size: 24px !important;
+    margin-inline: 1px 4px !important;
+    font-size: 10px !important;
+  }
+}

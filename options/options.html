@@ -49,6 +49,7 @@
     <section>
       <h2 data-i18n="secMode">Theme</h2>
       <div id="modes" class="segmented" role="radiogroup" aria-label="Theme"></div>
+      <small data-i18n="modeHint">Automatic follows the light or dark setting of your system.</small>
     </section>
 
     <section>
@@ -71,10 +72,10 @@
 
     <section>
       <h2 data-i18n="secList">Message list</h2>
-      <label class="row">
-        <span><span data-i18n="compact">Compact list</span><small data-i18n="compactHint">Shorter cards, more messages on screen.</small></span>
-        <input type="checkbox" role="switch" data-key="compact">
-      </label>
+      <div class="row">
+        <span><span data-i18n="density">List density</span><small data-i18n="densityHint">Compact: two lines per message. Single line: everything in one row, with a preview after the subject.</small></span>
+        <div id="densities" class="segmented" role="radiogroup" aria-label="List density"></div>
+      </div>
       <label class="row">
         <span><span data-i18n="threadExpand">Thread: click expands and collapses</span><small data-i18n="threadExpandHint">One click shows or hides the replies, a double click opens the message.</small></span>
         <input type="checkbox" role="switch" data-key="threadExpand">

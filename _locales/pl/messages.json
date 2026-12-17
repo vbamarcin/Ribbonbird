@@ -53,6 +53,11 @@
   "secLayout": {
     "message": "Układ"
   },
+  "density": { "message": "Gęstość listy" },
+  "densityHint": { "message": "Kompaktowa: dwa wiersze na wiadomość. Jeden wiersz: wszystko w jednej linii, z podglądem po temacie." },
+  "density_comfortable": { "message": "Wygodna" },
+  "density_compact": { "message": "Kompaktowa" },
+  "density_dense": { "message": "Jeden wiersz" },
   "compact": {
     "message": "Kompaktowa lista"
   },
@@ -326,6 +331,8 @@
   "secMode": {
     "message": "Motyw"
   },
+  "mode_auto": { "message": "Automatyczny" },
+  "modeHint": { "message": "Automatyczny podąża za jasnym lub ciemnym ustawieniem systemu." },
   "mode_dark": {
     "message": "Ciemny"
   },

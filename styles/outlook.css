@@ -395,10 +395,10 @@
 
   /* Kompaktowe karty (dwuwierszowy układ Thunderbirda) */
   #threadTree.cards-row-compact .card-container[data-om-initials]::before {
-    inline-size: 28px;
-    block-size: 28px;
-    margin-inline: 1px 6px;
-    font-size: 11px;
+    inline-size: 28px !important;
+    block-size: 28px !important;
+    margin-inline: 1px 6px !important;
+    font-size: 11px !important;
   }
 
   #threadTree.cards-row-compact .thread-card-column {
@@ -472,34 +472,38 @@
 
   /* Avatar na karcie */
   .card-container[data-om-initials]::before {
-    content: attr(data-om-initials);
-    order: 0;
-    align-self: center;
-    display: grid;
-    place-items: center;
-    inline-size: 34px;
-    block-size: 34px;
-    margin-inline: 2px 8px;
-    border-radius: var(--om-avatar-radius);
-    background-color: var(--om-av-color);
-    background-image: var(--om-av-photo);
-    background-size: cover;
-    background-position: center;
-    color: #fff;
-    font-size: 12.5px;
-    font-weight: 600;
-    line-height: 1;
+    content: attr(data-om-initials) !important;
+    order: 0 !important;
+    /* W 140 ESR ten pseudoelement jest domyślnie pozycjonowany absolutnie. */
+    position: static !important;
+    inset: auto !important;
+    translate: none !important;
+    align-self: center !important;
+    display: grid !important;
+    place-items: center !important;
+    inline-size: 34px !important;
+    block-size: 34px !important;
+    margin-inline: 2px 8px !important;
+    border-radius: var(--om-avatar-radius) !important;
+    background-color: var(--om-av-color) !important;
+    background-image: var(--om-av-photo) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    color: #fff !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
   }
 
   #threadTree .card-container[data-om-initials] {
     grid-template-columns: auto auto 1fr !important;
   }
 
-  .card-container[data-om-initials] > .read-status-column {
+  .card-container[data-om-initials] > .thread-card-column:first-child {
     order: -1;
   }
 
-  .card-container[data-om-initials] > .thread-card-column:not(.read-status-column) {
+  .card-container[data-om-initials] > .thread-card-column:nth-child(2) {
     order: 1;
     min-inline-size: 0;
   }

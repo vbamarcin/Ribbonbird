@@ -15,7 +15,7 @@ const DEFAULTS = {
   lite: false,
   bodyLight: false,
   ribbon: true,
-  compact: true,
+  density: "compact",
   threadSingle: true,
   threadExpand: true,
   avatarShape: "circle",
@@ -75,12 +75,22 @@ const TEXT_SIZES = {
   large: { scale: 14 / 12 },
 };
 
+// "auto" podąża za ustawieniem jasny/ciemny systemu.
+const MODES = ["auto", "light", "dark"];
+const DENSITIES = ["comfortable", "compact", "dense"];
+
+// Ustawienia z faktycznym trybem (jasny albo ciemny); wybór użytkownika
+// zostaje w modeSetting.
+function resolveMode(s, systemDark) {
+  return { ...s, modeSetting: s.mode, mode: s.mode === "auto" ? (systemDark ? "dark" : "light") : s.mode };
+}
+
 function normalizeSettings(stored) {
   const s = { ...DEFAULTS, ...stored };
   if (!/^#[0-9a-f]{6}$/i.test(s.accent)) {
     s.accent = DEFAULTS.accent;
   }
-  if (!MODE_COLORS[s.mode]) {
+  if (!MODES.includes(s.mode)) {
     s.mode = DEFAULTS.mode;
   }
   if (TONES[s.tone]?.mode !== "dark") {
@@ -89,6 +99,16 @@ function normalizeSettings(stored) {
   if (TONES[s.lightTone]?.mode !== "light") {
     s.lightTone = DEFAULTS.lightTone;
   }
+  // Gęstość listy: wygodna, kompaktowa (2 wiersze) albo jednowierszowa.
+  // Starsze ustawienia miały tylko przełącznik "compact".
+  if (stored?.density === undefined && stored?.compact === false) {
+    s.density = "comfortable";
+  }
+  if (!DENSITIES.includes(s.density)) {
+    s.density = DEFAULTS.density;
+  }
+  s.compact = s.density !== "comfortable";
+  s.dense = s.density === "dense";
   if (!TEXT_SIZES[s.textSize]) {
     s.textSize = DEFAULTS.textSize;
   }

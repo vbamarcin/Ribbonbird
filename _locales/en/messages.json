@@ -53,6 +53,11 @@
   "secLayout": {
     "message": "Layout"
   },
+  "density": { "message": "List density" },
+  "densityHint": { "message": "Compact: two lines per message. Single line: everything in one row, with a preview after the subject." },
+  "density_comfortable": { "message": "Comfortable" },
+  "density_compact": { "message": "Compact" },
+  "density_dense": { "message": "Single line" },
   "compact": {
     "message": "Compact list"
   },
@@ -326,6 +331,8 @@
   "secMode": {
     "message": "Theme"
   },
+  "mode_auto": { "message": "Automatic" },
+  "modeHint": { "message": "Automatic follows the light or dark setting of your system." },
   "mode_dark": {
     "message": "Dark"
   },
