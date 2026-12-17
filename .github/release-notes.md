@@ -1,8 +1,6 @@
 ## What's new
 
-- **List density button on the ribbon,** next to the theme button: click to cycle comfortable, compact and single line.
-- Removed the colored dot next to the color button.
-- Fixed: after changing the list density, rows could stay too tall or too short until a restart.
+- Single-line list: the subject has a fixed column width, so the message previews now start in the same place in every row.
 
 ## Install
 

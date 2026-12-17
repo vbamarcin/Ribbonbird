@@ -39,13 +39,21 @@
   }
 
   #threadTree.cards-row-compact tr[is="thread-card"] .thread-card-subject-container[data-om-preview] .subject {
-    flex: 0 1 auto;
-    max-inline-size: 65%;
+    /* Szerokość kolumny tematu liczona od całej karty (nie od reszty wiersza),
+       więc jest taka sama w każdym wierszu i podglądy zaczynają się równo. */
+    flex: 0 1 clamp(100px, 32cqw, 520px) !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   #threadTree.cards-row-compact tr[is="thread-card"] .thread-card-subject-container[data-om-preview]::after {
     flex: 1 1 0;
     min-inline-size: 0;
+  }
+
+  #threadTree.cards-row-compact tr[is="thread-card"] .card-container {
+    container-type: inline-size;
   }
 
   #threadTree.cards-row-compact .card-container[data-om-initials]::before {
