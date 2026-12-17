@@ -547,7 +547,9 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
           win,
           this.settings.meetServer,
           key => this.extension.localeData.localizeMessage(key),
-          this.toolsScript.toolsTools.openOverlay(win)
+          this.toolsScript.toolsTools.openOverlay(win),
+          false,
+          (title, text) => this.watchScript.watchTools.alert(title, text)
         ),
       updates: {
         check: async () => {

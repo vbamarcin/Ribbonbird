@@ -1422,7 +1422,7 @@
     "message": "Meeting"
   },
   "tip_btnMeet": {
-    "message": "Set the date, time and people, and get a calendar invitation with a video meeting link."
+    "message": "Set the date, time and people in one window and send a calendar invitation with a video meeting link."
   },
   "tip_btnMeetLink": {
     "message": "Set the date and time, and put the meeting details with a video link into the message."
@@ -1439,9 +1439,6 @@
   "meetServerHint": {
     "message": "Jitsi Meet address. On meet.jit.si the person who starts the meeting has to sign in; guests do not."
   },
-  "meetFormHint": {
-    "message": "Next you see the event in the calendar; saving it sends the invitations."
-  },
   "meetName": {
     "message": "Title"
   },
@@ -1457,17 +1454,11 @@
   "meetPeople": {
     "message": "Attendees"
   },
-  "meetPeopleHint": {
-    "message": "e-mail addresses, separated by commas"
-  },
   "meetNotes": {
     "message": "Message"
   },
   "meetCancel": {
     "message": "Cancel"
-  },
-  "meetCreate": {
-    "message": "Continue"
   },
   "meetBadDate": {
     "message": "Enter the date."
@@ -1478,13 +1469,46 @@
   "meetInsert": {
     "message": "Insert into message"
   },
-  "meetInsertHint": {
-    "message": "The details and the link go into your message, where the cursor is."
-  },
   "meetJoin": {
     "message": "Join the meeting"
   },
   "meetCalendar": {
     "message": "Calendar"
+  },
+  "meetSend": {
+    "message": "Send invitations"
+  },
+  "meetSave": {
+    "message": "Save to calendar"
+  },
+  "meetMore": {
+    "message": "More options…"
+  },
+  "meetSaved": {
+    "message": "Meeting saved"
+  },
+  "meetSent": {
+    "message": "Invitations for:"
+  },
+  "meetNoOrganizer": {
+    "message": "This calendar has no e-mail address, so invitations cannot be sent. Pick another calendar, or set the address in the calendar's properties."
+  },
+  "meetBadPeople": {
+    "message": "These are not e-mail addresses:"
+  },
+  "meetNew": {
+    "message": "New meeting"
+  },
+  "meetAddTitle": {
+    "message": "Add a title"
+  },
+  "meetInvite": {
+    "message": "Invite attendees (e-mail addresses)"
+  },
+  "meetDetails": {
+    "message": "Type details for this meeting"
+  },
+  "meetChip": {
+    "message": "Video meeting link added"
   }
 }

@@ -1422,7 +1422,7 @@
     "message": "Spotkanie"
   },
   "tip_btnMeet": {
-    "message": "Ustaw datę, godzinę i uczestników, a dostaniesz zaproszenie w kalendarzu z linkiem do spotkania wideo."
+    "message": "W jednym oknie ustawiasz datę, godzinę i uczestników, i wysyłasz zaproszenie z linkiem do spotkania wideo."
   },
   "tip_btnMeetLink": {
     "message": "Ustaw datę i godzinę, a w wiadomości pojawią się parametry spotkania z linkiem."
@@ -1439,9 +1439,6 @@
   "meetServerHint": {
     "message": "Adres Jitsi Meet. Na meet.jit.si osoba rozpoczynająca spotkanie musi się zalogować, goście nie."
   },
-  "meetFormHint": {
-    "message": "Dalej zobaczysz wydarzenie w kalendarzu; po zapisaniu wyślą się zaproszenia."
-  },
   "meetName": {
     "message": "Tytuł"
   },
@@ -1457,17 +1454,11 @@
   "meetPeople": {
     "message": "Uczestnicy"
   },
-  "meetPeopleHint": {
-    "message": "adresy e-mail oddzielone przecinkami"
-  },
   "meetNotes": {
     "message": "Wiadomość"
   },
   "meetCancel": {
     "message": "Anuluj"
-  },
-  "meetCreate": {
-    "message": "Dalej"
   },
   "meetBadDate": {
     "message": "Podaj datę."
@@ -1478,13 +1469,46 @@
   "meetInsert": {
     "message": "Wstaw do wiadomości"
   },
-  "meetInsertHint": {
-    "message": "Parametry i link trafią do wiadomości, w miejsce kursora."
-  },
   "meetJoin": {
     "message": "Dołącz do spotkania"
   },
   "meetCalendar": {
     "message": "Kalendarz"
+  },
+  "meetSend": {
+    "message": "Wyślij zaproszenia"
+  },
+  "meetSave": {
+    "message": "Zapisz w kalendarzu"
+  },
+  "meetMore": {
+    "message": "Więcej opcji…"
+  },
+  "meetSaved": {
+    "message": "Spotkanie zapisane"
+  },
+  "meetSent": {
+    "message": "Zaproszenia dla:"
+  },
+  "meetNoOrganizer": {
+    "message": "Ten kalendarz nie ma przypisanego adresu e-mail, więc nie da się wysłać zaproszeń. Wybierz inny kalendarz albo ustaw adres w jego właściwościach."
+  },
+  "meetBadPeople": {
+    "message": "To nie są adresy e-mail:"
+  },
+  "meetNew": {
+    "message": "Nowe spotkanie"
+  },
+  "meetAddTitle": {
+    "message": "Dodaj tytuł"
+  },
+  "meetInvite": {
+    "message": "Zaproś uczestników (adresy e-mail)"
+  },
+  "meetDetails": {
+    "message": "Wpisz szczegóły spotkania"
+  },
+  "meetChip": {
+    "message": "Dodamy link do spotkania wideo"
   }
 }
