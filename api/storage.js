@@ -163,28 +163,32 @@ this.storageTools = {
         const row = el("div", "om-st-row");
         const line = el("button", "om-st-line");
         line.type = "button";
-        line.append(el("span", "om-st-name", info.name));
+        const ring = el("span", "om-st-ring");
+        const body = el("span", "om-st-body");
+        body.append(el("span", "om-st-name", info.name));
         let state = "ok";
-        line.title = info.name;
         if (info.limit) {
           const ratio = Math.min(1, info.used / info.limit);
           state = ratio >= 0.95 ? "full" : ratio >= 0.8 ? "warn" : "ok";
-          line.append(el("span", "om-st-value", `${Math.round(ratio * 100)}%`));
-          const bar = el("div", "om-st-bar");
-          const fillBar = el("i");
-          fillBar.style.inlineSize = `${Math.max(1, Math.round(ratio * 100))}%`;
-          bar.append(fillBar);
-          row.append(line, bar);
-          row.append(el("div", "om-st-note", fill(t("storageOf"), {
+          ring.style.setProperty("--p", String(Math.max(1, Math.round(ratio * 100))));
+          ring.append(el("span", "om-st-value", `${Math.round(ratio * 100)}%`));
+          body.append(el("span", "om-st-note", fill(t("storageOf"), {
             used: formatBytes(info.used),
             limit: formatBytes(info.limit),
-          }) + " · " + fill(t("storageFree"), { free: formatBytes(Math.max(0, info.limit - info.used)) })));
-          row.title = fill(t("storageTipQuota"), { disk: formatBytes(info.disk) });
+          })));
+          row.title = info.name + "\n" + fill(t("storageTipQuota"), {
+            free: formatBytes(Math.max(0, info.limit - info.used)),
+            disk: formatBytes(info.disk),
+          });
         } else {
-          line.append(el("span", "om-st-value", formatBytes(info.disk)));
-          row.append(line, el("div", "om-st-note", t(info.imap ? "storageDiskImap" : "storageDisk")));
-          row.title = t(info.imap ? "storageTipNoQuota" : "storageTipDisk");
+          ring.dataset.kind = "disk";
+          body.append(el("span", "om-st-note", fill(t(info.imap ? "storageDiskImap" : "storageDisk"), {
+            size: formatBytes(info.disk),
+          })));
+          row.title = info.name + "\n" + t(info.imap ? "storageTipNoQuota" : "storageTipDisk");
         }
+        line.append(ring, body);
+        row.append(line);
         row.dataset.state = state;
         if (open.has(info.key) && info.folders.length) {
           const top = el("ul", "om-st-top");

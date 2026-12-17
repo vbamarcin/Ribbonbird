@@ -803,9 +803,7 @@
 @-moz-document url("about:3pane") {
   #om-storage {
     flex: none;
-    margin: 4px 6px 6px !important;
-    padding: 4px 4px 6px !important;
-    border-top: 1px solid var(--om-border) !important;
+    margin: 4px 6px 8px !important;
     color: var(--om-text) !important;
     font-size: var(--om-font-small) !important;
   }
@@ -829,12 +827,10 @@
     justify-content: space-between;
     inline-size: 100%;
     margin: 0 !important;
-    padding: 4px 4px !important;
-    border-radius: 6px !important;
+    padding: 6px 8px !important;
+    border-radius: 8px !important;
     color: var(--om-text-dim) !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    font-weight: 600 !important;
   }
 
   .om-st-head:hover {
@@ -858,64 +854,116 @@
     display: none;
   }
 
+  .om-st-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  /* jedna karta na konto */
   .om-st-row {
-    padding: 3px 4px;
-    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--om-border);
+    border-radius: 12px;
+    background: var(--om-raised);
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+
+  .om-st-row:hover {
+    border-color: var(--om-strong);
+    background: var(--om-hover);
   }
 
   .om-st-line {
     display: flex !important;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
+    align-items: center;
+    gap: 10px;
     inline-size: 100%;
     margin: 0 !important;
-    padding: 0 !important;
+    padding: 8px 10px !important;
+  }
+
+  /* pierścień z procentem; kolor łuku zależy od zapełnienia */
+  .om-st-ring {
+    --c: var(--om-accent);
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 38px;
+    block-size: 38px;
+  }
+
+  .om-st-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--c) calc(var(--p, 0) * 1%), var(--om-border) 0);
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4.5px), #000 calc(100% - 4px));
+  }
+
+  .om-st-row[data-state="warn"] .om-st-ring {
+    --c: var(--om-orange);
+  }
+
+  .om-st-row[data-state="full"] .om-st-ring {
+    --c: var(--om-red);
+  }
+
+  .om-st-value {
+    position: relative;
+    color: var(--om-text-strong);
+    font-size: 10.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* konto bez kwoty: ikona dysku zamiast procentu */
+  .om-st-ring[data-kind="disk"]::before {
+    background: var(--om-border);
+    mask: none;
+    opacity: 0.55;
+  }
+
+  .om-st-ring[data-kind="disk"]::after {
+    content: "";
+    position: relative;
+    inline-size: 18px;
+    block-size: 18px;
+    background-color: var(--om-text-dim);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 13 6 6.6A2 2 0 0 1 7.9 5.3h8.2a2 2 0 0 1 1.9 1.3L20.5 13'/%3E%3Crect x='3.5' y='13' width='17' height='6' rx='2'/%3E%3Cpath d='M7.5 16h.01M11 16h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  .om-st-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1px;
+    min-inline-size: 0;
   }
 
   .om-st-name {
     overflow: hidden;
+    color: var(--om-text-strong);
     font-weight: 600;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
 
-  .om-st-value {
-    flex: none;
+  .om-st-note {
+    overflow: hidden;
     color: var(--om-text-dim);
     font-variant-numeric: tabular-nums;
-  }
-
-  .om-st-bar {
-    overflow: hidden;
-    block-size: 5px;
-    margin-block: 4px 2px;
-    border-radius: 999px;
-    background: var(--om-border);
-  }
-
-  .om-st-bar > i {
-    display: block;
-    block-size: 100%;
-    border-radius: inherit;
-    background: var(--om-accent);
-  }
-
-  .om-st-row[data-state="warn"] .om-st-bar > i {
-    background: var(--om-orange);
-  }
-
-  .om-st-row[data-state="full"] .om-st-bar > i {
-    background: var(--om-red);
-  }
-
-  .om-st-note {
-    color: var(--om-text-dim);
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .om-st-top {
-    margin: 4px 0 0;
-    padding: 0;
+    margin: 0;
+    padding: 6px 12px 8px;
+    border-top: 1px solid var(--om-border);
     list-style: none;
   }
 
@@ -923,7 +971,7 @@
     display: flex;
     justify-content: space-between;
     gap: 8px;
-    padding: 1px 0;
+    padding: 2px 0;
     color: var(--om-text-dim);
   }
 

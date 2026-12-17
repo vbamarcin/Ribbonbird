@@ -34,7 +34,7 @@ Thunderbird is powerful, private and yours. But if you came from Outlook, you ma
 | Threads open with a small arrow | 🧵 **One click on the message** opens or closes its thread and scrolls it into view |
 | Its own right-click menu order | 🖱️ **Outlook-style right-click menu:** Delete, Archive and Move on top, with colored icons |
 | Other add-ons put their compose buttons on a toolbar | 🧩 Those buttons sit in an **Add-ins group on the ribbon** |
-| No quick look at how full your mailbox is | 📏 **A storage widget** under the folder tree: used and free space per account, with a bar that turns orange and red as it fills |
+| No quick look at how full your mailbox is | 📏 **A storage widget** under the folder tree: used and free space per account, as a card with a ring that turns orange and red as it fills |
 | No overview of what takes up space | 📊 **Performance section:** mail size, largest folders, compacting in one click |
 | Duplicate cleanup, saving mail as files and text snippets need separate add-ons | 🧰 **A Tools tab:** remove duplicates after a side-by-side check (to Trash, never for good), save messages or a whole folder as EML, HTML, PDF or an Excel-ready CSV, insert your own snippets in the compose window |
 | Light and dark themes | 🎨 **An automatic mode that follows your system,** ten accent colors or your own**, three backgrounds and three text sizes, switched from the ribbon |
@@ -104,9 +104,9 @@ Pick the folders that matter. When mail lands there, you get a popup with a soun
 
 ### How full is your mailbox?
 
-<img src="screenshots/storage.png" alt="Storage widget under the folder tree: a bar with 9.3 GB of 15 GB used and the largest local folders" width="240">
+<img src="screenshots/storage.png" alt="Storage widget under the folder tree: a card with a ring at 62% for 9.3 GB of 15 GB and the largest local folders" width="240">
 
-A small panel under the folder tree shows the space each account uses. If the mail server reports a **quota** (IMAP QUOTA), you see a bar with used and free space that turns orange at 80% and red at 95%. Click an account to see its largest folders; click the header to collapse the panel. Servers that report no quota, which includes Gmail over IMAP, show the size of the local copy on disk instead and say so, because that is not the size of the whole mailbox. You can switch the widget off in the settings.
+A small panel under the folder tree shows the space each account uses, one card per account. If the mail server reports a **quota** (IMAP QUOTA, as Gmail and many others do), the card has a ring with the percentage, used and total space; the ring turns orange at 80% and red at 95%, and the tooltip shows the free space. Click a card to see the account's largest folders; click the header to collapse the panel. Servers that report no quota show the size of the local copy on disk instead and say so, because that is not the size of the whole mailbox. You can switch the widget off in the settings.
 
 ### And the rest
 
