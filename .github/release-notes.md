@@ -1,10 +1,7 @@
 ## What's new
 
-- **New Tools tab** on the ribbon:
-  - **Duplicates:** find duplicate messages in one folder or in every account, keep the best copy (flagged or tagged first) and move the rest to Trash. Nothing is deleted for good.
-  - **Save as EML:** the selected messages or a whole folder, into a folder you choose, named by date and subject.
-  - **Snippets:** your own ready-made texts (replies, signatures) inserted from a button in the compose window. Manage them in the settings.
-- Works on Thunderbird 162, 153 ESR and 140 ESR.
+- **Duplicates: review before anything moves.** Instead of one confirmation, Ribbonbird now shows every group of duplicates in a list: sender, date, size, flags and tags of each copy, with the fields that differ highlighted. It also compares the whole content of each copy (a SHA-256 fingerprint of the message, attachments included) and marks a group **Identical (100%)** or **Content differs**. Identical copies are ticked for you, copies that differ are not; you can tick or untick each one, or use "Select only identical" and "Select none". The first copy of a group always stays, and the copies you tick go to Trash, never deleted for good.
+- The Tools tab from 1.13.0 (duplicates, Save as EML, snippets) works the same on Thunderbird 162, 153 ESR and 140 ESR.
 
 ## Install
 

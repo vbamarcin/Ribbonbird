@@ -35,7 +35,7 @@ Thunderbird is powerful, private and yours. But if you came from Outlook, you ma
 | Its own right-click menu order | 🖱️ **Outlook-style right-click menu:** Delete, Archive and Move on top, with colored icons |
 | Other add-ons put their compose buttons on a toolbar | 🧩 Those buttons sit in an **Add-ins group on the ribbon** |
 | No overview of what takes up space | 📊 **Performance section:** mail size, largest folders, compacting in one click |
-| Duplicate cleanup, saving mail as files and text snippets need separate add-ons | 🧰 **A Tools tab:** remove duplicates (to Trash, never for good), save messages or a folder as EML, insert your own snippets in the compose window |
+| Duplicate cleanup, saving mail as files and text snippets need separate add-ons | 🧰 **A Tools tab:** remove duplicates after a side-by-side check (to Trash, never for good), save messages or a folder as EML, insert your own snippets in the compose window |
 | Light and dark themes | 🎨 **An automatic mode that follows your system,** ten accent colors or your own**, three backgrounds and three text sizes, switched from the ribbon |
 
 <sub>Compared with a default Thunderbird 162. Some of this may be available through other add-ons.</sub>
@@ -77,7 +77,7 @@ Pick the folders that matter. When mail lands there, you get a popup with a soun
 - **Tag colors** stay readable, even dark navy ones.
 - **Three list densities:** comfortable, compact (two lines) and single line, with the preview right after the subject.
 - **Watched folders:** pick them from a list per account, or right-click a folder.
-- **Tools tab:** duplicates in one folder or everywhere, EML export, text snippets for the compose window.
+- **Tools tab:** duplicates in one folder or everywhere, with a review list that compares each copy (identical 100% or not) before anything moves, EML export, text snippets for the compose window.
 - **Add-on updates** from the ribbon, all add-ons at once.
 - **Events pane** with a clear date header.
 - **Performance section:** mail size, largest folders, one-click compacting and a lightweight mode.
