@@ -77,7 +77,7 @@ Files are named by date and subject. A progress box with a Cancel button shows w
 
 **Snippets.** Keep your own ready-made texts (replies, signatures, a standard answer) in the settings and insert them from the **Snippets** button in the compose window. Plain text and HTML messages both work.
 
-The **Add-on updates** button lives on this tab too.
+The **Watched folders** button (folder notifications) and **Add-on updates** live on this tab too.
 
 ### A compose window that helps
 
