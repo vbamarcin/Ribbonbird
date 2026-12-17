@@ -77,7 +77,7 @@ Pick the folders that matter. When mail lands there, you get a popup with a soun
 - **Tag colors** stay readable, even dark navy ones.
 - **Three list densities:** comfortable, compact (two lines) and single line, with the preview right after the subject.
 - **Watched folders:** pick them from a list per account, or right-click a folder.
-- **Tools tab:** duplicates in one folder or everywhere, with a review list that compares each copy (identical 100% or not) before anything moves, EML export, text snippets for the compose window.
+- **Tools tab:** duplicates in one folder or everywhere, with a review list that shows the content match of each copy in percent before anything moves, EML export, text snippets for the compose window.
 - **Add-on updates** from the ribbon, all add-ons at once.
 - **Events pane** with a clear date header.
 - **Performance section:** mail size, largest folders, one-click compacting and a lightweight mode.

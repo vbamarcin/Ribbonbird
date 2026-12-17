@@ -125,58 +125,78 @@ this.toolsTools = {
         },
       };
       const service = MailServices.messageServiceFromURI(uri);
+      // Najpierw wersja z parametrem „dummy envelope” (ESR). Nowsze Thunderbirdy
+      // go nie mają i odrzucają to wywołanie, zanim cokolwiek zapiszą. Odwrotna
+      // kolejność nie działa: ESR przyjmuje krótsze wywołanie, ale gubi wtedy
+      // pierwszą linię nagłówków.
       try {
-        // Thunderbird 162: bez parametru „dummy envelope”.
-        service.saveMessageToDisk(uri, file, listener, true, msgWindow);
-      } catch (e) {
-        // Starsze wersje (ESR): z dodatkowym parametrem logicznym.
         service.saveMessageToDisk(uri, file, false, listener, true, msgWindow);
+      } catch (e) {
+        service.saveMessageToDisk(uri, file, listener, true, msgWindow);
       }
     });
   },
 
-  // Skrót SHA-256 całej wiadomości (nagłówki i treść, załączniki), bez
-  // nagłówków, które Thunderbird dopisuje lokalnie (X-Mozilla-*). Dwie kopie
-  // o tym samym skrócie są bajt w bajt takie same.
-  async fingerprint(hdr, msgWindow) {
+  // Wczytuje wiadomość do porównania: nagłówki (bez X-Mozilla-*, które
+  // Thunderbird dopisuje lokalnie) i treść razem z załącznikami.
+  async analyze(hdr, msgWindow) {
     const dir = PathUtils.join(PathUtils.tempDir, "ribbonbird-compare");
     await IOUtils.makeDirectory(dir);
     const path = PathUtils.join(dir, `${Date.now()}-${Math.random().toString(36).slice(2)}.eml`);
     try {
       await this.saveTo(hdr, path, msgWindow);
       const bytes = await IOUtils.read(path);
-      const hash = Cc["@mozilla.org/security/hash;1"].createInstance(Ci.nsICryptoHash);
-      hash.init(hash.SHA256);
-      // Pomijamy linie nagłówków X-Mozilla-* (tylko w części nagłówkowej).
-      let headerEnd = bytes.length;
-      for (let i = 0; i + 3 < bytes.length; i++) {
-        if (bytes[i] === 13 && bytes[i + 1] === 10 && bytes[i + 2] === 13 && bytes[i + 3] === 10) {
-          headerEnd = i;
-          break;
+      let text = "";
+      for (let i = 0; i < bytes.length; i += 32768) {
+        text += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+      }
+      const sep = text.indexOf("\r\n\r\n");
+      const head = sep < 0 ? text : text.slice(0, sep);
+      const body = sep < 0 ? "" : text.slice(sep + 4);
+      const headers = new Map();
+      for (const line of head.replace(/\r\n[ \t]+/g, " ").split("\r\n")) {
+        const colon = line.indexOf(":");
+        if (colon < 1) {
+          continue;
         }
-      }
-      let start = 0;
-      const prefix = [88, 45, 77, 111, 122, 105, 108, 108, 97, 45]; // "X-Mozilla-"
-      const chunks = [];
-      for (let i = 0; i <= headerEnd; i++) {
-        if (i === headerEnd || (bytes[i] === 10)) {
-          const line = bytes.subarray(start, Math.min(i + 1, bytes.length));
-          const skip = prefix.every((c, k) => line[k] === c);
-          if (!skip) {
-            chunks.push(line);
-          }
-          start = i + 1;
+        const name = line.slice(0, colon).toLowerCase();
+        if (name.startsWith("x-mozilla-")) {
+          continue;
         }
+        headers.set(name, (headers.get(name) ?? "") + "\n" + line.slice(colon + 1).trim());
       }
-      for (const chunk of chunks) {
-        hash.update(chunk, chunk.length);
-      }
-      const rest = bytes.subarray(Math.min(start, bytes.length));
-      hash.update(rest, rest.length);
-      return hash.finish(true);
+      return { headers, body };
     } finally {
       IOUtils.remove(path, { ignoreAbsent: true }).catch(() => {});
     }
+  },
+
+  // Porównuje kopię z tą, która zostaje. Zwraca zgodność treści w procentach
+  // (100 tylko gdy treść jest identyczna co do znaku) i nazwy nagłówków,
+  // które się różnią (np. Received, które każda kopia ma inne).
+  compare(keep, copy) {
+    let body = 100;
+    if (keep.body !== copy.body) {
+      const count = text => {
+        const bag = new Map();
+        const lines = text.split("\n");
+        for (const line of lines) {
+          bag.set(line, (bag.get(line) ?? 0) + 1);
+        }
+        return { bag, n: lines.length };
+      };
+      const x = count(keep.body);
+      const y = count(copy.body);
+      let common = 0;
+      for (const [line, n] of x.bag) {
+        common += Math.min(n, y.bag.get(line) ?? 0);
+      }
+      // Nigdy nie pokazujemy 100%, jeśli treść nie jest identyczna.
+      body = Math.min(99.9, Math.floor((2000 * common) / (x.n + y.n)) / 10);
+    }
+    const names = new Set([...keep.headers.keys(), ...copy.headers.keys()]);
+    const headers = [...names].filter(name => keep.headers.get(name) !== copy.headers.get(name)).sort();
+    return { body, headers };
   },
 
   // Zapisuje wiadomości jako pliki .eml w katalogu dir (ścieżka). Zwraca
@@ -263,6 +283,7 @@ this.toolsTools = {
     overlay.append(style, box);
     (doc.getElementById("tabmail-container")?.closest("body, window") || doc.documentElement).append(overlay);
 
+    const pct = p => (p === 100 ? "100%" : p.toFixed(1) + "%");
     const fmt = n => (n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB");
     const when = hdr => {
       const d = new Date(hdr.date / 1000);
@@ -275,7 +296,7 @@ this.toolsTools = {
 
     const total = found.reduce((n, item) => n + item.sets.reduce((m, c) => m + c.length, 0), 0);
     let cancelled = false;
-    const fingerprints = new Map();
+    const info = new Map(); // kopia -> wynik porównania z kopią, która zostaje
 
     const close = result => {
       overlay.remove();
@@ -298,17 +319,27 @@ this.toolsTools = {
     let done = 0;
     for (const { sets } of found) {
       for (const copies of sets) {
+        const loaded = [];
         for (const hdr of copies) {
           if (cancelled) {
             return close(null);
           }
           try {
-            fingerprints.set(hdr, await this.fingerprint(hdr, win.msgWindow));
+            loaded.push(await this.analyze(hdr, win.msgWindow));
           } catch (e) {
-            fingerprints.set(hdr, null);
+            loaded.push(null);
           }
           progress.textContent = fill(t("toolsComparing"), { done: ++done, total });
         }
+        copies.forEach((hdr, index) => {
+          if (index === 0) {
+            info.set(hdr, { keep: true });
+          } else if (loaded[0] && loaded[index]) {
+            info.set(hdr, this.compare(loaded[0], loaded[index]));
+          } else {
+            info.set(hdr, { error: true });
+          }
+        });
       }
     }
     if (cancelled) {
@@ -332,9 +363,11 @@ this.toolsTools = {
       rows.sort((a, b) => (a.copies[0].mime2DecodedSubject || "").localeCompare(b.copies[0].mime2DecodedSubject || ""));
 
       for (const { folder, copies } of rows) {
-        const prints = copies.map(hdr => fingerprints.get(hdr));
-        const known = prints.every(Boolean);
-        const identical = known && prints.every(p => p === prints[0]);
+        const others = copies.slice(1).map(hdr => info.get(hdr));
+        const known = others.every(r => !r.error);
+        const bodyOk = known && others.every(r => r.body === 100);
+        const bytewise = bodyOk && others.every(r => !r.headers.length);
+        const worst = known ? Math.min(...others.map(r => r.body)) : 0;
         const group = html("div", "om-rv-group");
         const gh = html("div", "om-rv-head");
         gh.append(
@@ -342,18 +375,25 @@ this.toolsTools = {
           html("span", "", `${folder.localizedName || folder.name} · ${fill(t("toolsCopies"), { n: copies.length })}`),
           html(
             "span",
-            "om-rv-badge " + (identical ? "same" : known ? "diff" : "unk"),
-            t(identical ? "toolsIdentical" : known ? "toolsDiffers" : "toolsUnknown")
+            "om-rv-badge " + (bodyOk ? "same" : known ? "diff" : "unk"),
+            !known
+              ? t("toolsUnknown")
+              : bytewise
+                ? t("toolsIdentical")
+                : bodyOk
+                  ? t("toolsBodySame")
+                  : fill(t("toolsBodyDiffers"), { p: pct(worst) })
           )
         );
         const table = html("table");
         const hr = html("tr");
-        for (const key of ["", "toolsColFrom", "toolsColDate", "toolsColSize", "toolsColMarks", "toolsColContent"]) {
+        for (const key of ["", "toolsColFrom", "toolsColDate", "toolsColSize", "toolsColMarks", "toolsColMatch", "toolsColHeaders"]) {
           hr.append(html("th", "", key ? t(key) : ""));
         }
         table.append(hr);
         const same = get => copies.every(h => get(h) === get(copies[0]));
         copies.forEach((hdr, index) => {
+          const result = info.get(hdr);
           const tr = html("tr", index === 0 ? "keep" : "");
           const first = html("td");
           if (index === 0) {
@@ -361,26 +401,32 @@ this.toolsTools = {
           } else {
             const cb = html("input");
             cb.type = "checkbox";
-            cb.checked = identical; // różniące się treścią zaznacza użytkownik
+            cb.checked = !result.error && result.body === 100; // inne zaznacza użytkownik
             cb.addEventListener("change", sync);
             first.append(cb);
-            boxes.push([cb, hdr, folder]);
+            boxes.push([cb, hdr, folder, result]);
           }
           tr.append(first);
-          const cell = (text, equal) => {
+          const cell = (text, equal, title) => {
             const td = html("td", equal ? "" : "diff", text);
-            td.title = text;
+            td.title = title ?? text;
             return td;
           };
+          const match = result.keep ? "—" : result.error ? "?" : pct(result.body);
+          const headerText = result.keep
+            ? "—"
+            : result.error
+              ? "?"
+              : result.headers.length
+                ? fill(t("toolsHeadersDiffer"), { names: result.headers.join(", ") })
+                : t("toolsHeadersSame");
           tr.append(
             cell(hdr.mime2DecodedAuthor, same(h => h.mime2DecodedAuthor)),
             cell(when(hdr), same(when)),
             cell(fmt(hdr.messageSize), same(h => h.messageSize)),
             cell(marks(hdr), same(marks)),
-            cell(
-              prints[index] ? prints[index].slice(0, 8) : "?",
-              identical
-            )
+            cell(match, result.keep || result.body === 100),
+            cell(headerText, true, result.headers?.join(", "))
           );
           table.append(tr);
         });
@@ -400,10 +446,8 @@ this.toolsTools = {
         go.disabled = !n;
       }
       all.addEventListener("click", () => {
-        for (const [cb, hdr, , ] of boxes) {
-          const group = rows.find(r => r.copies.includes(hdr)).copies;
-          const prints = group.map(h => fingerprints.get(h));
-          cb.checked = prints.every(Boolean) && prints.every(p => p === prints[0]);
+        for (const [cb, , , result] of boxes) {
+          cb.checked = !result.error && result.body === 100;
         }
         sync();
       });
