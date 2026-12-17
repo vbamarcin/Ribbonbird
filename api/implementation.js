@@ -686,8 +686,14 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     const menu = this.watchScript.watchTools.attachMenu(
       doc, this.extension.localeData.localizeMessage("ctxWatch")
     );
+    const marks = this.watchScript.watchTools.decorate(doc);
     if (menu) {
-      this.watchMenus.set(doc, menu);
+      this.watchMenus.set(doc, {
+        remove() {
+          menu.remove();
+          marks?.remove();
+        },
+      });
       doc.defaultView.addEventListener("unload", () => this.watchMenus.delete(doc), { once: true });
     }
   }

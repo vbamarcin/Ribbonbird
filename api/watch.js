@@ -333,6 +333,59 @@ this.watchTools = {
 
   // ---- "notify me" in the folder right-click menu -----------------------
 
+  // Dzwoneczek przy obserwowanych folderach w drzewie folderów: pełny przy
+  // folderze zaznaczonym wprost, przygaszony przy podfolderze objętym
+  // zaznaczeniem folderu nadrzędnego.
+  decorate(doc) {
+    const tree = doc.getElementById("folderTree");
+    if (!tree) {
+      return null;
+    }
+    const win = doc.defaultView;
+    const apply = () => {
+      const direct = new Set(readList(LIST));
+      for (const li of tree.querySelectorAll("li")) {
+        const uri = li.uri;
+        let state = "";
+        if (uri && direct.has(uri)) {
+          state = "direct";
+        } else if (uri && this.subfolders) {
+          const folder = MailServices.folderLookup.getFolderForURL(uri);
+          if (folder && !folder.isServer && this.covers(folder)) {
+            state = "inherited";
+          }
+        }
+        if (state) {
+          li.setAttribute("data-om-watched", state);
+        } else {
+          li.removeAttribute("data-om-watched");
+        }
+      }
+    };
+    let pending = 0;
+    const schedule = () => {
+      win.clearTimeout(pending);
+      pending = win.setTimeout(apply, 100);
+    };
+    const observer = new win.MutationObserver(schedule);
+    observer.observe(tree, { childList: true, subtree: true });
+    const prefObserver = { observe: schedule };
+    Services.prefs.addObserver(LIST, prefObserver);
+    Services.prefs.addObserver(SUBFOLDERS, prefObserver);
+    apply();
+    return {
+      remove() {
+        win.clearTimeout(pending);
+        observer.disconnect();
+        Services.prefs.removeObserver(LIST, prefObserver);
+        Services.prefs.removeObserver(SUBFOLDERS, prefObserver);
+        for (const li of tree.querySelectorAll("li[data-om-watched]")) {
+          li.removeAttribute("data-om-watched");
+        }
+      },
+    };
+  },
+
   attachMenu(doc, label) {
     const menu = doc.getElementById("folderPaneContext");
     if (!menu) {

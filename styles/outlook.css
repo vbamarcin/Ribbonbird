@@ -733,6 +733,21 @@
     text-align: center;
   }
 
+  /* Obserwowane foldery: dzwoneczek na końcu wiersza. */
+  #folderTree li[data-om-watched] > .container::after {
+    content: "" !important;
+    flex: none !important;
+    inline-size: 14px !important;
+    block-size: 14px !important;
+    margin-inline: 4px 2px !important;
+    background-color: var(--om-orange, #f0a030) !important;
+    mask: url("resource://ribbonbird/icons/r-bell.svg") center / contain no-repeat !important;
+  }
+
+  #folderTree li[data-om-watched="inherited"] > .container::after {
+    opacity: 0.45 !important;
+  }
+
   #folderTree li[data-om-duplicate] {
     display: none !important;
   }

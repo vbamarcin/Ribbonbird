@@ -99,7 +99,7 @@ Delete, Archive and Move on top, one per line, each with a colored icon. Folder 
 
 <img src="screenshots/notification.png" alt="Notification popup: new mail in the Projects folder" width="360">
 
-Pick the folders that matter. When mail lands there, you get a popup with a sound; click it to open the message.
+Pick the folders that matter. When mail lands there, you get a popup with a sound; click it to open the message. A small **bell** in the folder pane shows which folders are watched (dimmed for subfolders covered by a watched parent).
 
 ### And the rest
 

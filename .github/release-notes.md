@@ -1,6 +1,6 @@
 ## What's new
 
-- The **Watched folders** button (folder notifications) moved from the Home tab to the **Tools** tab, next to Add-on updates. Home is shorter, and the notification settings sit with the other tools.
+- **A bell on watched folders.** In the folder pane, every folder that notifies you now shows a small bell at the end of its row. Subfolders covered by a watched parent folder get a dimmed bell. It appears and disappears as soon as you tick or untick a folder.
 
 ## Install
 
