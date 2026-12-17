@@ -54,7 +54,7 @@ One row above your accounts shows unread mail from **all your accounts**, with a
 
 <img src="screenshots/tools-tab.png" alt="The Tools tab of the ribbon">
 
-A **Tools** tab collects things Thunderbird has no button for.
+A **Tools** tab collects things Thunderbird has no button for. Hover any button that is not self-explanatory and the tooltip says what it does.
 
 **Remove duplicates, and see why they are duplicates.** Run it on the current folder or on every account. Ribbonbird finds messages that share a Message-ID inside one folder, then shows every group in a list before anything moves:
 
@@ -93,7 +93,7 @@ The newest message always stays. Messages with a star or a tag are shown but not
 
 ![Quick steps in the settings](screenshots/quick-steps.png)
 
-**Snippets.** Keep your own ready-made texts (replies, signatures, a standard answer) in the settings and insert them from the **Snippets** button in the compose window. Plain text and HTML messages both work. Snippets can contain **variables** that are filled in when you insert them: `{date}`, `{time}`, `{subject}`, `{to}` (first recipient), `{firstname}` (their first name), `{me}` (your name) and `{email}` (your address). Polish names work too (`{data}`, `{temat}`, `{imie}`...).
+**Snippets.** Keep your own ready-made texts (replies, signatures, a standard answer) in the settings (the **Snippets** button on the Tools tab takes you straight there) and insert them from the **Snippets** button in the compose window. Plain text and HTML messages both work. Snippets can contain **variables** that are filled in when you insert them: `{date}`, `{time}`, `{subject}`, `{to}` (first recipient), `{firstname}` (their first name), `{me}` (your name) and `{email}` (your address). Polish names work too (`{data}`, `{temat}`, `{imie}`...).
 
 The **Watched folders** button (folder notifications) and **Add-on updates** live on this tab too. Add-on updates shows a red badge with the number of pending updates, checked in the background every 30 minutes.
 
@@ -125,6 +125,8 @@ Pick the folders that matter. When mail lands there, you get a popup with a soun
 
 A small panel under the folder tree shows the space each account uses, one card per account. If the mail server reports a **quota** (IMAP QUOTA, as Gmail and many others do), the card has a ring with the percentage, used and total space; the ring turns orange at 80% and red at 95%, and the tooltip shows the free space. Click a card to see the account's largest folders; click the header to collapse the panel. Servers that report no quota show the size of the local copy on disk instead and say so, because that is not the size of the whole mailbox. You can switch the widget off in the settings.
 
+**Almost full?** When a mailbox passes 90% of its quota, a popup tells you how much space is left. Click it to open **Largest messages**. It warns once, again only after usage has dropped below 85% and risen again, and can be switched off in the settings.
+
 ### And the rest
 
 - **Threads:** one click opens or closes them, a double click opens the message.
@@ -133,7 +135,9 @@ A small panel under the folder tree shows the space each account uses, one card 
 - **Three list densities:** comfortable, compact (two lines) and single line, with the preview right after the subject.
 - **Watched folders:** pick them from a list per account, or right-click a folder.
 - **Tools tab:** duplicates in one folder or everywhere, with a review list that shows the content match of each copy in percent before anything moves, export to EML, HTML, PDF and CSV, text snippets for the compose window.
-- **Add-on updates** from the ribbon, all add-ons at once.
+- **Add-on updates** from the ribbon, all add-ons at once, with a badge showing how many are waiting.
+- **Warning for an almost full mailbox**, with a shortcut to the largest messages.
+- **Tooltips with a short description** on the less obvious buttons.
 - **Events pane** with a clear date header.
 - **Performance section:** mail size, largest folders, one-click compacting and a lightweight mode.
 
