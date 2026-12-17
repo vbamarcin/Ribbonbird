@@ -1,4 +1,4 @@
-/* global ChromeUtils, MailServices, Ci */
+/* global ChromeUtils, MailServices, Services, Ci */
 "use strict";
 
 // Video meetings through Jitsi Meet: a random room link, put into a new calendar
@@ -38,9 +38,10 @@ this.meetTools = {
         continue; // e.g. LDAP, which can only be searched on the server
       }
       for (const card of cards) {
-        const email = !card.isMailList && card.primaryEmail;
-        if (email?.includes("@") && !found.has(email.toLowerCase())) {
-          found.set(email.toLowerCase(), { email, name: card.displayName || "" });
+        // A mailing list is not a person; one odd card must not stop the rest.
+        const email = card.isMailList ? "" : String(card.primaryEmail || "");
+        if (email.includes("@") && !found.has(email.toLowerCase())) {
+          found.set(email.toLowerCase(), { email, name: String(card.displayName || "") });
         }
       }
     }
@@ -176,7 +177,17 @@ this.meetTools = {
   // bar with Send first, then one row per thing with an icon in front.
   // "overlay" comes from the Tools tab module (the same window as its lists).
   // inMail: the form of the compose window, which puts the details into the text.
-  form(win, server, t, { html, overlay, box }, inMail = false, done = null) {
+  form(win, server, t, parts, inMail = false, done = null) {
+    try {
+      this.fill(win, server, t, parts, inMail, done);
+    } catch (e) {
+      parts.overlay.remove();
+      console.error("ribbonbird meeting:", e);
+      Services.prompt.alert(win, t("btnMeet"), String(e.message || e));
+    }
+  },
+
+  fill(win, server, t, { html, overlay, box }, inMail, done) {
     const pad = n => String(n).padStart(2, "0");
     // The next full half hour.
     const next = new Date(Math.ceil((Date.now() + 60000) / 1800000) * 1800000);
