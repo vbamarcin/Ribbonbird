@@ -21,6 +21,7 @@ const DEFAULTS = {
   avatarShape: "circle",
   threePane: true,
   icons: true,
+  snippets: [],
 };
 
 const ACCENTS = {
@@ -107,6 +108,11 @@ function normalizeSettings(stored) {
   if (!DENSITIES.includes(s.density)) {
     s.density = DEFAULTS.density;
   }
+  // Fragmenty tekstu do okna pisania: lista { name, text }.
+  s.snippets = (Array.isArray(s.snippets) ? s.snippets : [])
+    .filter(item => item && typeof item.name === "string" && typeof item.text === "string")
+    .slice(0, 100)
+    .map(item => ({ name: item.name.slice(0, 80), text: item.text.slice(0, 20000) }));
   s.compact = s.density !== "comfortable";
   s.dense = s.density === "dense";
   if (!TEXT_SIZES[s.textSize]) {

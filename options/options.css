@@ -115,3 +115,11 @@ input[role="switch"]:checked::before { transform: translateX(20px); background: 
 #updateStatus { margin: 0 0 10px; }
 section > .actions { display: flex; gap: 8px; margin-bottom: 8px; }
 section > small { display: block; color: var(--text-muted); }
+
+/* Fragmenty tekstu */
+#snippetList { display: grid; gap: 12px; margin: 12px 0; }
+.snippet { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; padding: 12px; background: var(--raised); border: 1px solid var(--border); border-radius: 10px; }
+.snippet input[type="text"] { grid-column: 1; }
+.snippet textarea { grid-column: 1 / -1; resize: vertical; min-height: 64px; }
+.snippet button { grid-column: 2; grid-row: 1; }
+.snippet input[type="text"], .snippet textarea { font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; }

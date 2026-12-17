@@ -59,6 +59,17 @@ const TABS = [
     ]],
     ["grpFind", [["search", "btnSearch", { call: "searchAllMessages" }, "blue"]]],
   ]],
+  ["tabTools", [
+    ["grpCleanup", [
+      ["dedupe", "btnDedupe", { tool: "dupFolder" }, "orange"],
+      ["dedupe-all", "btnDedupeAll", { tool: "dupAll" }, "orange"],
+    ]],
+    ["grpExport", [
+      ["export", "btnExportSelected", { tool: "exportSelected" }, "blue"],
+      ["export-folder", "btnExportFolder", { tool: "exportFolder" }, "blue"],
+    ]],
+    ["grpSnippets", [["snippet", "btnSnippets", { options: true }, "purple"]]],
+  ]],
   ["tabView", [
     ["grpLayout", [
       ["columns", "btnColumns", "cmd_viewVerticalMailLayout"],
@@ -81,7 +92,7 @@ const TABS = [
   ]],
 ];
 
-this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates, watch }) {
+this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates, watch, tools }) {
   const doc = win.document;
   const body = doc.getElementById("tabmail-container");
   const tabmail = doc.getElementById("tabmail");
@@ -152,6 +163,8 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       doc.getElementById(action.click)?.click();
     } else if (action.watch) {
       showWatch(anchor);
+    } else if (action.tool) {
+      tools.run(action.tool, win, t);
     } else if (action.updates) {
       showUpdates(anchor);
     } else if (action.toggle) {
@@ -245,7 +258,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
         el.dataset.action =
           typeof action === "string"
             ? action
-            : action.popup || action.click || action.call || action.value || action.toggle || (action.updates ? "updates" : action.watch ? "watch" : "options");
+            : action.popup || action.click || action.call || action.value || action.toggle || action.tool || (action.updates ? "updates" : action.watch ? "watch" : "options");
         if (color) {
           el.dataset.color = color;
         }

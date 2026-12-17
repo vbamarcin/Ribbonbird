@@ -153,7 +153,54 @@ function build() {
     });
   }
 
+  document.getElementById("snippetAdd").addEventListener("click", () => {
+    save({ snippets: [...settings.snippets, { name: "", text: "" }] });
+    buildSnippets();
+    document.querySelector("#snippetList .snippet:last-child input")?.focus();
+  });
+
   document.getElementById("reset").addEventListener("click", () => save({ ...DEFAULTS }));
+}
+
+// Fragmenty tekstu: lista wierszy (nazwa + treść), zapisywana przy każdej zmianie.
+let snippetsShown = "";
+function buildSnippets() {
+  const list = document.getElementById("snippetList");
+  snippetsShown = JSON.stringify(settings.snippets);
+  list.replaceChildren();
+  const save_ = () => {
+    const rows = [...list.querySelectorAll(".snippet")].map(row => ({
+      name: row.querySelector("input").value,
+      text: row.querySelector("textarea").value,
+    }));
+    snippetsShown = JSON.stringify(rows);
+    save({ snippets: rows });
+  };
+  settings.snippets.forEach((snippet, index) => {
+    const row = document.createElement("div");
+    row.className = "snippet";
+    const name = document.createElement("input");
+    name.type = "text";
+    name.value = snippet.name;
+    name.placeholder = msg("snippetName");
+    name.setAttribute("aria-label", msg("snippetName"));
+    const text = document.createElement("textarea");
+    text.value = snippet.text;
+    text.rows = 3;
+    text.placeholder = msg("snippetText");
+    text.setAttribute("aria-label", msg("snippetText"));
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = msg("snippetRemove");
+    remove.addEventListener("click", () => {
+      save({ snippets: settings.snippets.filter((_, i) => i !== index) });
+      buildSnippets();
+    });
+    name.addEventListener("change", save_);
+    text.addEventListener("change", save_);
+    row.append(name, text, remove);
+    list.append(row);
+  });
 }
 
 function render() {
@@ -200,6 +247,9 @@ function render() {
 browser.storage.onChanged.addListener(async (changes, area) => {
   if (area === "local" && settings) {
     settings = normalizeSettings(await browser.storage.local.get());
+    if (JSON.stringify(settings.snippets) !== snippetsShown) {
+      buildSnippets();
+    }
     render();
   }
 });
@@ -216,6 +266,7 @@ Promise.all([browser.storage.local.get(), browser.ribbonbird.systemDark()]).then
   settings = normalizeSettings(stored);
   translatePage();
   build();
+  buildSnippets();
   render();
   buildPerformance();
   buildUpdates();

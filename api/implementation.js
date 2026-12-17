@@ -126,6 +126,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       this.unreadScript
     );
 
+    this.toolsScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/tools.js?v=${this.extension.version}`,
+      this.toolsScript
+    );
+
     this.composeScript = {};
     Services.scriptloader.loadSubScript(
       `resource://ribbonbird/api/compose.js?v=${this.extension.version}`,
@@ -464,6 +470,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       t: key => this.extension.localeData.localizeMessage(key),
       getSettings: () => this.settings,
       watch: this.watchScript.watchTools,
+      tools: this.toolsScript.toolsTools,
       updates: {
         check: () => this.updateScript.updateTools.check(),
         installAll: () => this.updateScript.updateTools.installAll(this.extension.id),

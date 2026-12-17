@@ -25,6 +25,7 @@ const TABS = [
       ["image", "btnImage", "cmd_image", "green"],
       ["link", "btnLink", "cmd_link"],
     ]],
+    ["grpSnippets", [["snippet", "btnSnippets", { snippets: true }, "purple"]]],
     ["grpView", [["sun", "btnLightBody", { toggle: "bodyLight" }, "orange"]]],
     ["grpOptions", [
       ["spell", "btnSpelling", "cmd_spelling", "green"],
@@ -130,7 +131,45 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
     const element = doc.getElementById(action);
     return !!element?.hasAttribute("oncommand") && !element.hasAttribute("disabled");
   };
-  const run = (action, event) => {
+  // Gotowe fragmenty tekstu (ustawiane w ustawieniach Ribbonbird).
+  const insert = text => {
+    const editor = win.GetCurrentEditor?.();
+    if (!editor) {
+      return;
+    }
+    if (win.gMsgCompose?.composeHTML) {
+      const escaped = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\r?\n/g, "<br>");
+      editor.QueryInterface(Ci.nsIHTMLEditor).insertHTML(escaped);
+    } else {
+      editor.insertText(text);
+    }
+    win.content?.focus?.();
+  };
+  const showSnippets = anchor => {
+    doc.getElementById("om-snippets")?.remove();
+    const popup = doc.createXULElement("menupopup");
+    popup.id = "om-snippets";
+    const list = getSettings().snippets || [];
+    for (const snippet of list) {
+      const item = doc.createXULElement("menuitem");
+      item.setAttribute("label", snippet.name || snippet.text.slice(0, 40));
+      item.addEventListener("command", () => insert(snippet.text));
+      popup.append(item);
+    }
+    if (!list.length) {
+      const item = doc.createXULElement("menuitem");
+      item.setAttribute("label", t("snippetsNone"));
+      item.setAttribute("disabled", "true");
+      popup.append(item);
+    }
+    (doc.getElementById("mainPopupSet") || doc.documentElement).append(popup);
+    popup.openPopup(anchor, { position: "after_start" });
+  };
+  const run = (action, event, anchor) => {
     if (typeof action === "string") {
       const controller = controllerFor(action);
       if (controller) {
@@ -140,6 +179,8 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
       }
     } else if (action.call) {
       win[action.call](...(action.args || []));
+    } else if (action.snippets) {
+      showSnippets(anchor);
     } else if (action.toggle) {
       request({ [action.toggle]: !getSettings()[action.toggle] });
     }
@@ -211,7 +252,7 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
       for (const [icon, label, action, color] of buttons) {
         const el = button("om-button");
         el.title = t(label);
-        el.dataset.action = typeof action === "string" ? action : action.call || action.toggle;
+        el.dataset.action = typeof action === "string" ? action : action.call || action.toggle || "snippets";
         if (color) {
           el.dataset.color = color;
         }
@@ -219,7 +260,7 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
         img.src = `resource://ribbonbird/icons/r-${icon}.svg`;
         img.alt = "";
         el.append(img, html("span", "om-label", t(label)));
-        el.addEventListener("click", event => run(action, event));
+        el.addEventListener("click", event => run(action, event, el));
         items.push([el, action]);
         row.append(el);
       }
@@ -311,6 +352,7 @@ this.createComposeRibbon = function (win, { t, getSettings, request }) {
           menubar.setAttribute("autohide", autohide);
         }
       }
+      doc.getElementById("om-snippets")?.remove();
       ribbon.remove();
     },
   };
