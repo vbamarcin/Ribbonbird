@@ -1,6 +1,6 @@
 ## What's new
 
-- **A bell on watched folders.** In the folder pane, every folder that notifies you now shows a small bell at the end of its row. Subfolders covered by a watched parent folder get a dimmed bell. It appears and disappears as soon as you tick or untick a folder.
+- **All unread: no more empty rows after deleting.** After a message was deleted or moved (seen with IMAP accounts), the list could keep a blank row dated 1970-01-01. Ribbonbird now notices such a row and reloads the list.
 
 ## Install
 

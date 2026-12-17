@@ -203,6 +203,54 @@ this.unreadTools = {
       pending = pane.setTimeout(update, 120);
     };
 
+    // Po usunięciu lub przeniesieniu wiadomości (zwłaszcza na koncie IMAP) lista
+    // potrafi zostawić pusty wiersz z datą 1970-01-01: nagłówek już nie istnieje,
+    // a wiersz jeszcze tak. Wykrywamy to i wczytujemy widok od nowa.
+    const hasDeadRow = () => {
+      const view = pane.gDBView;
+      if (!view || !this.isUnreadFolder(pane.gFolder?.URI)) {
+        return false;
+      }
+      for (let i = 0; i < view.rowCount; i++) {
+        let hdr = null;
+        try {
+          hdr = view.getMsgHdrAt(i);
+        } catch (e) {
+          return true;
+        }
+        if (!hdr || (!hdr.dateInSeconds && !hdr.messageId && !hdr.mime2DecodedSubject)) {
+          return true;
+        }
+      }
+      return false;
+    };
+    const timers = new Set();
+    const sweep = () => {
+      if (hasDeadRow()) {
+        pane.gViewWrapper?.open(pane.gFolder);
+        schedule();
+      }
+    };
+    // Serwer IMAP odpowiada z opóźnieniem, więc sprawdzamy dwa razy.
+    const sweepSoon = () => {
+      if (!this.isUnreadFolder(pane.gFolder?.URI)) {
+        return;
+      }
+      for (const delay of [700, 3000]) {
+        const id = pane.setTimeout(() => {
+          timers.delete(id);
+          sweep();
+        }, delay);
+        timers.add(id);
+      }
+    };
+    const notifier = { msgsDeleted: sweepSoon, msgsMoveCopyCompleted: sweepSoon };
+    MailServices.mfn.addListener(
+      notifier,
+      Ci.nsIMsgFolderNotificationService.msgsDeleted |
+        Ci.nsIMsgFolderNotificationService.msgsMoveCopyCompleted
+    );
+
     row.addEventListener("click", () => {
       this.show(pane, this.folder(name).URI);
       schedule();
@@ -220,6 +268,10 @@ this.unreadTools = {
     const remove = () => {
       pane.clearTimeout(pending);
       MailServices.mailSession.RemoveFolderListener(listener);
+      MailServices.mfn.removeListener(notifier);
+      for (const id of timers) {
+        pane.clearTimeout(id);
+      }
       observer.disconnect();
       pane.removeEventListener("folderURIChanged", schedule);
       pane.removeEventListener("unload", remove);
@@ -230,7 +282,7 @@ this.unreadTools = {
       bar.remove();
     };
     pane.addEventListener("unload", remove, { once: true });
-    return { remove };
+    return { remove, sweep };
   },
 
   open(win, name) {
