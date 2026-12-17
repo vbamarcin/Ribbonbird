@@ -15,7 +15,10 @@
       </div>
     </header>
 
-    <section class="preview" aria-hidden="true">
+    <div class="layout">
+    <nav id="tabs" role="tablist" aria-orientation="vertical"></nav>
+    <div id="pages">
+    <section class="preview" aria-hidden="true" data-tab="look">
       <nav>
         <span class="new" data-i18n="pvNew">New message</span>
         <span class="folder active"><span data-i18n="pvInbox">Inbox</span> <b>3</b></span>
@@ -41,23 +44,23 @@
       </div>
     </section>
 
-    <section>
+    <section data-tab="look">
       <h2 data-i18n="secAccent">Accent color</h2>
       <div id="swatches" role="radiogroup" aria-label="Accent color"></div>
     </section>
 
-    <section>
+    <section data-tab="look">
       <h2 data-i18n="secMode">Theme</h2>
       <div id="modes" class="segmented" role="radiogroup" aria-label="Theme"></div>
       <small data-i18n="modeHint">Automatic follows the light or dark setting of your system.</small>
     </section>
 
-    <section>
+    <section data-tab="look">
       <h2 data-i18n="secTone">Background</h2>
       <div id="tones" class="segmented" role="radiogroup" aria-label="Background"></div>
     </section>
 
-    <section>
+    <section data-tab="look">
       <h2 data-i18n="secBody">Message content</h2>
       <label class="row">
         <span><span data-i18n="bodyLight">Light background in the dark theme</span><small data-i18n="bodyLightHint">For reading and writing. Helps with signatures and mails made for white paper.</small></span>
@@ -65,12 +68,12 @@
       </label>
     </section>
 
-    <section>
+    <section data-tab="look">
       <h2 data-i18n="secSize">Text size</h2>
       <div id="sizes" class="segmented" role="radiogroup" aria-label="Text size"></div>
     </section>
 
-    <section>
+    <section data-tab="list">
       <h2 data-i18n="secList">Message list</h2>
       <div class="row">
         <span><span data-i18n="density">List density</span><small data-i18n="densityHint">Compact: two lines per message. Single line: everything in one row, with a preview after the subject.</small></span>
@@ -98,19 +101,23 @@
       </label>
     </section>
 
-    <section id="snippetsSection">
+    <section id="snippetsSection" data-tab="snippets">
       <h2 data-i18n="secSnippets">Snippets</h2>
       <small data-i18n="snippetsHint">Short texts you can insert into a message from the Snippets button in the compose window.</small>
       <div id="snippetList"></div>
       <div class="actions"><button type="button" id="snippetAdd" data-i18n="snippetAdd">Add a snippet</button></div>
     </section>
 
-    <section id="aiSection">
+    <section id="aiSection" data-tab="ai">
       <h2 data-i18n="secAi">AI assistant</h2>
       <label class="row">
         <span><span data-i18n="aiEnable">AI buttons in the compose window</span><small data-i18n="aiEnableHint">Off by default. Only the text you select is sent to the provider you choose below.</small></span>
         <input type="checkbox" role="switch" data-key="aiEnabled">
       </label>
+      <div class="row" id="aiImportRow" hidden>
+        <span><span data-i18n="aiImportTitle">Settings of AI Email Assistant</span><small id="aiImportState" data-i18n="aiImportHint">Takes over the provider, models, API keys and your styles from the separate add-on.</small></span>
+        <div class="actions"><button type="button" id="aiImport" data-i18n="aiImport">Import</button></div>
+      </div>
       <label class="row"><span data-i18n="aiProvider">Provider</span><select id="aiProvider"></select></label>
       <label class="row"><span data-i18n="aiModel">Model</span><input type="text" id="aiModel" spellcheck="false"></label>
       <label class="row" id="aiUrlRow"><span data-i18n="aiUrl">Ollama address</span><input type="text" id="aiUrl" spellcheck="false"></label>
@@ -124,20 +131,23 @@
         <button type="button" id="aiTest" data-i18n="aiTest">Test connection</button>
       </div>
       <small id="aiTestResult" role="status"></small>
+    </section>
+
+    <section data-tab="ai">
       <h2 data-i18n="aiStyles">My rewrite styles</h2>
       <small data-i18n="aiStylesHint">The Rewrite menu already has ready-made styles in categories. Yours appear there under "My styles".</small>
       <div id="aiStyleList"></div>
       <div class="actions"><button type="button" id="aiStyleAdd" data-i18n="aiStyleAdd">Add a style</button></div>
     </section>
 
-    <section id="quickSection">
+    <section id="quickSection" data-tab="quick">
       <h2 data-i18n="secQuick">Quick steps</h2>
       <small data-i18n="quickHint">One click on the Home tab runs several actions on the selected messages: mark as read, star, tag and move.</small>
       <div id="quickList"></div>
       <div class="actions"><button type="button" id="quickAdd" data-i18n="quickAdd">Add a quick step</button></div>
     </section>
 
-    <section>
+    <section data-tab="layout">
       <h2 data-i18n="secLayout">Layout</h2>
       <label class="row">
         <span><span data-i18n="rounded">Rounded panels</span><small data-i18n="roundedHint">Separate panes, message tiles and pill buttons.</small></span>
@@ -173,7 +183,7 @@
       </label>
     </section>
 
-    <section>
+    <section data-tab="perf">
       <h2 data-i18n="secPerf">Performance</h2>
       <label class="row">
         <span><span data-i18n="lite">Lightweight mode</span><small data-i18n="liteHint">Turns off previews, avatars and rounded panels.</small></span>
@@ -205,7 +215,7 @@
       </div>
     </section>
 
-    <section>
+    <section data-tab="about">
       <h2 data-i18n="secUpdates">Updates</h2>
       <p id="updateStatus" role="status"></p>
       <div class="actions">
@@ -215,7 +225,11 @@
       <small data-i18n="updateHint">Thunderbird also checks GitHub by itself about once a day and installs new versions.</small>
     </section>
 
-    <button type="button" id="reset" data-i18n="reset">Restore defaults</button>
+    <section data-tab="about">
+      <div class="actions"><button type="button" id="reset" data-i18n="reset">Restore defaults</button></div>
+    </section>
+    </div>
+    </div>
   </main>
   <script src="../defaults.js"></script>
   <script src="options.js"></script>

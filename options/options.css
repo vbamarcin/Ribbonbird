@@ -133,3 +133,20 @@ section > small { display: block; color: var(--text-muted); }
 
 #aiProvider, #aiModel, #aiUrl, #aiKey { font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; min-width: 260px; }
 #aiSection [hidden] { display: none; }
+
+/* Zakładki z boku i karty, jak w ustawieniach Thunderbirda. */
+main { max-width: 940px; }
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; }
+#pages { display: grid; gap: 16px; }
+section[hidden] { display: none !important; }
+#tabs { position: sticky; top: 16px; display: grid; gap: 4px; }
+#tabs button { display: flex; align-items: center; gap: 12px; padding: 9px 12px; text-align: start; background: transparent; border: none; border-radius: 8px; }
+#tabs button:hover { background: var(--hover); }
+#tabs button[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: inset 3px 0 0 var(--accent); color: var(--text-strong); font-weight: 600; }
+.tab-icon { flex: none; width: 20px; height: 20px; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+#tabs button[aria-selected="true"] .tab-icon { background: var(--accent); }
+
+@media (max-width: 720px) {
+  .layout { grid-template-columns: 1fr; }
+  #tabs { position: static; display: flex; flex-wrap: wrap; }
+}

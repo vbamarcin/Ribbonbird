@@ -18,6 +18,8 @@
       { "name": "listFolders", "type": "function", "async": true, "parameters": [] },
       { "name": "listTags", "type": "function", "async": true, "parameters": [] },
       { "name": "aiProviders", "type": "function", "async": true, "parameters": [] },
+      { "name": "aiOldFound", "type": "function", "async": true, "parameters": [] },
+      { "name": "aiImport", "type": "function", "async": true, "parameters": [] },
       { "name": "aiHasKey", "type": "function", "async": true, "parameters": [{ "name": "provider", "type": "string" }] },
       { "name": "aiSetKey", "type": "function", "async": true, "parameters": [{ "name": "provider", "type": "string" }, { "name": "key", "type": "string" }] },
       { "name": "aiTest", "type": "function", "async": true, "parameters": [{ "name": "provider", "type": "string" }, { "name": "model", "type": "string" }, { "name": "ollamaUrl", "type": "string" }] },

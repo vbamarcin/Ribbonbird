@@ -6,7 +6,7 @@
     "message": "Ribbonbird: appearance"
   },
   "optHeading": {
-    "message": "Appearance"
+    "message": "Settings"
   },
   "optSaved": {
     "message": "Changes are saved and applied immediately."
@@ -1369,5 +1369,26 @@
   },
   "aiTpl_explain": {
     "message": "For non-technical people"
+  },
+  "aiImportTitle": {
+    "message": "Settings of AI Email Assistant"
+  },
+  "aiImportHint": {
+    "message": "Takes over the provider, models, API keys and your styles from the separate add-on."
+  },
+  "aiImport": {
+    "message": "Import"
+  },
+  "aiImportDone": {
+    "message": "Done and AI switched on. Keys / styles imported:"
+  },
+  "aiImportFailed": {
+    "message": "Nothing could be read from the old add-on."
+  },
+  "aiImportUnreadable": {
+    "message": "One key could not be decrypted; enter it by hand."
+  },
+  "tabLook": {
+    "message": "Appearance"
   }
 }

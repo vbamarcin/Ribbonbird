@@ -159,6 +159,7 @@ function build() {
     document.querySelector("#snippetList .snippet:last-child input")?.focus();
   });
 
+  setupTabs();
   setupAi();
 
   document.getElementById("quickAdd").addEventListener("click", () => {
@@ -210,6 +211,29 @@ async function setupAi() {
   });
   showProvider();
   buildAiStyles();
+  $("aiImportRow").hidden = !(await browser.ribbonbird.aiOldFound().catch(() => false));
+  $("aiImport").addEventListener("click", async () => {
+    $("aiImportState").textContent = msg("aiWorking");
+    const old = await browser.ribbonbird.aiImport().catch(() => null);
+    if (!old) {
+      $("aiImportState").textContent = msg("aiImportFailed");
+      return;
+    }
+    const names = new Set(settings.aiStyles.map(style => style.name));
+    const added = old.styles.filter(style => !names.has(style.name));
+    save({
+      aiEnabled: true,
+      aiProvider: old.provider || settings.aiProvider,
+      aiModels: { ...settings.aiModels, ...old.models },
+      aiOllamaUrl: old.ollamaUrl || settings.aiOllamaUrl,
+      aiStyles: [...settings.aiStyles, ...added],
+    });
+    document.querySelector('[data-key="aiEnabled"]').checked = true;
+    showProvider();
+    buildAiStyles();
+    $("aiImportState").textContent =
+      `${msg("aiImportDone")} ${old.keys} / ${added.length}` + (old.unreadable ? ` ${msg("aiImportUnreadable")}` : "");
+  });
 }
 
 async function showProvider() {
@@ -227,6 +251,64 @@ async function showProvider() {
   $("aiTestResult").textContent = "";
   const saved = !p.noKey && (await browser.ribbonbird.aiHasKey(p.id));
   $("aiKeyState").textContent = msg(saved ? "aiKeySaved" : "aiKeyMissing");
+}
+
+// Zakładki z boku, jak w ustawieniach Thunderbirda: [id, klucz nazwy, ikona].
+const PAGES = [
+  ["look", "tabLook", "sun"],
+  ["list", "secList", "cards"],
+  ["layout", "secLayout", "columns"],
+  ["snippets", "secSnippets", "snippet"],
+  ["ai", "secAi", "sparkle"],
+  ["quick", "secQuick", "quick"],
+  ["perf", "secPerf", "largest"],
+  ["about", "secUpdates", "update"],
+];
+
+function showPage(id) {
+  for (const section of document.querySelectorAll("section[data-tab]")) {
+    section.hidden = section.dataset.tab !== id;
+  }
+  for (const tab of document.querySelectorAll("#tabs button")) {
+    tab.setAttribute("aria-selected", tab.dataset.page === id);
+  }
+}
+
+// Adres z #sekcją (np. z przycisku „Fragmenty”) otwiera właściwą zakładkę.
+function pageFromHash() {
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  return target?.dataset.tab;
+}
+
+// Ikony wstążki używają kolorów kontekstowych, których zwykła strona nie zna,
+// więc do maski trafia ich kopia w jednym kolorze.
+async function paintIcon(mark, icon) {
+  const svg = (await (await fetch(`../icons/r-${icon}.svg`)).text())
+    .replace(/context-fill-opacity|context-stroke-opacity/g, "1")
+    .replace(/context-fill|context-stroke/g, "black");
+  mark.style.setProperty("--icon", `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+}
+
+function setupTabs() {
+  const nav = document.getElementById("tabs");
+  for (const [id, label, icon] of PAGES) {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.role = "tab";
+    tab.dataset.page = id;
+    const mark = document.createElement("span");
+    mark.className = "tab-icon";
+    paintIcon(mark, icon);
+    tab.append(mark, msg(label));
+    tab.addEventListener("click", () => {
+      showPage(id);
+      history.replaceState(null, "", location.pathname + location.search);
+      window.scrollTo(0, 0);
+    });
+    nav.append(tab);
+  }
+  showPage(pageFromHash() || "look");
+  window.addEventListener("hashchange", () => showPage(pageFromHash() || "look"));
 }
 
 // Własne style: trafiają do menu „Przepisz” pod „Moje style”, obok wbudowanych.

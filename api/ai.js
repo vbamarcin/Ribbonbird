@@ -1,4 +1,4 @@
-/* global Services, Cc, Ci */
+/* global ChromeUtils, Services, WebExtensionPolicy, Cc, Ci */
 "use strict";
 
 // AI assistant of the compose window. Off by default. It sends ONLY the text
@@ -94,6 +94,89 @@ this.aiTools = {
       }
     }
     return true;
+  },
+
+  // The separate "AI Email Assistant" add-on, if it is still installed (it may
+  // be disabled; removing it deletes its settings).
+  async oldAssistant() {
+    const { AddonManager } = ChromeUtils.importESModule("resource://gre/modules/AddonManager.sys.mjs");
+    const addons = await AddonManager.getAddonsByTypes(["extension"]);
+    return addons.find(addon => addon.name === "AI Email Assistant") || null;
+  },
+
+  // Takes over its provider, models, styles and keys. Keys go straight to the
+  // password manager and are never returned to the settings page; a key already
+  // saved here is kept.
+  async importOld(win) {
+    const addon = await this.oldAssistant();
+    if (!addon) {
+      return null;
+    }
+    // Thunderbird opens the storage of a running add-on only, so a disabled one
+    // is switched on for the moment of reading and off again.
+    const wasOff = !addon.isActive;
+    let old;
+    try {
+      if (wasOff) {
+        await addon.enable();
+      }
+      for (let i = 0; i < 50 && !WebExtensionPolicy.getByID(addon.id)?.extension; i++) {
+        await new Promise(resolve => win.setTimeout(resolve, 100));
+      }
+      const extension = WebExtensionPolicy.getByID(addon.id)?.extension;
+      if (!extension) {
+        return null;
+      }
+      const { ExtensionStorageIDB } = ChromeUtils.importESModule("resource://gre/modules/ExtensionStorageIDB.sys.mjs");
+      await ExtensionStorageIDB.selectBackend({ extension });
+      const db = await ExtensionStorageIDB.open(ExtensionStorageIDB.getStoragePrincipal(extension));
+      old = await db.get(["activeProvider", "providers", "styles"]);
+    } finally {
+      if (wasOff) {
+        await addon.disable();
+      }
+    }
+    const result = { provider: "", models: {}, ollamaUrl: "", styles: [], keys: 0, unreadable: 0 };
+    if (AI_PROVIDERS[old.activeProvider]) {
+      result.provider = old.activeProvider;
+    }
+    for (const [id, config] of Object.entries(old.providers || {})) {
+      if (!AI_PROVIDERS[id]) {
+        continue;
+      }
+      if (typeof config?.model === "string" && config.model.trim()) {
+        result.models[id] = config.model.trim();
+      }
+      let key = config?.apiKey;
+      // The old add-on could store the key encrypted, with its own key beside it.
+      if (key && typeof key === "object") {
+        try {
+          const bytes = value => new win.Uint8Array(Array.from(value));
+          const aes = await win.crypto.subtle.importKey("raw", bytes(key.key), { name: "AES-GCM" }, false, ["decrypt"]);
+          const plain = await win.crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(key.iv) }, aes, bytes(key.data));
+          key = new win.TextDecoder().decode(plain);
+        } catch (e) {
+          result.unreadable++;
+          continue;
+        }
+      }
+      key = typeof key === "string" ? key.trim() : "";
+      if (!key) {
+        continue;
+      }
+      if (id === "ollama") {
+        if (/^https?:\/\//i.test(key)) {
+          result.ollamaUrl = key;
+        }
+      } else if (!(await this.getKey(id))) {
+        await this.setKey(id, key);
+        result.keys++;
+      }
+    }
+    result.styles = (Array.isArray(old.styles) ? old.styles : [])
+      .filter(style => typeof style?.name === "string" && typeof style?.prompt === "string")
+      .map(style => ({ name: style.name, prompt: style.prompt }));
+    return result;
   },
 
   // Request of one provider. Sampling parameters are left out on purpose: newer

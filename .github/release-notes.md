@@ -1,5 +1,4 @@
 ## What's new
 
-- **Templates by category** in the Rewrite menu of the AI assistant: translation (choose the language), official business mail, casual business mail, private mail, proofreading, length and form, IT. Your own styles appear under "My styles".
-- **Italian and Czech** added to translation.
-- The AI menu uses the same dark or light look as the rest of the add-on.
+- **Move your settings from the separate "AI Email Assistant" add-on** with one button in the AI assistant settings: provider, models, API keys (into Thunderbird's password manager) and your styles. The button appears only while that add-on is installed.
+- **Settings split into tabs** on the side, like Thunderbird's own settings: Appearance, Message list, Layout, Snippets, AI assistant, Quick steps, Performance, Updates.

@@ -6,7 +6,7 @@
     "message": "Ribbonbird: wygląd"
   },
   "optHeading": {
-    "message": "Wygląd"
+    "message": "Ustawienia"
   },
   "optSaved": {
     "message": "Zmiany zapisują się i działają od razu."
@@ -1369,5 +1369,26 @@
   },
   "aiTpl_explain": {
     "message": "Wyjaśnij nietechnicznie"
+  },
+  "aiImportTitle": {
+    "message": "Ustawienia z AI Email Assistant"
+  },
+  "aiImportHint": {
+    "message": "Przejmuje dostawcę, modele, klucze API i Twoje style z osobnej wtyczki."
+  },
+  "aiImport": {
+    "message": "Przenieś"
+  },
+  "aiImportDone": {
+    "message": "Gotowe, AI włączone. Przeniesione klucze / style:"
+  },
+  "aiImportFailed": {
+    "message": "Nie udało się nic odczytać ze starej wtyczki."
+  },
+  "aiImportUnreadable": {
+    "message": "Jednego klucza nie dało się odszyfrować, wpisz go ręcznie."
+  },
+  "tabLook": {
+    "message": "Wygląd"
   }
 }

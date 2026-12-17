@@ -36,6 +36,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
           Object.entries(this.aiScript.aiTools.providers).map(([id, p]) => ({ id, name: p.name, model: p.model, noKey: !!p.noKey })),
         aiHasKey: async provider => !!(await this.aiScript.aiTools.getKey(provider)),
         aiSetKey: async (provider, key) => this.aiScript.aiTools.setKey(provider, key.trim()),
+        aiOldFound: async () => !!(await this.aiScript.aiTools.oldAssistant()),
+        aiImport: async () => this.aiScript.aiTools.importOld(Services.wm.getMostRecentWindow("mail:3pane")),
         aiTest: async (provider, model, ollamaUrl) => {
           const message = key => this.extension.localeData.localizeMessage(key);
           try {
