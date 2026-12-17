@@ -167,7 +167,16 @@ function build() {
     buildQuick();
   });
 
-  document.getElementById("reset").addEventListener("click", () => save({ ...DEFAULTS }));
+  document.getElementById("quickExamples").addEventListener("click", () => {
+    const names = new Set(settings.quickSteps.map(step => step.name));
+    save({ quickSteps: [...settings.quickSteps, ...exampleSteps().filter(step => !names.has(step.name))].slice(0, 12) });
+    buildQuick();
+  });
+
+  document.getElementById("reset").addEventListener("click", () => {
+    save({ ...DEFAULTS, quickSteps: exampleSteps() });
+    buildQuick();
+  });
 }
 
 // Asystent AI: dostawca, model, klucz (w menedżerze haseł) i style przepisywania.

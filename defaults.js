@@ -94,6 +94,20 @@ function resolveMode(s, systemDark) {
   return { ...s, modeSetting: s.mode, mode: s.mode === "auto" ? (systemDark ? "dark" : "light") : s.mode };
 }
 
+// Przykładowe szybkie kroki (etykiety: standardowe etykiety Thunderbirda).
+// Nic nie kasują na stałe: najdalej przenoszą do Kosza.
+function exampleSteps() {
+  const name = key => globalThis.browser?.i18n.getMessage(key) || key;
+  const step = (key, changes) => ({ name: name(key), markRead: false, flag: false, tag: "", moveTo: "", ...changes });
+  return [
+    step("quickExDone", { markRead: true }),
+    step("quickExTodo", { flag: true, tag: "$label4" }),
+    step("quickExImportant", { flag: true, tag: "$label1" }),
+    step("quickExLater", { markRead: true, tag: "$label5" }),
+    step("quickExTrash", { markRead: true, moveTo: "trash" }),
+  ];
+}
+
 function normalizeSettings(stored) {
   const s = { ...DEFAULTS, ...stored };
   if (!/^#[0-9a-f]{6}$/i.test(s.accent)) {
@@ -123,6 +137,10 @@ function normalizeSettings(stored) {
     .map(item => ({ name: item.name.slice(0, 80), text: item.text.slice(0, 20000) }));
   // Szybkie kroki: kilka akcji jednym kliknięciem na zaznaczonych wiadomościach.
   // moveTo: "" (bez przenoszenia), "trash" albo adres folderu.
+  // Kto nigdy ich nie zmieniał, dostaje przykłady.
+  if (stored?.quickSteps === undefined) {
+    s.quickSteps = exampleSteps();
+  }
   s.quickSteps = (Array.isArray(s.quickSteps) ? s.quickSteps : [])
     .filter(item => item && typeof item.name === "string")
     .slice(0, 12)

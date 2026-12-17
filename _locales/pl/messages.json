@@ -1390,5 +1390,23 @@
   },
   "tabLook": {
     "message": "Wygląd"
+  },
+  "quickExamples": {
+    "message": "Dodaj przykłady"
+  },
+  "quickExDone": {
+    "message": "Załatwione: przeczytane"
+  },
+  "quickExTodo": {
+    "message": "Do zrobienia: gwiazdka i etykieta"
+  },
+  "quickExImportant": {
+    "message": "Ważne: gwiazdka i etykieta"
+  },
+  "quickExLater": {
+    "message": "Na później: przeczytane i etykieta"
+  },
+  "quickExTrash": {
+    "message": "Przeczytane i do Kosza"
   }
 }

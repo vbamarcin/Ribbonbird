@@ -89,7 +89,7 @@ Tick the ones you no longer need. You can save them as EML files first; moving t
 
 The newest message always stays. Messages with a star or a tag are shown but not ticked, very short messages and ones with an attachment the newer reply lacks are never offered, and everything goes to **Trash**, never deleted for good.
 
-**Quick steps.** One click on the **Quick steps** button (Home tab, next to Move to) runs several actions on the selected messages: mark as read, star, add a tag and move to a folder or to Trash. Build them in the settings:
+**Quick steps.** One click on the **Quick steps** button (Home tab, next to Move to) runs several actions on the selected messages: mark as read, star, add a tag and move to a folder or to Trash. Five examples are there from the start (mark as done, to do, important, later, read and move to Trash); change them or build your own in the settings:
 
 ![Quick steps in the settings](screenshots/quick-steps.png)
 

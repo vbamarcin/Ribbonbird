@@ -1390,5 +1390,23 @@
   },
   "tabLook": {
     "message": "Appearance"
+  },
+  "quickExamples": {
+    "message": "Add the examples"
+  },
+  "quickExDone": {
+    "message": "Done: mark as read"
+  },
+  "quickExTodo": {
+    "message": "To do: star and tag"
+  },
+  "quickExImportant": {
+    "message": "Important: star and tag"
+  },
+  "quickExLater": {
+    "message": "Later: read and tag"
+  },
+  "quickExTrash": {
+    "message": "Read and move to Trash"
   }
 }
