@@ -8,12 +8,12 @@
 // Loaded by implementation.js (loadSubScript).
 
 const AI_PROVIDERS = {
-  openai: { name: "OpenAI", type: "openai", base: "https://api.openai.com/v1", model: "gpt-4o-mini" },
+  openai: { name: "OpenAI", type: "openai", base: "https://api.openai.com/v1", model: "gpt-6-luna" },
   anthropic: { name: "Anthropic (Claude)", type: "anthropic", base: "https://api.anthropic.com/v1", model: "claude-haiku-5-5" },
-  gemini: { name: "Google (Gemini)", type: "gemini", base: "https://generativelanguage.googleapis.com/v1beta", model: "gemini-2.0-flash" },
-  grok: { name: "xAI (Grok)", type: "openai", base: "https://api.x.ai/v1", model: "grok-3" },
-  groq: { name: "Groq", type: "openai", base: "https://api.groq.com/openai/v1", model: "llama-3.3-70b-versatile" },
-  openrouter: { name: "OpenRouter", type: "openai", base: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini" },
+  gemini: { name: "Google (Gemini)", type: "gemini", base: "https://generativelanguage.googleapis.com/v1beta", model: "gemini-3.8-flash" },
+  grok: { name: "xAI (Grok)", type: "openai", base: "https://api.x.ai/v1", model: "grok-4.3" },
+  groq: { name: "Groq", type: "openai", base: "https://api.groq.com/openai/v1", model: "openai/gpt-oss-120b" },
+  openrouter: { name: "OpenRouter", type: "openai", base: "https://openrouter.ai/api/v1", model: "openai/gpt-6-luna" },
   ollama: { name: "Ollama (local)", type: "openai", base: "http://localhost:11434/v1", model: "llama3.2", noKey: true },
 };
 const AI_LANGUAGES = { pl: "Polish", en: "English", de: "German", fr: "French", es: "Spanish", it: "Italian", cs: "Czech", uk: "Ukrainian" };

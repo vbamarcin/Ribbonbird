@@ -1,3 +1,3 @@
 ## What's new
 
-- **Fixed: the video meeting window could freeze the screen** (an empty, dimmed window) when the address book contained a mailing list. If anything else ever goes wrong there, you now get a message instead.
+- **AI assistant: new default models.** Some of the old defaults have been retired by their providers (Gemini, Groq) or are about to be (OpenAI), so requests failed. A model you typed yourself is left as it is.
