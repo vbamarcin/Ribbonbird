@@ -34,6 +34,7 @@ Thunderbird is powerful, private and yours. But if you came from Outlook, you ma
 | Threads open with a small arrow | 🧵 **One click on the message** opens or closes its thread and scrolls it into view |
 | Its own right-click menu order | 🖱️ **Outlook-style right-click menu:** Delete, Archive and Move on top, with colored icons |
 | Other add-ons put their compose buttons on a toolbar | 🧩 Those buttons sit in an **Add-ins group on the ribbon** |
+| No quick look at how full your mailbox is | 📏 **A storage widget** under the folder tree: used and free space per account, with a bar that turns orange and red as it fills |
 | No overview of what takes up space | 📊 **Performance section:** mail size, largest folders, compacting in one click |
 | Duplicate cleanup, saving mail as files and text snippets need separate add-ons | 🧰 **A Tools tab:** remove duplicates after a side-by-side check (to Trash, never for good), save messages or a whole folder as EML, HTML, PDF or an Excel-ready CSV, insert your own snippets in the compose window |
 | Light and dark themes | 🎨 **An automatic mode that follows your system,** ten accent colors or your own**, three backgrounds and three text sizes, switched from the ribbon |
@@ -101,6 +102,12 @@ Delete, Archive and Move on top, one per line, each with a colored icon. Folder 
 
 Pick the folders that matter. When mail lands there, you get a popup with a sound; click it to open the message. A small **bell** in the folder pane shows which folders are watched (dimmed for subfolders covered by a watched parent).
 
+### How full is your mailbox?
+
+<img src="screenshots/storage.png" alt="Storage widget under the folder tree: a bar with 9.3 GB of 15 GB used and the largest local folders" width="240">
+
+A small panel under the folder tree shows the space each account uses. If the mail server reports a **quota** (IMAP QUOTA), you see a bar with used and free space that turns orange at 80% and red at 95%. Click an account to see its largest folders; click the header to collapse the panel. Servers that report no quota, which includes Gmail over IMAP, show the size of the local copy on disk instead and say so, because that is not the size of the whole mailbox. You can switch the widget off in the settings.
+
 ### And the rest
 
 - **Threads:** one click opens or closes them, a double click opens the message.
@@ -154,7 +161,7 @@ Developed on **Thunderbird 162 on Windows 11** and checked on **153 ESR and 140 
 
 ## Privacy
 
-Ribbonbird sends no data about you or your mail: no analytics, no downloaded avatars. The only network request is Thunderbird asking GitHub whether a newer version exists (and downloading it). Message previews are read only from mail already stored on your computer. Duplicate checks and exports work locally: copies are compared on your computer, temporary files are removed right away, and exported files go only to the folder you choose.
+Ribbonbird sends no data about you or your mail: no analytics, no downloaded avatars. The only network request is Thunderbird asking GitHub whether a newer version exists (and downloading it). Message previews are read only from mail already stored on your computer, and the storage widget only reads the quota the server already reports to Thunderbird. Duplicate checks and exports work locally: copies are compared on your computer, temporary files are removed right away, and exported files go only to the folder you choose.
 
 ## Help it grow
 
@@ -170,7 +177,7 @@ The icons are generated from the npm package `@fluentui/svg-icons` with [`tools/
 
 | Path | What is inside |
 | --- | --- |
-| `api/` | the ribbon, compose window, menus, unread view, avatars, performance tools, the Tools tab (duplicates and export) |
+| `api/` | the ribbon, compose window, menus, unread view, avatars, performance tools, the Tools tab (duplicates and export), the storage widget |
 | `styles/` | the CSS, one file per optional part |
 | `options/` | settings page |
 | `_locales/` | translations |

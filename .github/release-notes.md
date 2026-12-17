@@ -1,6 +1,6 @@
 ## What's new
 
-- **All unread: no more empty rows after deleting.** After a message was deleted or moved (seen with IMAP accounts), the list could keep a blank row dated 1970-01-01. Ribbonbird now notices such a row and reloads the list.
+- **Mailbox storage widget.** A small panel under the folder tree shows how full each account is. When the mail server reports a quota (IMAP QUOTA) you get a bar with used and free space that turns orange at 80% and red at 95%. Servers that report no quota, such as Gmail over IMAP, show the size of the local copy on disk and say so, because that is not the size of the whole mailbox. Click an account to see its largest folders, click the header to collapse the panel. It can be switched off in the settings.
 
 ## Install
 

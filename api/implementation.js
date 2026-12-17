@@ -87,6 +87,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     this.themeListeners = new Set();
     this.systemQueries = new Map(); // okno główne -> śledzenie trybu systemu
     this.watchMenus = new Map(); // about:3pane -> pozycja menu folderów
+    this.storageRows = new Map(); // about:3pane -> widget zajętości poczty
     this.composeRibbons = new Map(); // okno pisania -> wstążka
     this.messageRibbons = new Map(); // osobne okno wiadomości -> wstążka
     this.unreadRows = new Map(); // about:3pane -> wiersz nad drzewem folderów
@@ -124,6 +125,12 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     Services.scriptloader.loadSubScript(
       `resource://ribbonbird/api/unread.js?v=${this.extension.version}`,
       this.unreadScript
+    );
+
+    this.storageScript = {};
+    Services.scriptloader.loadSubScript(
+      `resource://ribbonbird/api/storage.js?v=${this.extension.version}`,
+      this.storageScript
     );
 
     this.toolsScript = {};
@@ -607,6 +614,8 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       this.syncContextMenu(doc, false);
       this.watchMenus.get(doc)?.remove();
       this.watchMenus.delete(doc);
+      this.storageRows.get(doc)?.remove();
+      this.storageRows.delete(doc);
       this.paintBody(doc.getElementById("messagepane"), null);
       this.unreadRows.get(doc)?.remove();
       this.unreadRows.delete(doc);
@@ -679,6 +688,29 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     }
   }
 
+  // Widget zajętości poczty pod drzewem folderów (można go wyłączyć).
+  syncStorage(doc) {
+    if (doc.documentURI !== "about:3pane") {
+      return;
+    }
+    const existing = this.storageRows.get(doc);
+    if (!this.settings?.storageWidget) {
+      existing?.remove();
+      this.storageRows.delete(doc);
+      return;
+    }
+    if (existing) {
+      return;
+    }
+    const widget = this.storageScript.storageTools.attach(doc, key =>
+      this.extension.localeData.localizeMessage(key)
+    );
+    if (widget) {
+      this.storageRows.set(doc, widget);
+      doc.defaultView.addEventListener("unload", () => this.storageRows.delete(doc), { once: true });
+    }
+  }
+
   syncWatchMenu(doc) {
     if (doc.documentURI !== "about:3pane" || this.watchMenus.has(doc)) {
       return;
@@ -705,6 +737,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
         this.paintBody(doc.getElementById("messagepane"), this.settings);
       }
       this.syncUnreadRow(doc);
+      this.syncStorage(doc);
       this.syncContextMenu(doc, !!this.settings?.contextMenu);
       if (doc.documentURI === "about:3pane") {
         this.decorateList(doc);

@@ -12,6 +12,7 @@ const DEFAULTS = {
   rounded: true,
   commandBar: true,
   contextMenu: true,
+  storageWidget: true,
   lite: false,
   bodyLight: false,
   ribbon: true,

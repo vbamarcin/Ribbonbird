@@ -798,3 +798,143 @@
     white-space: nowrap;
   }
 }
+
+/* ---- zajętość poczty pod drzewem folderów ------------------------------ */
+@-moz-document url("about:3pane") {
+  #om-storage {
+    flex: none;
+    margin: 4px 6px 6px !important;
+    padding: 4px 4px 6px !important;
+    border-top: 1px solid var(--om-border) !important;
+    color: var(--om-text) !important;
+    font-size: var(--om-font-small) !important;
+  }
+
+  #om-storage[hidden] {
+    display: none !important;
+  }
+
+  #om-storage button {
+    appearance: none !important;
+    border: none !important;
+    background: transparent !important;
+    color: inherit !important;
+    font: inherit !important;
+    text-align: start;
+  }
+
+  .om-st-head {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    inline-size: 100%;
+    margin: 0 !important;
+    padding: 4px 4px !important;
+    border-radius: 6px !important;
+    color: var(--om-text-dim) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .om-st-head:hover {
+    background: var(--om-hover) !important;
+  }
+
+  .om-st-chevron {
+    inline-size: 7px;
+    block-size: 7px;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.15s;
+  }
+
+  #om-storage[data-collapsed] .om-st-chevron {
+    transform: rotate(-45deg);
+  }
+
+  #om-storage[data-collapsed] .om-st-list {
+    display: none;
+  }
+
+  .om-st-row {
+    padding: 3px 4px;
+    border-radius: 6px;
+  }
+
+  .om-st-line {
+    display: flex !important;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    inline-size: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .om-st-name {
+    overflow: hidden;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .om-st-value {
+    flex: none;
+    color: var(--om-text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .om-st-bar {
+    overflow: hidden;
+    block-size: 5px;
+    margin-block: 4px 2px;
+    border-radius: 999px;
+    background: var(--om-border);
+  }
+
+  .om-st-bar > i {
+    display: block;
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--om-accent);
+  }
+
+  .om-st-row[data-state="warn"] .om-st-bar > i {
+    background: var(--om-orange);
+  }
+
+  .om-st-row[data-state="full"] .om-st-bar > i {
+    background: var(--om-red);
+  }
+
+  .om-st-note {
+    color: var(--om-text-dim);
+  }
+
+  .om-st-top {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .om-st-top li {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 1px 0;
+    color: var(--om-text-dim);
+  }
+
+  .om-st-fname {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .om-st-fsize {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+}

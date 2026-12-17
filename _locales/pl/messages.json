@@ -740,5 +740,15 @@
   },
   "btnSaveAs": {
     "message": "Zapisz jako"
-  }
+  },
+  "storageTitle": { "message": "Zajętość poczty" },
+  "storageOf": { "message": "{used} z {limit}" },
+  "storageFree": { "message": "wolne {free}" },
+  "storageDisk": { "message": "na dysku" },
+  "storageDiskImap": { "message": "na dysku · limit serwera nieznany" },
+  "storageTipQuota": { "message": "Limit podany przez serwer poczty. Lokalna kopia na dysku: {disk}. Kliknij, aby zobaczyć największe foldery." },
+  "storageTipNoQuota": { "message": "Ten serwer nie podaje kwoty, więc to rozmiar lokalnej kopii na dysku, a nie całej skrzynki. Kliknij, aby zobaczyć największe foldery." },
+  "storageTipDisk": { "message": "Rozmiar plików poczty na dysku. Kliknij, aby zobaczyć największe foldery." },
+  "storageWidget": { "message": "Widget zajętości poczty" },
+  "storageWidgetHint": { "message": "Pokazuje zajęte miejsce pod drzewem folderów: kwotę z serwera, jeśli ją podaje, a w przeciwnym razie rozmiar na dysku." }
 }

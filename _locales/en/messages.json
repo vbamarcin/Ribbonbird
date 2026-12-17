@@ -740,5 +740,15 @@
   },
   "btnSaveAs": {
     "message": "Save as"
-  }
+  },
+  "storageTitle": { "message": "Mailbox storage" },
+  "storageOf": { "message": "{used} of {limit}" },
+  "storageFree": { "message": "{free} free" },
+  "storageDisk": { "message": "on disk" },
+  "storageDiskImap": { "message": "on disk · server limit unknown" },
+  "storageTipQuota": { "message": "Limit reported by the mail server. Local copy on disk: {disk}. Click to show the largest folders." },
+  "storageTipNoQuota": { "message": "This server does not report a quota, so this is the size of the local copy on disk, not of the whole mailbox. Click to show the largest folders." },
+  "storageTipDisk": { "message": "Size of the mail files on disk. Click to show the largest folders." },
+  "storageWidget": { "message": "Mailbox storage widget" },
+  "storageWidgetHint": { "message": "Shows used space under the folder tree: the quota from the server when it reports one, otherwise the size on disk." }
 }
