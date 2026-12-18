@@ -321,8 +321,8 @@ function showPage(id) {
 
 // Adres z #sekcją (np. z przycisku „Fragmenty”) otwiera właściwą zakładkę.
 function pageFromHash() {
-  const target = location.hash && document.getElementById(location.hash.slice(1));
-  return target?.dataset.tab;
+  const target = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  return target?.dataset?.tab;
 }
 
 // Ikony wstążki używają kolorów kontekstowych, których zwykła strona nie zna,

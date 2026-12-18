@@ -1,3 +1,3 @@
 ## What's new
 
-- **AI settings: the provider choice no longer depends on the add-on answering.** The list of providers is built into the settings page, and if the add-on does not respond the page now shows the error instead of staying empty.
+- **Fix: the settings page stayed half-built when opened without a section in the address.** An empty address made the tab setup fail, so the AI provider buttons, the model field and the side tabs never appeared. The page now opens normally.
