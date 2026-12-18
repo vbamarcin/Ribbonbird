@@ -187,10 +187,31 @@ function build() {
 }
 
 // Asystent AI: dostawca, model, klucz (w menedżerze haseł) i style przepisywania.
-let aiProviders = [];
+// Built in, so the choice works even when the add-on does not answer. Keep in step with api/ai.js.
+const AI_PROVIDERS_BUILTIN = [
+  { id: "openai", name: "OpenAI", model: "gpt-6-luna" },
+  { id: "anthropic", name: "Anthropic (Claude)", model: "claude-haiku-5-5" },
+  { id: "gemini", name: "Google (Gemini)", model: "gemini-3.8-flash" },
+  { id: "grok", name: "xAI (Grok)", model: "grok-4.3" },
+  { id: "groq", name: "Groq", model: "openai/gpt-oss-120b" },
+  { id: "openrouter", name: "OpenRouter", model: "openai/gpt-6-luna" },
+  { id: "ollama", name: "Ollama (local)", model: "llama3.2", noKey: true },
+];
+let aiProviders = AI_PROVIDERS_BUILTIN;
+// A call to the add-on that never throws: failure is shown on the page and a fallback is returned.
+async function ribbonCall(name, args, fallback) {
+  try {
+    return await browser.ribbonbird[name](...args);
+  } catch (e) {
+    const note = document.getElementById("aiTestResult");
+    if (note) {
+      note.textContent = `${msg("aiError")} ${name}: ${e?.message || e}`;
+    }
+    return fallback;
+  }
+}
 async function setupAi() {
   const $ = id => document.getElementById(id);
-  aiProviders = await browser.ribbonbird.aiProviders().catch(() => []);
   // Buttons on the page, not a drop-down list: its pop-up does not open in every Thunderbird.
   for (const p of aiProviders) {
     const label = document.createElement("label");
@@ -211,18 +232,21 @@ async function setupAi() {
   $("aiUrl").addEventListener("change", () => save({ aiOllamaUrl: $("aiUrl").value }));
   $("aiKeySave").addEventListener("click", async () => {
     if ($("aiKey").value.trim()) {
-      await browser.ribbonbird.aiSetKey(settings.aiProvider, $("aiKey").value);
+      await ribbonCall("aiSetKey", [settings.aiProvider, $("aiKey").value]);
       $("aiKey").value = "";
       showProvider();
     }
   });
   $("aiKeyRemove").addEventListener("click", async () => {
-    await browser.ribbonbird.aiSetKey(settings.aiProvider, "");
+    await ribbonCall("aiSetKey", [settings.aiProvider, ""]);
     showProvider();
   });
   $("aiTest").addEventListener("click", async () => {
     $("aiTestResult").textContent = msg("aiWorking");
-    const error = await browser.ribbonbird.aiTest(settings.aiProvider, $("aiModel").value, settings.aiOllamaUrl);
+    const error = await ribbonCall("aiTest", [settings.aiProvider, $("aiModel").value, settings.aiOllamaUrl], null);
+    if (error === null) {
+      return;
+    }
     $("aiTestResult").textContent = error ? `${msg("aiError")} ${error}` : msg("aiTestOk");
   });
   $("aiStyleAdd").addEventListener("click", () => {
@@ -231,10 +255,10 @@ async function setupAi() {
   });
   showProvider();
   buildAiStyles();
-  $("aiImportRow").hidden = !(await browser.ribbonbird.aiOldFound().catch(() => false));
+  $("aiImportRow").hidden = !(await ribbonCall("aiOldFound", [], false));
   $("aiImport").addEventListener("click", async () => {
     $("aiImportState").textContent = msg("aiWorking");
-    const old = await browser.ribbonbird.aiImport().catch(() => null);
+    const old = await ribbonCall("aiImport", [], null);
     if (!old) {
       $("aiImportState").textContent = msg("aiImportFailed");
       return;
@@ -269,7 +293,7 @@ async function showProvider() {
   $("aiUrlRow").hidden = p.id !== "ollama";
   $("aiKeyRow").hidden = $("aiKeySave").hidden = $("aiKeyRemove").hidden = p.noKey;
   $("aiTestResult").textContent = "";
-  const saved = !p.noKey && (await browser.ribbonbird.aiHasKey(p.id));
+  const saved = !p.noKey && (await ribbonCall("aiHasKey", [p.id], false));
   $("aiKeyState").textContent = msg(saved ? "aiKeySaved" : "aiKeyMissing");
 }
 
