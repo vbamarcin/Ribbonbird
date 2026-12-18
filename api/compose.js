@@ -244,6 +244,49 @@ this.createComposeRibbon = function (win, { t, getSettings, request, ai, openSet
     schedule();
   };
 
+  // The AI actions also sit in the right-click menu of the message body.
+  // Built on each opening, so they follow the setting and the user's styles.
+  const bodyMenu = doc.getElementById("msgComposeContext");
+  let menuPlace = null;
+  const clearAiItems = () => doc.querySelectorAll("[data-om-ai-item]").forEach(el => el.remove());
+  const onBodyMenuShowing = event => {
+    if (event.target !== bodyMenu) {
+      return;
+    }
+    clearAiItems();
+    if (!getSettings().aiEnabled) {
+      return;
+    }
+    const editor = doc.getElementById("messageEditor");
+    // The popup opens at the pointer, so its position is where the panel should go.
+    const open = (kind, extra) => {
+      const place = menuPlace && editor ? { x: menuPlace.x - editor.screenX, y: menuPlace.y - editor.screenY } : null;
+      const settings = getSettings();
+      ai.panel(win, editor || doc.documentElement, { kind, ...extra }, t, settings, openSettings, place);
+    };
+    const { languages, entries } = ai.rewriteMenu(getSettings(), t, task => open(task.kind, task));
+    const list = [
+      null,
+      [t("btnAiRewrite"), [...entries.slice(2), null, [t("aiSettings"), openSettings]]],
+      [t("btnAiTranslate"), languages],
+      [t("btnAiWrite"), () => open("write")],
+      [t("btnAiSubject"), () => open("subject")],
+    ];
+    const holder = doc.createXULElement("menupopup");
+    ai.fillMenu(doc, holder, list);
+    for (const item of [...holder.children]) {
+      item.dataset.omAiItem = "1";
+      bodyMenu.append(item);
+    }
+  };
+  const onBodyMenuShown = event => {
+    if (event.target === bodyMenu) {
+      menuPlace = { x: bodyMenu.screenX, y: bodyMenu.screenY };
+    }
+  };
+  bodyMenu?.addEventListener("popupshowing", onBodyMenuShowing);
+  bodyMenu?.addEventListener("popupshown", onBodyMenuShown);
+
   const ribbon = html("div", "om-ribbon");
   ribbon.id = "om-ribbon";
   const tabs = html("div", "om-tabs");
@@ -418,6 +461,9 @@ this.createComposeRibbon = function (win, { t, getSettings, request, ai, openSet
           menubar.setAttribute("autohide", autohide);
         }
       }
+      bodyMenu?.removeEventListener("popupshowing", onBodyMenuShowing);
+      bodyMenu?.removeEventListener("popupshown", onBodyMenuShown);
+      clearAiItems();
       doc.getElementById("om-snippets")?.remove();
       doc.getElementById("om-ai")?.remove();
       doc.getElementById("om-ai-menu")?.remove();

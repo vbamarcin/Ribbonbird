@@ -247,34 +247,41 @@ this.aiTools = {
 
   // Menu under a ribbon button. An entry is [label, action] or [label, entries]
   // for a submenu; null draws a separator.
-  menu(win, anchor, entries) {
+  // Fills a popup with entries (also used for the compose window's context menu).
+  fillMenu(doc, popup, list) {
+    for (const entry of list) {
+      if (!entry) {
+        popup.append(doc.createXULElement("menuseparator"));
+        continue;
+      }
+      const [label, target] = entry;
+      const submenu = Array.isArray(target);
+      const item = doc.createXULElement(submenu ? "menu" : "menuitem");
+      item.setAttribute("label", label);
+      if (submenu) {
+        const child = doc.createXULElement("menupopup");
+        this.fillMenu(doc, child, target);
+        item.append(child);
+      } else {
+        item.addEventListener("command", target);
+      }
+      popup.append(item);
+    }
+  },
+
+  // Where a popup opens: under the button, or at the pointer ({ x, y } from the context menu).
+  place(place) {
+    return place ? { position: "overlap", x: place.x, y: place.y } : { position: "after_start" };
+  },
+
+  menu(win, anchor, entries, place) {
     const doc = win.document;
     doc.getElementById("om-ai-menu")?.remove();
-    const fill = (popup, list) => {
-      for (const entry of list) {
-        if (!entry) {
-          popup.append(doc.createXULElement("menuseparator"));
-          continue;
-        }
-        const [label, target] = entry;
-        const submenu = Array.isArray(target);
-        const item = doc.createXULElement(submenu ? "menu" : "menuitem");
-        item.setAttribute("label", label);
-        if (submenu) {
-          const child = doc.createXULElement("menupopup");
-          fill(child, target);
-          item.append(child);
-        } else {
-          item.addEventListener("command", target);
-        }
-        popup.append(item);
-      }
-    };
     const popup = doc.createXULElement("menupopup");
     popup.id = "om-ai-menu";
-    fill(popup, entries);
+    this.fillMenu(doc, popup, entries);
     (doc.getElementById("mainPopupSet") || doc.documentElement).append(popup);
-    popup.openPopup(anchor, { position: "after_start" });
+    popup.openPopup(anchor, this.place(place));
   },
 
   // Translate, the built-in categories and the user's own styles.
@@ -292,11 +299,11 @@ this.aiTools = {
     return { languages, entries: [[t("btnAiTranslate"), languages], null, ...categories] };
   },
 
-  show(win, anchor, kind, t, settings, openSettings) {
-    const open = task => this.panel(win, anchor, task, t, settings, openSettings);
+  show(win, anchor, kind, t, settings, openSettings, place) {
+    const open = task => this.panel(win, anchor, task, t, settings, openSettings, place);
     if (kind === "rewrite" || kind === "translate") {
       const { languages, entries } = this.rewriteMenu(settings, t, open);
-      this.menu(win, anchor, kind === "translate" ? languages : [...entries, null, [t("aiSettings"), openSettings]]);
+      this.menu(win, anchor, kind === "translate" ? languages : [...entries, null, [t("aiSettings"), openSettings]], place);
     } else {
       open({ kind });
     }
@@ -316,7 +323,7 @@ this.aiTools = {
     return `Suggest three short email subject lines for the text, in its language, one per line, without numbering.${only}`;
   },
 
-  panel(win, anchor, task, t, settings, openSettings) {
+  panel(win, anchor, task, t, settings, openSettings, place) {
     const doc = win.document;
     doc.getElementById("om-ai")?.remove();
     const html = (tag, className, text) => {
@@ -458,6 +465,6 @@ this.aiTools = {
     });
     close.addEventListener("click", () => panel.hidePopup());
     panel.addEventListener("popuphidden", event => event.target === panel && panel.remove());
-    panel.openPopup(anchor, { position: "after_start" });
+    panel.openPopup(anchor, this.place(place));
   },
 };
