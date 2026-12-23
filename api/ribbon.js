@@ -341,7 +341,16 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
   // Automatycznie, jasny, ciemny, od nowa.
   mode.addEventListener("click", () => {
     const order = ["auto", "light", "dark"];
-    request({ mode: order[(order.indexOf(getSettings().modeSetting) + 1) % order.length] });
+    const settings = getSettings();
+    const step = from => order[(order.indexOf(from) + 1) % order.length];
+    let next = step(settings.modeSetting);
+    // "Auto" wygląda jak system; gdy wygląd byłby ten sam co teraz, pierwsze
+    // kliknięcie wydawałoby się martwe, więc przeskakujemy do następnego.
+    const systemLook = win.matchMedia("(-moz-system-dark-theme)").matches ? "dark" : "light";
+    if (next === "auto" && systemLook === settings.mode) {
+      next = step(next);
+    }
+    request({ mode: next });
   });
   // Gęstość listy: wygodna, kompaktowa, jeden wiersz.
   const density = button("om-quick-button");

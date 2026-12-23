@@ -313,6 +313,7 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
     ];
     if (s.rounded) {
       urls.push(`resource://ribbonbird/styles/modern.css?v=${this.extension.version}`);
+      urls.push(`resource://ribbonbird/styles/addressbook.css?v=${this.extension.version}`);
     }
     if (s.ribbon) {
       urls.push(`resource://ribbonbird/styles/ribbon.css?v=${this.extension.version}`);

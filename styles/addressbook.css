@@ -1,0 +1,194 @@
+/* Książka adresowa w nowoczesnym wyglądzie: osobne zaokrąglone panele,
+   kontakty jako kafelki, szczegóły w kartach, przyciski jak pigułki.
+   Ładowany po outlook.css, gdy włączone są "Zaokrąglone panele". */
+
+@-moz-document url("about:addressbook") {
+  html,
+  body {
+    background-color: var(--om-deep) !important;
+  }
+
+  /* Trzy panele z odstępami */
+  #booksPane,
+  #cardsPane,
+  #detailsPane {
+    margin-block: 8px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+    border: none !important;
+    background-color: var(--om-base) !important;
+  }
+
+  #booksPane { margin-inline: 8px 0 !important; }
+  #detailsPane { margin-inline: 0 8px !important; }
+
+  #booksSplitter,
+  #sharedSplitter {
+    background: transparent !important;
+    border: none !important;
+    --splitter-width: 8px;
+  }
+
+  /* Lewy panel: książki i listy */
+  #booksPaneHeaderBar {
+    background: transparent !important;
+    border: none !important;
+    padding: 10px 10px 6px !important;
+    gap: 4px;
+  }
+
+  #booksPaneHeaderBar button,
+  #booksPaneImport {
+    border-radius: 10px !important;
+  }
+
+  #booksPaneCreateContact {
+    background-color: var(--om-accent) !important;
+    color: var(--om-accent-text) !important;
+    border: none !important;
+    border-radius: 999px !important;
+    font-weight: 600;
+  }
+
+  #books {
+    padding: 4px 8px !important;
+  }
+
+  #books :is(.bookRow, .listRow) > div {
+    border-radius: 10px !important;
+    margin-block: 1px;
+  }
+
+  #books :is(.bookRow, .listRow):hover > div {
+    background-color: var(--om-raised) !important;
+  }
+
+  #books :is(.bookRow, .listRow).selected > div {
+    background-color: color-mix(in srgb, var(--om-accent) 22%, var(--om-base)) !important;
+    color: var(--om-text-strong) !important;
+    box-shadow: inset 3px 0 0 var(--om-accent) !important;
+  }
+
+  #cardCount {
+    color: var(--om-text-dim) !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  /* Środkowy panel: wyszukiwarka i kontakty */
+  #cardsPaneHeader {
+    background: transparent !important;
+    border: none !important;
+    padding: 10px 10px 4px !important;
+  }
+
+  #cardsPaneHeader search-bar,
+  #searchInput {
+    --search-bar-border-radius: 999px !important;
+    border-radius: 999px !important;
+  }
+
+  #cards {
+    border: none !important;
+    padding-inline: 8px !important;
+  }
+
+  #cards tr[is="ab-card-row"] > td {
+    padding: 2px 0 !important;
+    border: none !important;
+  }
+
+  #cards tr[is="ab-card-row"] > td > .card-container {
+    border-radius: 12px !important;
+    border: none !important;
+    background-color: transparent !important;
+    padding-inline: 10px !important;
+    gap: 12px;
+  }
+
+  #cards tr[is="ab-card-row"]:hover > td > .card-container {
+    background-color: var(--om-raised) !important;
+  }
+
+  #cards tr[is="ab-card-row"].selected > td > .card-container {
+    background-color: color-mix(in srgb, var(--om-accent) 22%, var(--om-base)) !important;
+    box-shadow: inset 3px 0 0 var(--om-accent) !important;
+  }
+
+  #cards tr[is="ab-card-row"] .name {
+    color: var(--om-text-strong) !important;
+    font-weight: 600 !important;
+  }
+
+  #cards tr[is="ab-card-row"]:not(.selected) .ab-card-second-line {
+    color: var(--om-text-dim) !important;
+  }
+
+  /* Awatary kontaktów jak na liście wiadomości */
+  #cards tr[is="ab-card-row"] .recipient-avatar {
+    border-radius: var(--om-avatar-radius, 50%) !important;
+    background-color: color-mix(in srgb, var(--om-accent) 30%, var(--om-raised)) !important;
+    color: var(--om-text-strong) !important;
+    font-weight: 600;
+  }
+
+  /* Prawy panel: szczegóły kontaktu */
+  #viewContact,
+  #editContactForm {
+    background: transparent !important;
+  }
+
+  #viewContact .contact-header,
+  #editContactForm .contact-header {
+    background: color-mix(in srgb, var(--om-accent) 12%, var(--om-raised)) !important;
+    border: none !important;
+    border-radius: 14px !important;
+    margin: 12px !important;
+  }
+
+  .contact-photo,
+  #viewContactPhoto {
+    border-radius: 50% !important;
+  }
+
+  #detailsBody > section:not(#detailsActions) {
+    background-color: var(--om-raised) !important;
+    border: none !important;
+    border-radius: 12px !important;
+    margin: 8px 12px !important;
+  }
+
+  #detailsBody h2 {
+    color: var(--om-text-dim) !important;
+    font-size: 0.85em !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  #detailsActions {
+    padding-inline: 12px !important;
+    border: none !important;
+  }
+
+  #detailsActions button {
+    border-radius: 999px !important;
+    background-color: var(--om-raised) !important;
+    border: 1px solid var(--om-border) !important;
+    padding-inline: 14px !important;
+  }
+
+  #detailsActions button:hover {
+    background-color: var(--om-hover) !important;
+  }
+
+  #detailsActions #detailsWriteButton,
+  #editButton {
+    background-color: var(--om-accent) !important;
+    color: var(--om-accent-text) !important;
+    border-color: transparent !important;
+  }
+
+  #editContactForm :is(input, select, textarea) {
+    border-radius: 8px !important;
+  }
+}
