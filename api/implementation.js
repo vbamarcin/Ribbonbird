@@ -549,6 +549,15 @@ var ribbonbird = class extends ExtensionCommon.ExtensionAPI {
       getSettings: () => this.settings,
       watch: this.watchScript.watchTools,
       tools: this.toolsScript.toolsTools,
+      perf: {
+        compact: () => this.performance().compactAll(),
+        indexer: () => Services.prefs.getBoolPref("mailnews.database.global.indexer.enabled", false),
+        toggleIndexer: () => {
+          const on = !Services.prefs.getBoolPref("mailnews.database.global.indexer.enabled", false);
+          this.performance().setOption("indexer", on);
+          return on;
+        },
+      },
       meet: () =>
         this.meetScript.meetTools.form(
           win,

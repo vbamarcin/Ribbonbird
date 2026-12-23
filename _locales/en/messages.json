@@ -1519,5 +1519,35 @@
   },
   "meetJoinShort": {
     "message": "Join"
+  },
+  "grpPerf": {
+    "message": "Performance"
+  },
+  "btnCompactAll": {
+    "message": "Compact folders"
+  },
+  "btnIndexer": {
+    "message": "Search index"
+  },
+  "btnPerfSettings": {
+    "message": "More options"
+  },
+  "tip_btnCompactAll": {
+    "message": "Reclaims the space left by deleted messages in all folders. It does not delete mail or touch the server."
+  },
+  "tip_btnIndexer": {
+    "message": "The global search index loads the disk and the processor. Off: Thunderbird runs lighter, but searching all mail is limited."
+  },
+  "tip_btnPerfSettings": {
+    "message": "Opens the performance settings: folder sizes, add-ons and lightweight mode."
+  },
+  "perfCompactStarted": {
+    "message": "Compacting folders started. No mail is deleted."
+  },
+  "perfIndexerOn": {
+    "message": "Search index turned on."
+  },
+  "perfIndexerOff": {
+    "message": "Search index turned off. Restart Thunderbird for it to take effect."
   }
 }

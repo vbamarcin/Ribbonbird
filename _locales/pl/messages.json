@@ -1519,5 +1519,35 @@
   },
   "meetJoinShort": {
     "message": "Dołącz"
+  },
+  "grpPerf": {
+    "message": "Wydajność"
+  },
+  "btnCompactAll": {
+    "message": "Porządkuj foldery"
+  },
+  "btnIndexer": {
+    "message": "Indeks wyszukiwania"
+  },
+  "btnPerfSettings": {
+    "message": "Więcej opcji"
+  },
+  "tip_btnCompactAll": {
+    "message": "Usuwa miejsce zajęte przez skasowane wiadomości we wszystkich folderach. Nie kasuje poczty i nie dotyka serwera."
+  },
+  "tip_btnIndexer": {
+    "message": "Globalny indeks wyszukiwania obciąża dysk i procesor. Wyłączony: Thunderbird działa lżej, ale wyszukiwanie w całej poczcie jest ograniczone."
+  },
+  "tip_btnPerfSettings": {
+    "message": "Otwiera ustawienia wydajności: rozmiary folderów, dodatki i tryb lekki."
+  },
+  "perfCompactStarted": {
+    "message": "Porządkowanie folderów rozpoczęte. Poczta nie jest kasowana."
+  },
+  "perfIndexerOn": {
+    "message": "Indeks wyszukiwania włączony."
+  },
+  "perfIndexerOff": {
+    "message": "Indeks wyszukiwania wyłączony. Zmiana działa po restarcie Thunderbirda."
   }
 }

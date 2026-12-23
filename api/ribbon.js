@@ -69,6 +69,11 @@ const TABS = [
       ["export", "btnExportSelected", { menu: "selected" }, "blue"],
       ["export-folder", "btnExportFolder", { menu: "folder" }, "blue"],
     ]],
+    ["grpPerf", [
+      ["compact", "btnCompactAll", { perf: "compact" }, "green"],
+      ["search", "btnIndexer", { perf: "indexer" }, "blue"],
+      ["grid", "btnPerfSettings", { options: "perfSection" }, "purple"],
+    ]],
     ["grpSnippets", [["snippet", "btnSnippets", { options: "snippetsSection" }, "purple"]]],
     ["grpMeet", [["video", "btnMeet", { meet: true }, "green"]]],
     ["grpNotify", [["bell", "btnWatch", { watch: true }, "orange"]]],
@@ -97,9 +102,9 @@ const TABS = [
 ];
 
 // Przyciski z dłuższym opisem w podpowiedzi (klucz tip_<etykieta> w tłumaczeniach).
-const TIPPED = new Set(["btnMeet", "btnDedupe", "btnDedupeAll", "btnLargest", "btnCleanup", "btnExportSelected", "btnExportFolder", "btnSnippets", "btnWatch", "btnUpdates", "btnQuickSteps", "btnLightBody", "btnCompact"]);
+const TIPPED = new Set(["btnMeet", "btnDedupe", "btnDedupeAll", "btnLargest", "btnCleanup", "btnExportSelected", "btnExportFolder", "btnSnippets", "btnWatch", "btnUpdates", "btnQuickSteps", "btnLightBody", "btnCompact", "btnCompactAll", "btnIndexer", "btnPerfSettings"]);
 
-this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates, watch, tools, meet }) {
+this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, request, unread, updates, watch, tools, meet, perf }) {
   const doc = win.document;
   const body = doc.getElementById("tabmail-container");
   const tip = (title, key) => (title ? title + "\n" : "") + t("tip_" + key);
@@ -181,6 +186,14 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
       tools.showCleanupMenu(win, anchor, t);
     } else if (action.menu) {
       tools.showFormatMenu(win, anchor, t, action.menu);
+    } else if (action.perf) {
+      if (action.perf === "compact") {
+        perf.compact();
+        watch.alert(t("grpPerf"), t("perfCompactStarted"));
+      } else {
+        const on = perf.toggleIndexer();
+        watch.alert(t("btnIndexer"), t(on ? "perfIndexerOn" : "perfIndexerOff"));
+      }
     } else if (action.tool) {
       tools.run(action.tool, win, t);
     } else if (action.updates) {
@@ -225,6 +238,9 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
     for (const [el, action] of items) {
       if (action.toggle) {
         el.setAttribute("aria-pressed", !!getSettings()[action.toggle]);
+      }
+      if (action.perf === "indexer") {
+        el.setAttribute("aria-pressed", perf.indexer());
       }
       if (el.offsetParent) {
         el.disabled = !isEnabled(action);
@@ -277,7 +293,7 @@ this.createRibbon = function (win, { openOptions, openAppMenu, t, getSettings, r
         el.dataset.action =
           typeof action === "string"
             ? action
-            : action.popup || action.click || action.call || action.value || action.toggle || action.tool || (action.menu ? "export-" + action.menu : "") || (action.quick ? "quick" : action.cleanup ? "cleanup" : "") || (action.updates ? "updates" : action.watch ? "watch" : action.meet ? "meet" : "options");
+            : action.popup || action.click || action.call || action.value || action.toggle || action.tool || (action.menu ? "export-" + action.menu : "") || (action.quick ? "quick" : action.cleanup ? "cleanup" : "") || (action.updates ? "updates" : action.watch ? "watch" : action.meet ? "meet" : action.perf ? "perf-" + action.perf : "options");
         if (color) {
           el.dataset.color = color;
         }

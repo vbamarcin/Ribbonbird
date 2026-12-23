@@ -1,3 +1,3 @@
 ## What's new
 
-- **AI actions in the right-click menu of the message body.** Rewrite, Translate, Write and Subject now also appear when you right-click in the compose window, next to the ribbon buttons. They show up only when the AI buttons are switched on in the settings, and still send only the text you selected.
+- **Performance buttons on the Tools tab of the ribbon.** A new "Performance" group has Compact folders (reclaims the space left by deleted messages, never deletes mail or touches the server), a switch for the global search index, and a shortcut to the performance settings.
