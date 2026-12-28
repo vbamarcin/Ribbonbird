@@ -220,8 +220,8 @@
   }
 
   #threadTree tr[is="thread-card"].selected > td > .card-container {
-    background-color: color-mix(in srgb, var(--om-accent) 20%, var(--om-raised)) !important;
-    box-shadow: inset 0 0 0 1.5px var(--om-accent) !important;
+    background-color: color-mix(in srgb, var(--om-text-strong) 16%, var(--om-raised)) !important;
+    box-shadow: inset 0 0 0 2px var(--om-accent) !important;
   }
 
   #threadTree tr[is="thread-card"]:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) > td > .card-container {
@@ -233,8 +233,8 @@
   }
 
   #threadTree tr[is="thread-card"].selected:is([data-properties~="unread"], .collapsed[data-properties~="hasUnread"]) > td > .card-container {
-    background-color: color-mix(in srgb, var(--om-accent) 36%, var(--om-base)) !important;
-    box-shadow: inset 0 0 0 1.5px var(--om-accent) !important;
+    background-color: color-mix(in srgb, var(--om-text-strong) 16%, var(--om-raised)) !important;
+    box-shadow: inset 0 0 0 2px var(--om-accent) !important;
   }
 
   #threadTree.cards-row-compact tr[is="thread-card"] > td {
